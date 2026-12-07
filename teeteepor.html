@@ -1,0 +1,753 @@
+
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TEETEEPOR | TEETEEPOR HOUSE</title>
+<meta name="description" content="TEETEEPOR profile, works, fashion, concerts and activities.">
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap');
+
+:root{
+  --purple:#C9B8E8;
+  --blue:#AFC4E8;
+  --duo:#B9C5E8;
+  --ink:#292735;
+  --muted:#777482;
+  --paper:#faf9f7;
+  --white:#fff;
+  --line:#e9e6e9;
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+
+html{
+  scroll-behavior:smooth;
+  scroll-padding-top:90px;
+}
+
+body{
+  background:var(--paper);
+  color:var(--ink);
+  font-family:'Kanit',sans-serif;
+  font-weight:300;
+}
+
+a{text-decoration:none;color:inherit}
+button{font:inherit;cursor:pointer}
+
+header{
+  position:sticky;
+  top:0;
+  z-index:20;
+  background:#faf9f7ee;
+  backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--line);
+}
+
+.nav{
+  max-width:1250px;
+  margin:auto;
+  padding:15px 5%;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:15px;
+  position:relative;
+}
+
+.logo{
+  font-weight:600;
+  letter-spacing:2px;
+  font-size:17px;
+}
+
+.logo span{color:#9688b5}
+
+.nav-actions{
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+
+.menu-toggle,.lang{
+  border:1px solid #d9d3e2;
+  background:white;
+  color:#625b76;
+  border-radius:3px;
+}
+
+.menu-toggle{
+  width:40px;
+  height:38px;
+  font-size:22px;
+}
+
+.lang{
+  padding:8px 13px;
+  font-size:11px;
+}
+
+.navlinks{
+  display:none;
+  position:absolute;
+  right:5%;
+  top:calc(100% + 8px);
+  min-width:210px;
+  padding:12px;
+  background:#fff;
+  border:1px solid var(--line);
+  box-shadow:0 12px 30px #29273518;
+  flex-direction:column;
+  gap:0;
+}
+
+.navlinks.open{display:flex}
+
+.navlinks a{
+  padding:11px 12px;
+  border-bottom:1px solid #f0edf1;
+  font-size:12px;
+  color:#625f6a;
+}
+
+.navlinks a:last-child{border:0}
+.navlinks a:hover{color:#8877ac;background:#faf8fc}
+
+.hero{
+  padding:90px 20px 85px;
+  text-align:center;
+  background:
+    radial-gradient(ellipse at 15% 20%,#dcd5e9 0,transparent 35%),
+    radial-gradient(ellipse at 85% 75%,#d9e2eb 0,transparent 38%),
+    #f7f5f3;
+}
+
+.eyebrow{
+  font-size:11px;
+  letter-spacing:4px;
+  color:#817795;
+}
+
+.hero h1{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(38px,8vw,75px);
+  font-weight:600;
+  letter-spacing:2px;
+  line-height:1.2;
+  margin:20px 0 12px;
+}
+
+.hero h1 span{
+  background:linear-gradient(90deg,#b49ecf,#91a9ce);
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
+}
+
+.hero-subtitle{
+  font-size:14px;
+  letter-spacing:2px;
+}
+
+.hero-description{
+  max-width:650px;
+  margin:18px auto 0;
+  color:var(--muted);
+  font-size:13px;
+  line-height:2;
+}
+
+.hero-tags{
+  display:flex;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:9px;
+  margin-top:25px;
+}
+
+.hero-tags span{
+  padding:7px 15px;
+  border:1px solid #d8d1e2;
+  background:#ffffffa8;
+  font-size:10px;
+  letter-spacing:1px;
+  color:#6d657b;
+}
+
+.back-link{
+  display:inline-block;
+  margin-top:25px;
+  font-size:12px;
+  color:#76698f;
+  border-bottom:1px solid currentColor;
+}
+
+section{
+  max-width:1150px;
+  margin:auto;
+  padding:70px 5%;
+}
+
+.section-head{
+  text-align:center;
+  margin-bottom:35px;
+}
+
+.section-head small{
+  color:#9386ad;
+  letter-spacing:3px;
+  font-size:10px;
+}
+
+.section-head h2{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(27px,5vw,38px);
+  font-weight:600;
+  margin:8px 0;
+}
+
+.section-head p{
+  font-size:12px;
+  color:var(--muted);
+  line-height:1.8;
+}
+
+.intro-card{
+  background:white;
+  border:1px solid var(--line);
+  padding:30px;
+  text-align:center;
+  line-height:2;
+  color:#77727e;
+  font-size:13px;
+}
+
+.category-section{
+  max-width:none;
+  background:#f1eff3;
+}
+
+.category-inner{
+  max-width:1150px;
+  margin:auto;
+}
+
+.category-grid{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:15px;
+}
+
+.category-card{
+  display:block;
+  background:white;
+  border:1px solid #e9e5ed;
+  padding:22px;
+  min-height:145px;
+  transition:.2s;
+}
+
+.category-card:hover{
+  transform:translateY(-4px);
+  border-color:#bdb1d0;
+  box-shadow:0 10px 25px #625b7610;
+}
+
+.category-number{
+  font-family:'Playfair Display',serif;
+  font-size:23px;
+  color:#a99bc1;
+}
+
+.category-card h3{
+  font-size:15px;
+  font-weight:500;
+  margin:8px 0;
+}
+
+.category-card p{
+  font-size:11px;
+  color:var(--muted);
+  line-height:1.8;
+}
+
+.archive-section{
+  border-bottom:1px solid var(--line);
+  scroll-margin-top:85px;
+}
+
+.archive-heading{
+  display:flex;
+  align-items:center;
+  gap:13px;
+  margin-bottom:22px;
+}
+
+.archive-number{
+  width:43px;
+  height:43px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  flex-shrink:0;
+  background:linear-gradient(135deg,#e5def0,#dce8f2);
+  color:#756b8d;
+  font-family:'Playfair Display',serif;
+  font-size:20px;
+}
+
+.archive-heading h2{
+  font-size:21px;
+  font-weight:500;
+}
+
+.archive-heading p{
+  font-size:10px;
+  color:#9386ad;
+  letter-spacing:1.5px;
+}
+
+.archive-placeholder{
+  background:#fff;
+  border:1px solid var(--line);
+  padding:25px;
+}
+
+.archive-placeholder h3{
+  font-size:14px;
+  font-weight:500;
+  margin-bottom:8px;
+}
+
+.archive-placeholder p{
+  color:var(--muted);
+  font-size:12px;
+  line-height:1.9;
+}
+
+.archive-note{
+  display:block;
+  margin-top:13px;
+  padding:12px 15px;
+  background:#f4f1f7;
+  color:#756b85;
+  font-size:11px;
+  line-height:1.8;
+}
+
+footer{
+  background:#292735;
+  color:#eeeaf3;
+  text-align:center;
+  padding:50px 20px;
+}
+
+footer h2{
+  font-family:'Playfair Display',serif;
+  letter-spacing:3px;
+  font-size:24px;
+}
+
+footer p{
+  font-size:11px;
+  color:#bcb7c6;
+  margin-top:12px;
+  line-height:2;
+}
+
+.footer-links{
+  display:flex;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:20px;
+  margin:20px 0;
+}
+
+.footer-links a{
+  font-size:11px;
+  color:#d4cde1;
+}
+
+.copyright{
+  font-size:10px;
+  color:#aaa4b4;
+  margin-top:25px;
+  line-height:2;
+}
+
+@media(max-width:750px){
+  .category-grid{
+    grid-template-columns:repeat(2,minmax(0,1fr));
+  }
+}
+
+@media(max-width:450px){
+  .category-grid{
+    grid-template-columns:1fr;
+  }
+
+  section{padding:55px 6%}
+  .hero{padding:70px 18px}
+  .archive-heading h2{font-size:18px}
+  .intro-card{padding:22px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <nav class="nav">
+    <a class="logo" href="index.html">TEETEEPOR <span>HOUSE</span></a>
+
+    <div class="navlinks" id="site-menu">
+      <a href="#top">หน้า TEETEEPOR</a>
+      <a href="#profile">ประวัติและข้อมูลส่วนตัว</a>
+      <a href="#categories">หมวดข้อมูลทั้งหมด</a>
+      <a href="#series">ซีรีส์และภาพยนตร์</a>
+      <a href="#music">เพลงและผลงานเพลง</a>
+      <a href="#shows">รายการโทรทัศน์และวาไรตี้</a>
+      <a href="#concerts">คอนเสิร์ต</a>
+      <a href="#fashion">แฟชั่นและนิตยสาร</a>
+      <a href="#events">งานอีเวนต์และการปรากฏตัว</a>
+      <a href="#brands">แบรนด์และพรีเซนเตอร์</a>
+      <a href="#awards">รางวัลและความสำเร็จ</a>
+      <a href="#projects">ผลงานและโปรเจกต์</a>
+      <a href="#schedule">ตารางงาน</a>
+    </div>
+
+    <div class="nav-actions">
+      <button class="menu-toggle" type="button"
+        aria-label="เปิดเมนู"
+        aria-expanded="false"
+        onclick="toggleMenu()">☰</button>
+      <button class="lang" onclick="toggleLanguage()">TH / EN</button>
+    </div>
+  </nav>
+</header>
+
+<main id="top">
+
+<div class="hero">
+  <div class="eyebrow">DUO PROFILE · TEETEEPOR HOUSE</div>
+  <h1>TEE<span>TEE</span>POR</h1>
+  <div class="hero-subtitle">ตี๋ตี๋ · ป๋อ</div>
+
+  <p class="hero-description">
+    พื้นที่รวบรวมประวัติ ผลงาน การเดินทาง และทุกช่วงเวลาของ TEETEEPOR
+    ทั้งผลงานร่วมกันและข้อมูลที่เกี่ยวข้อง
+  </p>
+
+  <div class="hero-tags">
+    <span>PROFILE</span>
+    <span>WORKS</span>
+    <span>FASHION</span>
+    <span>CONCERTS</span>
+  </div>
+
+  <a class="back-link" href="index.html">← กลับสู่หน้าหลัก</a>
+</div>
+
+<section id="profile">
+  <div class="section-head">
+    <small>GET TO KNOW THEM</small>
+    <h2>ประวัติและข้อมูลส่วนตัว</h2>
+    <p>ทำความรู้จักกับ TEETEEPOR</p>
+  </div>
+
+  <div class="intro-card">
+    พื้นที่รวบรวมประวัติและข้อมูลของตี๋ตี๋และป๋อ
+    รวมถึงข้อมูลที่เกี่ยวข้องกับการทำงานร่วมกัน
+    และช่องทางติดตามอย่างเป็นทางการ
+
+    <span class="archive-note">
+      จะเพิ่มรายละเอียดเมื่อมีข้อมูลจากแหล่งที่เชื่อถือได้และตรวจสอบแล้ว
+    </span>
+  </div>
+</section>
+
+<div class="category-section" id="categories">
+  <div class="category-inner">
+    <section>
+      <div class="section-head">
+        <small>EXPLORE TEETEEPOR</small>
+        <h2>หมวดข้อมูลทั้งหมด</h2>
+        <p>เลือกหมวดที่ต้องการเพื่อดูรายละเอียด</p>
+      </div>
+
+      <div class="category-grid">
+        <a class="category-card" href="#profile">
+          <div class="category-number">01</div>
+          <h3>ประวัติและข้อมูลส่วนตัว</h3>
+          <p>ข้อมูลและประวัติของ TEETEEPOR</p>
+        </a>
+
+        <a class="category-card" href="#series">
+          <div class="category-number">02</div>
+          <h3>ซีรีส์และภาพยนตร์</h3>
+          <p>ผลงานการแสดงและบทบาทต่าง ๆ</p>
+        </a>
+
+        <a class="category-card" href="#music">
+          <div class="category-number">03</div>
+          <h3>เพลงและผลงานเพลง</h3>
+          <p>เพลง ซิงเกิล และผลงานทางดนตรี</p>
+        </a>
+
+        <a class="category-card" href="#shows">
+          <div class="category-number">04</div>
+          <h3>รายการโทรทัศน์และวาไรตี้</h3>
+          <p>รายการสัมภาษณ์ วาไรตี้ และแขกรับเชิญ</p>
+        </a>
+
+        <a class="category-card" href="#concerts">
+          <div class="category-number">05</div>
+          <h3>คอนเสิร์ต</h3>
+          <p>คอนเสิร์ตและงานที่เคยขึ้นแสดง</p>
+        </a>
+
+        <a class="category-card" href="#fashion">
+          <div class="category-number">06</div>
+          <h3>แฟชั่นและนิตยสาร</h3>
+          <p>แฟชั่นโชว์ แคมเปญ และนิตยสาร</p>
+        </a>
+
+        <a class="category-card" href="#events">
+          <div class="category-number">07</div>
+          <h3>งานอีเวนต์และการปรากฏตัว</h3>
+          <p>งานเปิดตัว งานพิเศษ และกิจกรรมต่าง ๆ</p>
+        </a>
+
+        <a class="category-card" href="#brands">
+          <div class="category-number">08</div>
+          <h3>แบรนด์และพรีเซนเตอร์</h3>
+          <p>งานแบรนด์ แคมเปญ และความร่วมมือ</p>
+        </a>
+
+        <a class="category-card" href="#awards">
+          <div class="category-number">09</div>
+          <h3>รางวัลและความสำเร็จ</h3>
+          <p>รางวัลและความสำเร็จที่ได้รับ</p>
+        </a>
+
+        <a class="category-card" href="#projects">
+          <div class="category-number">10</div>
+          <h3>ผลงานและโปรเจกต์</h3>
+          <p>โปรเจกต์และผลงานในโอกาสต่าง ๆ</p>
+        </a>
+
+        <a class="category-card" href="#schedule">
+          <div class="category-number">11</div>
+          <h3>ตารางงาน</h3>
+          <p>กำหนดการและกิจกรรมที่กำลังจะมาถึง</p>
+        </a>
+      </div>
+    </section>
+  </div>
+</div>
+
+<section class="archive-section" id="series">
+  <div class="archive-heading">
+    <div class="archive-number">02</div>
+    <div>
+      <p>WORKS</p>
+      <h2>ซีรีส์และภาพยนตร์</h2>
+    </div>
+  </div>
+  <div class="archive-placeholder">
+    <h3>ผลงานการแสดง</h3>
+    <p>รวบรวมชื่อเรื่อง บทบาท วันที่เผยแพร่ และรายละเอียดผลงาน</p>
+    <span class="archive-note">รอตรวจสอบและรวบรวมข้อมูลผลงาน</span>
+  </div>
+</section>
+
+<section class="archive-section" id="music">
+  <div class="archive-heading">
+    <div class="archive-number">03</div>
+    <div>
+      <p>MUSIC</p>
+      <h2>เพลงและผลงานเพลง</h2>
+    </div>
+  </div>
+  <div class="archive-placeholder">
+    <h3>ผลงานทางดนตรี</h3>
+    <p>รวบรวมชื่อเพลง ซิงเกิล เพลงประกอบ และผลงานร่วมกัน</p>
+    <span class="archive-note">รอตรวจสอบและรวบรวมข้อมูลผลงาน</span>
+  </div>
+</section>
+
+<section class="archive-section" id="shows">
+  <div class="archive-heading">
+    <div class="archive-number">04</div>
+    <div>
+      <p>TV & VARIETY</p>
+      <h2>รายการโทรทัศน์และวาไรตี้</h2>
+    </div>
+  </div>
+  <div class="archive-placeholder">
+    <h3>รายการต่าง ๆ</h3>
+    <p>รวบรวมรายการโทรทัศน์ รายการออนไลน์ YouTube รายการสัมภาษณ์ วาไรตี้ และการเป็นแขกรับเชิญ</p>
+    <span class="archive-note">รอตรวจสอบชื่อรายการ วันที่ออกอากาศ และบทบาท</span>
+  </div>
+</section>
+
+<section class="archive-section" id="concerts">
+  <div class="archive-heading">
+    <div class="archive-number">05</div>
+    <div>
+      <p>CONCERTS</p>
+      <h2>คอนเสิร์ต</h2>
+    </div>
+  </div>
+  <div class="archive-placeholder">
+    <h3>ประวัติคอนเสิร์ต</h3>
+    <p>รวบรวมคอนเสิร์ตที่เคยขึ้นแสดง ทั้งงานเดี่ยว งานคู่ งานพิเศษ และงานเทศกาลดนตรี</p>
+    <span class="archive-note">รอตรวจสอบชื่อคอนเสิร์ต วันที่ สถานที่ และบทบาทการเข้าร่วม</span>
+  </div>
+</section>
+
+<section class="archive-section" id="fashion">
+  <div class="archive-heading">
+    <div class="archive-number">06</div>
+    <div>
+      <p>FASHION & MAGAZINE</p>
+      <h2>แฟชั่นและนิตยสาร</h2>
+    </div>
+  </div>
+  <div class="archive-placeholder">
+    <h3>แฟชั่นและผลงานในวงการแฟชั่น</h3>
+    <p>รวบรวมแฟชั่นโชว์ งานเดินแบบ แคมเปญแฟชั่น นิตยสาร ปกนิตยสาร และลุคจากงานต่าง ๆ</p>
+    <span class="archive-note">รอตรวจสอบชื่อแบรนด์ ชื่องาน วันที่ และแหล่งที่มาของภาพ</span>
+  </div>
+</section>
+
+<section class="archive-section" id="events">
+  <div class="archive-heading">
+    <div class="archive-number">07</div>
+    <div>
+      <p>EVENTS & APPEARANCES</p>
+      <h2>งานอีเวนต์และการปรากฏตัว</h2>
+    </div>
+  </div>
+  <div class="archive-placeholder">
+    <h3>กิจกรรมและงานต่าง ๆ</h3>
+    <p>รวบรวมงานเปิดตัว งานแถลงข่าว งานพบปะแฟนคลับ และกิจกรรมพิเศษ</p>
+    <span class="archive-note">รอตรวจสอบรายละเอียดและวันจัดงาน</span>
+  </div>
+</section>
+
+<section class="archive-section" id="brands">
+  <div class="archive-heading">
+    <div class="archive-number">08</div>
+    <div>
+      <p>BRANDS & ENDORSEMENTS</p>
+      <h2>แบรนด์และพรีเซนเตอร์</h2>
+    </div>
+  </div>
+  <div class="archive-placeholder">
+    <h3>ผลงานร่วมกับแบรนด์</h3>
+    <p>รวบรวมการเป็นพรีเซนเตอร์ แบรนด์แอมบาสเดอร์ งานโฆษณา และแคมเปญต่าง ๆ</p>
+    <span class="archive-note">รอตรวจสอบชื่อแบรนด์ ตำแหน่ง และช่วงเวลาการร่วมงาน</span>
+  </div>
+</section>
+
+<section class="archive-section" id="awards">
+  <div class="archive-heading">
+    <div class="archive-number">09</div>
+    <div>
+      <p>AWARDS & ACHIEVEMENTS</p>
+      <h2>รางวัลและความสำเร็จ</h2>
+    </div>
+  </div>
+  <div class="archive-placeholder">
+    <h3>รางวัลและความสำเร็จ</h3>
+    <p>รวบรวมรางวัลที่ได้รับ การเสนอชื่อเข้าชิง และความสำเร็จที่มีประกาศยืนยัน</p>
+    <span class="archive-note">รอตรวจสอบชื่อรางวัล ปีที่ได้รับ และผู้จัดงาน</span>
+  </div>
+</section>
+
+<section class="archive-section" id="projects">
+  <div class="archive-heading">
+    <div class="archive-number">10</div>
+    <div>
+      <p>PROJECTS</p>
+      <h2>ผลงานและโปรเจกต์</h2>
+    </div>
+  </div>
+  <div class="archive-placeholder">
+    <h3>โปรเจกต์ต่าง ๆ</h3>
+    <p>รวบรวมโปรเจกต์พิเศษ งานร่วมมือ และกิจกรรมที่เกี่ยวข้องกับ TEETEEPOR</p>
+    <span class="archive-note">รอตรวจสอบรายละเอียดของแต่ละโปรเจกต์</span>
+  </div>
+</section>
+
+<section class="archive-section" id="schedule">
+  <div class="archive-heading">
+    <div class="archive-number">11</div>
+    <div>
+      <p>SCHEDULE</p>
+      <h2>ตารางงาน</h2>
+    </div>
+  </div>
+  <div class="archive-placeholder">
+    <h3>กำหนดการ TEETEEPOR</h3>
+    <p>รวบรวมวัน เวลา สถานที่ และรายละเอียดกิจกรรมที่กำลังจะมาถึง</p>
+    <span class="archive-note">จะอัปเดตเมื่อมีประกาศจากช่องทางที่เชื่อถือได้</span>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <h2>TEETEEPOR HOUSE</h2>
+  <p>THE TEEPOR HUB</p>
+  <p>A HOME TO SUPPORT, A HUB TO DISCOVER</p>
+
+  <div class="footer-links">
+    <a href="index.html">หน้าแรก</a>
+    <a href="#top">TEETEEPOR</a>
+    <a href="#categories">หมวดข้อมูล</a>
+  </div>
+
+  <div class="copyright">
+    FAN-MADE WEBSITE · NOT AN OFFICIAL WEBSITE<br>
+    TEETEEPOR HOUSE © 2026
+  </div>
+</footer>
+
+<script>
+let currentLanguage = 'th';
+
+function toggleMenu(){
+  const menu = document.getElementById('site-menu');
+  const button = document.querySelector('.menu-toggle');
+
+  menu.classList.toggle('open');
+
+  button.setAttribute(
+    'aria-expanded',
+    menu.classList.contains('open')
+  );
+}
+
+document.querySelectorAll('#site-menu a').forEach(link=>{
+  link.addEventListener('click',()=>{
+    const menu = document.getElementById('site-menu');
+    const button = document.querySelector('.menu-toggle');
+
+    menu.classList.remove('open');
+    button.setAttribute('aria-expanded','false');
+  });
+});
+
+function toggleLanguage(){
+  currentLanguage = currentLanguage === 'th' ? 'en' : 'th';
+  document.documentElement.lang = currentLanguage;
+}
+</script>
+
+</body>
+</html>
