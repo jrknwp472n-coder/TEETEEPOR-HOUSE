@@ -97,6 +97,7 @@ section{max-width:1200px;margin:auto;padding:85px 5%}
   font-size:clamp(27px,4.2vw,48px);
   line-height:1.35;
   letter-spacing:.4px;
+  white-space:pre-line;
   color:var(--ink);
 }
 .about-intro{
@@ -104,6 +105,7 @@ section{max-width:1200px;margin:auto;padding:85px 5%}
   font-size:14px;
   line-height:2.1;
   letter-spacing:.15px;
+  white-space:pre-line;
   color:#77727e;
 }
 @media(max-width:600px){
@@ -190,6 +192,7 @@ footer p{font-size:11px;color:#bcb7c6;margin-top:12px;line-height:2}
 @media(max-width:750px){.nav{justify-content:space-between}.archive-grid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:450px){.archive-grid{grid-template-columns:1fr}.profile-hero{padding:55px 5%}}
 
+
 /* Schedule section: clean white cards with each member's signature color */
 #schedule{background:#fbf9fa;padding:58px 5%}
 .schedule-shell{max-width:860px;margin:0 auto;background:transparent;border:0;border-radius:0;padding:0;box-shadow:none}
@@ -198,10 +201,8 @@ footer p{font-size:11px;color:#bcb7c6;margin-top:12px;line-height:2}
 .schedule-calendar-link{position:absolute;right:0;display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:0 14px;border:1px solid #e2dce7;border-radius:2px;background:#fff;color:#625b76;font-size:11px;font-weight:500;white-space:nowrap}
 .schedule-grid{display:grid;grid-template-columns:1fr;gap:16px}
 .schedule-card{--schedule-color:#a49abb;display:grid;grid-template-columns:minmax(0,1fr);gap:11px;border:1px solid #e8e3e8;border-top:4px solid var(--schedule-color);border-radius:2px;padding:22px 24px;background:#fff;min-width:0;box-shadow:0 3px 12px #29273505}
-.schedule-duo{--schedule-color:#B9C5E8;background:#fff}.schedule-duo .schedule-mark{background:linear-gradient(90deg,#C9B8E8 0%,#DCE8F8 100%);-webkit-background-clip:text;background-clip:text;color:transparent}.schedule-tee{--schedule-color:#C9B8E8;background:#fff}.schedule-por{--schedule-color:#DCE8F8;background:#fff}.schedule-dexx{--schedule-color:#405987;background:#fff}.schedule-bokbera{--schedule-color:#c98291;background:#fff}
-.schedule-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}.schedule-por .schedule-mark {
-  color: #8FA8CC;
-}
+.schedule-duo{--schedule-color:#B9C5E8;background:#fff}.schedule-duo .schedule-mark{background:linear-gradient(90deg,#C9B8E8 0%,#AFC4E8 100%);-webkit-background-clip:text;background-clip:text;color:transparent}.schedule-tee{--schedule-color:#C9B8E8;background:#fff}.schedule-por{--schedule-color:#AFC4E8;background:#fff}.schedule-dexx{--schedule-color:#405987;background:#fff}.schedule-bokbera{--schedule-color:#c98291;background:#fff}
+.schedule-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
 .schedule-mark{font-size:12px;letter-spacing:2px;color:var(--schedule-color);font-weight:600}
 .schedule-card h3{font-size:clamp(16px,2vw,19px);line-height:1.45;margin:0;color:#292735}
 .schedule-card p{font-size:13px;color:#777482;line-height:1.8}
@@ -210,6 +211,7 @@ footer p{font-size:11px;color:#bcb7c6;margin-top:12px;line-height:2}
 .schedule-note{font-size:11px;color:var(--muted);margin:18px 4px 0;line-height:1.7;text-align:center}
 @media(min-width:760px){.schedule-card{padding:23px 26px}.schedule-titlebar{margin-bottom:34px}}
 @media(max-width:600px){#schedule{padding:48px 5%}.schedule-titlebar{flex-direction:column;gap:12px;margin-bottom:24px}.schedule-calendar-link{position:static;min-height:38px}.schedule-card{padding:18px 17px}.schedule-grid{gap:14px}}
+
 
 /* Profile cards only: 3 columns on narrow screens, 4 on wider screens.
    All other sections keep their existing responsive layouts. */
@@ -242,6 +244,9 @@ footer p{font-size:11px;color:#bcb7c6;margin-top:12px;line-height:2}
   font-size: clamp(8px, .95vw, 11px);
 }
 
+
+
+
 /* Trend guide: horizontal category cards based on the supplied reference */
 .trend-guide{background:#eeedf2;color:#292735;max-width:none;padding:54px 4%}
 .trend-guide-inner{max-width:1200px;margin:0 auto;padding:0}
@@ -273,6 +278,7 @@ footer p{font-size:11px;color:#bcb7c6;margin-top:12px;line-height:2}
  .trend-guide-full{font-size:11px}
  .trend-guide-card{padding:23px 21px}
 }
+
 </style>
 </head>
 <body>
@@ -313,12 +319,18 @@ EVERY MOMENT, A MEMORY. EVERY JOURNEY, A STORY.
 <section id="about" class="about-section">
  <div class="section-head about-head">
   <small>ABOUT US</small>
-  <h2 data-th="ทุกช่วงเวลาคือความทรงจำ ทุกการเดินทางคือเรื่องราว" data-en="EVERY MOMENT, A MEMORY. EVERY JOURNEY, A STORY.">ทุกช่วงเวลาคือความทรงจำ ทุกการเดินทางคือเรื่องราว</h2>
+  <h2 data-th="ทุกช่วงเวลาคือความทรงจำ
+ทุกการเดินทางคือเรื่องราว" data-en="EVERY MOMENT, A MEMORY.
+EVERY JOURNEY, A STORY.">ทุกช่วงเวลาคือความทรงจำ
+ทุกการเดินทางคือเรื่องราว</h2>
  </div>
  <p class="intro about-intro"
- data-th="ร่วมยินดีกับทุกช่วงเวลา จดจำทุกการเดินทาง สนับสนุนในทุกก้าว และเติบโตไปด้วยกันตลอดเส้นทาง"
- data-en="Celebrating their moments, remembering their journeys, supporting every step, and growing together along the way.">
- ร่วมยินดีกับทุกช่วงเวลา จดจำทุกการเดินทาง สนับสนุนในทุกก้าว และเติบโตไปด้วยกันตลอดเส้นทาง
+ data-th="ร่วมยินดีกับทุกช่วงเวลา จดจำทุกการเดินทาง
+สนับสนุนในทุกก้าว และเติบโตไปด้วยกันตลอดเส้นทาง"
+ data-en="Celebrating their moments, remembering their journeys,
+supporting every step, and growing together along the way.">
+ ร่วมยินดีกับทุกช่วงเวลา จดจำทุกการเดินทาง
+ สนับสนุนในทุกก้าว และเติบโตไปด้วยกันตลอดเส้นทาง
  </p>
 </section>
 
@@ -362,6 +374,7 @@ EVERY MOMENT, A MEMORY. EVERY JOURNEY, A STORY.
    </a>
   </div>
  </div>
+</div>
 </div>
 
 <div id="profile-pages">
@@ -410,7 +423,7 @@ EVERY MOMENT, A MEMORY. EVERY JOURNEY, A STORY.
  <div class="card-grid">
   <div class="info-card"><small>BRANDS</small><h3 data-th="แบรนด์และแคมเปญ" data-en="Brands & Campaigns">แบรนด์และแคมเปญ</h3><p data-th="รวบรวมงานร่วมกับแบรนด์และแคมเปญต่าง ๆ" data-en="Brand collaborations and campaigns.">รวบรวมงานร่วมกับแบรนด์และแคมเปญต่าง ๆ</p></div>
   <div class="info-card"><small>FASHION</small><h3 data-th="แฟชั่นและสไตล์" data-en="Fashion & Style">แฟชั่นและสไตล์</h3><p data-th="รวมลุค เสื้อผ้า และรายละเอียดแฟชั่น" data-en="Fashion looks, outfits and style details.">รวมลุค เสื้อผ้า และรายละเอียดแฟชั่น</p></div>
-  <div class="info-card"><small>FAN PROJECTS</small><h3 data-th="โปรเจกต์สนับสนุน" data-en="Support Projects">โปรเจกต์สนับสนุน</h3><p data-th="พื้นที่รวบรวมโปรเจกต์จากแฟน ๆ" data-en="Fan-led support projects and activities.">พื้นที่รวบรวมโปรเจกต์จากแฟน ๆ</p></div>
+  <div class="info-card"><small>FAN PROJECTS</small><h3 data-th="โปรเจกต์สนับสนุน" data-en="Support Projects">โปรเจกต์สนับสนุน</p><p data-th="พื้นที่รวบรวมโปรเจกต์จากแฟน ๆ" data-en="Fan-led support projects and activities.">พื้นที่รวบรวมโปรเจกต์จากแฟน ๆ</p></div>
  </div>
 </section>
 
@@ -489,4 +502,3 @@ function toggleLanguage(){
 </script>
 </body>
 </html>
-
