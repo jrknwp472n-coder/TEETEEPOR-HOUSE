@@ -1,1 +1,490 @@
 
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TEETEEPOR HOUSE | THE TEEPOR HUB</title>
+<meta name="description" content="A home to support, a hub to discover.">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap');
+
+:root {
+  --purple:#aaa0c5;
+  --blue:#9eafc3;
+  --ink:#292735;
+  --muted:#777482;
+  --paper:#faf9f7;
+  --white:#ffffff;
+  --line:#e9e6e9;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{
+  background:var(--paper);color:var(--ink);
+  font-family:'Kanit',sans-serif;font-weight:300;
+}
+a{text-decoration:none;color:inherit}
+button{font:inherit;cursor:pointer}
+.topbar{
+  background:#eeeaf3;text-align:center;padding:8px;
+  font-size:9px;letter-spacing:4px;color:#625b76;
+}
+header{
+  position:sticky;top:0;z-index:10;background:#faf9f7ee;
+  backdrop-filter:blur(14px);border-bottom:1px solid var(--line);
+}
+.nav{
+  max-width:1250px;margin:auto;padding:15px 5%;
+  display:flex;align-items:center;justify-content:space-between;gap:20px;
+}
+.logo{font-weight:600;letter-spacing:2px;font-size:17px}
+.logo span{color:#9688b5}
+.navlinks{display:flex;align-items:center;gap:22px;flex-wrap:wrap}
+.navlinks a{font-size:12px;color:#625f6a;transition:.2s}
+.navlinks a:hover{color:#8877ac}
+.lang{
+  border:1px solid #d9d3e2;border-radius:30px;
+  background:white;padding:7px 13px;font-size:11px;
+}
+.hero{
+  min-height:590px;display:flex;align-items:center;justify-content:center;
+  text-align:center;padding:80px 20px;
+  background:
+  radial-gradient(ellipse at 15% 20%,#dcd5e9 0,transparent 35%),
+  radial-gradient(ellipse at 85% 75%,#d9e2eb 0,transparent 38%),
+  #f7f5f3;
+}
+.hero-inner{max-width:850px}
+.eyebrow{font-size:11px;letter-spacing:4px;color:#817795}
+.hero h1{
+  font-family:'Playfair Display',serif;font-size:clamp(42px,8vw,82px);
+  font-weight:600;letter-spacing:2px;line-height:1.15;margin:24px 0 15px;
+}
+.hero h1 span{color:#9587b2}
+.hero h2{font-size:15px;font-weight:400;letter-spacing:3px}
+.hero p{color:var(--muted);font-size:13px;margin:18px auto 30px;line-height:2}
+.main-btn{
+  display:inline-block;background:#8e82aa;color:white;
+  padding:12px 28px;border-radius:3px;font-size:12px;
+  letter-spacing:1px;transition:.2s;
+}
+.main-btn:hover{background:#6f648b;transform:translateY(-2px)}
+section{max-width:1200px;margin:auto;padding:85px 5%}
+.section-head{text-align:center;margin-bottom:40px}
+.section-head small{letter-spacing:3px;color:#9386ad;font-size:10px}
+.section-head h2{
+  font-family:'Playfair Display',serif;font-size:36px;
+  font-weight:600;margin:8px 0;
+}
+.section-head p{font-size:12px;color:var(--muted)}
+.intro{
+  text-align:center;max-width:700px;margin:auto;
+  line-height:2;color:#77727e;font-size:14px;
+}
+/* ABOUT US — refreshed copy and presentation */
+.about-section{
+  max-width:none;
+  padding:100px 7% 105px;
+  background:linear-gradient(180deg,#faf9f7 0%,#f5f2f7 100%);
+  text-align:center;
+}
+.about-head{max-width:900px;margin:0 auto 24px}
+.about-head small{letter-spacing:4px}
+.about-head h2{
+  max-width:850px;
+  margin:18px auto 0;
+  font-size:clamp(27px,4.2vw,48px);
+  line-height:1.35;
+  letter-spacing:.4px;
+  color:var(--ink);
+}
+.about-intro{
+  max-width:760px;
+  font-size:14px;
+  line-height:2.1;
+  letter-spacing:.15px;
+  color:#77727e;
+}
+@media(max-width:600px){
+  .about-section{padding:75px 7% 80px}
+  .about-head h2{font-size:27px;line-height:1.45}
+  .about-intro{font-size:13px}
+}
+.profiles{background:#f1eff3;max-width:none}
+.profiles-inner{max-width:1200px;margin:auto;padding:0 5%}
+.profile-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:18px;
+}
+.profile-card{
+  background:white;border:1px solid #e9e5ed;
+  text-align:center;padding:0 0 24px;transition:.25s;
+}
+.profile-card:hover{transform:translateY(-5px);box-shadow:0 12px 30px #625b7614}
+.profile-image{
+  height:235px;display:flex;align-items:center;justify-content:center;
+  background:linear-gradient(140deg,#e5dfee,#e2e9ef);
+  color:#777087;font-family:'Playfair Display',serif;
+  font-size:24px;letter-spacing:2px;
+}
+.profile-card:nth-child(2) .profile-image{background:linear-gradient(140deg,#e7def0,#f1eaf2)}
+.profile-card:nth-child(3) .profile-image{background:linear-gradient(140deg,#dce5ee,#e9edf2)}
+.profile-card:nth-child(4) .profile-image{background:linear-gradient(140deg,#f1dfe3,#e8cbd3)}
+.profile-card:nth-child(5) .profile-image{background:radial-gradient(circle at 18% 24%,rgba(255,255,255,.95) 0 1px,transparent 2px),radial-gradient(circle at 76% 18%,rgba(190,211,255,.9) 0 1.2px,transparent 2.2px),radial-gradient(circle at 62% 72%,rgba(255,255,255,.85) 0 1px,transparent 2px),radial-gradient(circle at 32% 82%,rgba(170,196,255,.8) 0 1px,transparent 2px),linear-gradient(135deg,#17234f 0%,#263f78 42%,#514477 72%,#111b3b 100%);color:#fff}
+.profile-card h3{font-size:17px;letter-spacing:2px;margin:18px 0 3px}
+.profile-card p{font-size:11px;color:var(--muted)}
+.profile-card .more{display:inline-block;margin-top:14px;font-size:11px;color:#8d80a8;border-bottom:1px solid #c9c0d8}
+.card-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.info-card{
+  background:white;border:1px solid var(--line);padding:25px;
+  min-height:150px;transition:.2s;
+}
+.info-card:hover{border-color:#bdb1d0;transform:translateY(-3px)}
+.info-card small{color:#9a8db2;letter-spacing:2px;font-size:10px}
+.info-card h3{font-size:17px;margin:10px 0}
+.info-card p{font-size:12px;color:var(--muted);line-height:1.8}
+.guide{background:#eeedf2;max-width:none}
+.guide-inner{max-width:950px;margin:auto;padding:0 5%}
+.guide-list{display:grid;gap:12px}
+.guide-item{
+  background:white;padding:20px 24px;display:flex;gap:18px;
+  align-items:flex-start;border:1px solid #e8e4ed;
+}
+.guide-number{font-family:'Playfair Display',serif;color:#9a8db2;font-size:24px}
+.guide-item h3{font-size:14px;margin-bottom:5px}
+.guide-item p{font-size:12px;color:var(--muted);line-height:1.8}
+.notice{
+  margin-top:22px;background:#e4e0eb;padding:17px;
+  font-size:12px;color:#655d74;line-height:1.8;
+}
+footer{
+  background:#292735;color:#eeeaf3;text-align:center;
+  padding:55px 20px;
+}
+footer h2{font-family:'Playfair Display',serif;letter-spacing:3px;font-size:25px}
+footer p{font-size:11px;color:#bcb7c6;margin-top:12px;line-height:2}
+.footer-links{display:flex;justify-content:center;gap:20px;flex-wrap:wrap;margin:20px 0}
+.footer-links a{font-size:11px;color:#d4cde1}
+.copyright{font-size:10px;color:#aaa4b4;margin-top:25px}
+@media(max-width:750px){
+  .nav{flex-wrap:wrap;justify-content:center}
+  .navlinks{justify-content:center;gap:13px}
+  .navlinks a{font-size:11px}
+  .hero{min-height:500px}
+  .profile-grid,.card-grid{grid-template-columns:repeat(2,1fr)}
+  .profile-image{height:180px}
+}
+@media(max-width:450px){
+  .profile-grid,.card-grid{grid-template-columns:1fr}
+  .profile-image{height:220px}
+  section{padding:65px 6%}
+}
+
+/* Approved navigation, profile pages and guide extensions */
+.menu-toggle{display:inline-flex;align-items:center;justify-content:center;width:40px;height:38px;border:1px solid #d9d3e2;background:#fff;color:#625b76;border-radius:3px;font-size:22px}
+.navlinks{display:none;position:absolute;right:5%;top:calc(100% + 8px);min-width:190px;padding:12px;background:#fff;border:1px solid var(--line);box-shadow:0 12px 30px #29273518;flex-direction:column;align-items:stretch;gap:0}
+.navlinks.open{display:flex}.navlinks a{padding:10px 12px;border-bottom:1px solid #f0edf1}.navlinks a:last-child{border:0}
+.nav{position:relative;justify-content:space-between;flex-wrap:nowrap}.nav-actions{display:flex;align-items:center;gap:10px}
+.profile-page{display:none;max-width:none;padding:0;background:var(--paper);min-height:70vh}.profile-page.active{display:block}.profile-hero{padding:70px 6%;text-align:center;background:var(--profile-bg);color:var(--ink)}.profile-hero h1{font-family:'Playfair Display',serif;font-size:clamp(36px,7vw,62px);font-weight:600;letter-spacing:2px}.profile-hero p{margin-top:10px;font-size:13px}.profile-content{max-width:1100px;margin:auto;padding:45px 5%}.profile-content h2{font-family:'Playfair Display',serif;font-weight:600;font-size:28px;margin:0 0 18px}.profile-block{background:#fff;border:1px solid var(--line);padding:22px;margin:14px 0}.profile-back{display:inline-block;margin:20px 0;color:#76698f;border-bottom:1px solid currentColor;font-size:12px}.profile-page[data-profile="teeteepor"]{--profile-bg:linear-gradient(120deg,#e5def0,#dce8f2)}.profile-page[data-profile="teetee"]{--profile-bg:#e8def1}.profile-page[data-profile="por"]{--profile-bg:#d7edf8}.profile-page[data-profile="bokbera"]{--profile-bg:#f1dfe3}.profile-page[data-profile="dexx"]{--profile-bg:radial-gradient(circle at 12% 25%,rgba(255,255,255,.9) 0 1px,transparent 2px),radial-gradient(circle at 82% 18%,rgba(190,211,255,.85) 0 1.2px,transparent 2.2px),radial-gradient(circle at 68% 76%,rgba(255,255,255,.8) 0 1px,transparent 2px),radial-gradient(circle at 28% 82%,rgba(170,196,255,.75) 0 1px,transparent 2px),linear-gradient(125deg,#111b3b 0%,#263f78 42%,#514477 72%,#17234f 100%)}.profile-page[data-profile="dexx"] .profile-hero{color:#fff}
+.subnav{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}.subnav a,.filter-btn{border:1px solid #dcd6e4;background:#fff;padding:8px 13px;font-size:11px;color:#625b76}.filter-btn.active{background:#8e82aa;color:white}.filter-row{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}.archive-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.archive-card{background:#fff;border:1px solid var(--line);padding:18px}.archive-card small{color:#9386ad;letter-spacing:2px}.archive-card h3{font-size:16px;margin:8px 0}.archive-card p{font-size:12px;color:var(--muted);line-height:1.8}.hidden-view{display:none}.hidden-view.active{display:block}.guide-anchor{scroll-margin-top:90px}.status{display:inline-block;padding:3px 8px;background:#eeeaf3;color:#625b76;font-size:10px;letter-spacing:1px}
+@media(max-width:750px){.nav{justify-content:space-between}.archive-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:450px){.archive-grid{grid-template-columns:1fr}.profile-hero{padding:55px 5%}}
+
+/* Schedule section: clean white cards with each member's signature color */
+#schedule{background:#fbf9fa;padding:58px 5%}
+.schedule-shell{max-width:860px;margin:0 auto;background:transparent;border:0;border-radius:0;padding:0;box-shadow:none}
+.schedule-titlebar{position:relative;display:flex;align-items:center;justify-content:center;gap:14px;margin:0 auto 30px;text-align:center}
+.schedule-titlebar h2{font-family:'Playfair Display',serif;font-size:clamp(27px,4vw,38px);font-weight:500;letter-spacing:1.2px;color:#292735;text-transform:uppercase}
+.schedule-calendar-link{position:absolute;right:0;display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:0 14px;border:1px solid #e2dce7;border-radius:2px;background:#fff;color:#625b76;font-size:11px;font-weight:500;white-space:nowrap}
+.schedule-grid{display:grid;grid-template-columns:1fr;gap:16px}
+.schedule-card{--schedule-color:#a49abb;display:grid;grid-template-columns:minmax(0,1fr);gap:11px;border:1px solid #e8e3e8;border-top:4px solid var(--schedule-color);border-radius:2px;padding:22px 24px;background:#fff;min-width:0;box-shadow:0 3px 12px #29273505}
+.schedule-duo{--schedule-color:#B9C5E8;background:#fff}.schedule-duo .schedule-mark{background:linear-gradient(90deg,#C9B8E8 0%,#DCE8F8 100%);-webkit-background-clip:text;background-clip:text;color:transparent}.schedule-tee{--schedule-color:#C9B8E8;background:#fff}.schedule-por{--schedule-color:#DCE8F8;background:#fff}.schedule-dexx{--schedule-color:#405987;background:#fff}.schedule-bokbera{--schedule-color:#c98291;background:#fff}
+.schedule-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.schedule-mark{font-size:12px;letter-spacing:2px;color:var(--schedule-color);font-weight:600}
+.schedule-card h3{font-size:clamp(16px,2vw,19px);line-height:1.45;margin:0;color:#292735}
+.schedule-card p{font-size:13px;color:#777482;line-height:1.8}
+.schedule-empty{padding:13px 16px;background:#f8f7f6;border:0;color:#777482;font-size:12px;line-height:1.8}
+.schedule-status{display:inline-block;border-radius:0;padding:6px 11px;background:#eeeaf3;color:#625b76;font-size:10px;font-weight:500;letter-spacing:1px}
+.schedule-note{font-size:11px;color:var(--muted);margin:18px 4px 0;line-height:1.7;text-align:center}
+@media(min-width:760px){.schedule-card{padding:23px 26px}.schedule-titlebar{margin-bottom:34px}}
+@media(max-width:600px){#schedule{padding:48px 5%}.schedule-titlebar{flex-direction:column;gap:12px;margin-bottom:24px}.schedule-calendar-link{position:static;min-height:38px}.schedule-card{padding:18px 17px}.schedule-grid{gap:14px}}
+
+/* Profile cards only: 3 columns on narrow screens, 4 on wider screens.
+   All other sections keep their existing responsive layouts. */
+.profile-grid {
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  gap: clamp(5px, 1.5vw, 18px);
+  width: 100%;
+}
+@media (min-width: 900px) {
+  .profile-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+  }
+}
+.profile-grid > .profile-card {
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+.profile-grid .profile-image {
+  height: clamp(90px, 19vw, 235px);
+  font-size: clamp(12px, 2vw, 24px);
+}
+.profile-grid .profile-card h3 {
+  font-size: clamp(10px, 1.4vw, 17px);
+  letter-spacing: clamp(.3px, .25vw, 2px);
+}
+.profile-grid .profile-card p,
+.profile-grid .profile-card .more {
+  font-size: clamp(8px, .95vw, 11px);
+}
+
+/* Trend guide: horizontal category cards based on the supplied reference */
+.trend-guide{background:#eeedf2;color:#292735;max-width:none;padding:54px 4%}
+.trend-guide-inner{max-width:1200px;margin:0 auto;padding:0}
+.trend-guide-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;margin-bottom:34px}
+.trend-guide-kicker{font-size:11px;letter-spacing:3px;color:#9386ad}
+.trend-guide-heading h2{font-family:'Kanit',sans-serif;font-size:clamp(28px,4vw,42px);font-weight:600;letter-spacing:0;margin:5px 0}
+.trend-guide-heading p{font-size:13px;color:#777482}
+.trend-guide-full{white-space:nowrap;color:#625b76;font-size:13px;padding-bottom:5px}
+.trend-guide-full span{font-size:20px;margin-left:5px}
+.trend-guide-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;align-items:stretch}
+.trend-guide-card{background:#fff;border:1px solid #e8e4ed;border-radius:28px;padding:26px 24px;min-width:0}
+.trend-guide-card h3{display:flex;align-items:center;gap:12px;font-size:20px;font-weight:500;margin-bottom:25px}
+.trend-guide-icon{font-size:25px;line-height:1}
+.trend-basic h3{color:#3988ff}.trend-basic .trend-guide-icon{color:#3988ff}
+.trend-algorithm h3{color:#b45aff}.trend-algorithm .trend-guide-icon{color:#b45aff}
+.trend-hashtag h3{color:#13c6b1}.trend-hashtag .trend-guide-icon{color:#13c6b1}
+.trend-guide-topic{margin-top:20px}
+.trend-guide-topic h4{font-size:15px;font-weight:500;line-height:1.55;color:#292735}
+.trend-guide-topic p{font-size:13px;line-height:1.65;color:#777482;margin-top:2px}
+@media(max-width:750px){
+ .trend-guide{padding:44px 4%}
+ .trend-guide-heading{align-items:flex-start}
+ .trend-guide-row{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(265px,82%);grid-template-columns:none;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;padding-bottom:8px}
+ .trend-guide-card{scroll-snap-align:start}
+}
+@media(max-width:450px){
+ .trend-guide-heading h2{font-size:30px}
+ .trend-guide-heading p{font-size:11px}
+ .trend-guide-full{font-size:11px}
+ .trend-guide-card{padding:23px 21px}
+}
+</style>
+</head>
+<body>
+
+<div class="topbar" data-th="EVERY MOMENT, A MEMORY. EVERY JOURNEY, A STORY."
+data-en="EVERY MOMENT, A MEMORY. EVERY JOURNEY, A STORY.">
+EVERY MOMENT, A MEMORY. EVERY JOURNEY, A STORY.
+</div>
+
+<header>
+<nav class="nav">
+  <a class="logo" href="#home">TEETEEPOR <span>HOUSE</span></a>
+  <div class="navlinks" id="site-menu">
+    <a href="#home" data-th="หน้าแรก" data-en="HOME">หน้าแรก</a>
+    <a href="#profiles" data-th="โปรไฟล์" data-en="PROFILES">โปรไฟล์</a>
+    <a href="#schedule" data-th="ตารางงาน" data-en="SCHEDULE">ตารางงาน</a>
+    <a href="#works" data-th="ผลงาน" data-en="WORKS">ผลงาน</a>
+    <a href="#brands" data-th="แบรนด์" data-en="BRANDS">แบรนด์</a>
+    <a href="#fashion" data-th="แฟชั่น" data-en="FASHION">แฟชั่น</a>
+    <a href="#trend-entry" data-th="คู่มือเทรนด์" data-en="TREND GUIDE">คู่มือเทรนด์</a>
+    <a href="#voting-guide" data-th="คู่มือโหวต" data-en="VOTING GUIDE">คู่มือโหวต</a>
+  </div>
+  <div class="nav-actions"><button class="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" onclick="toggleMenu()">☰</button><button class="lang" onclick="toggleLanguage()">TH / EN</button></div>
+</nav>
+</header>
+
+<main>
+<section class="hero" id="home">
+ <div class="hero-inner">
+  <div class="eyebrow">WELCOME TO OUR LITTLE UNIVERSE</div>
+  <h1>TEETEEPOR <span>HOUSE</span></h1>
+  <h2>THE TEEPOR HUB</h2>
+  <p>A HOME TO SUPPORT, A HUB TO DISCOVER</p>
+  <a class="main-btn" href="#profiles" data-th="ค้นพบเรื่องราวของพวกเขา" data-en="DISCOVER THEIR STORIES">ค้นพบเรื่องราวของพวกเขา</a>
+ </div>
+</section>
+
+<section id="about" class="about-section">
+ <div class="section-head about-head">
+  <small>ABOUT US</small>
+  <h2 data-th="ทุกช่วงเวลาคือความทรงจำ ทุกการเดินทางคือเรื่องราว" data-en="EVERY MOMENT, A MEMORY. EVERY JOURNEY, A STORY.">ทุกช่วงเวลาคือความทรงจำ ทุกการเดินทางคือเรื่องราว</h2>
+ </div>
+ <p class="intro about-intro"
+ data-th="ร่วมยินดีกับทุกช่วงเวลา จดจำทุกการเดินทาง สนับสนุนในทุกก้าว และเติบโตไปด้วยกันตลอดเส้นทาง"
+ data-en="Celebrating their moments, remembering their journeys, supporting every step, and growing together along the way.">
+ ร่วมยินดีกับทุกช่วงเวลา จดจำทุกการเดินทาง สนับสนุนในทุกก้าว และเติบโตไปด้วยกันตลอดเส้นทาง
+ </p>
+</section>
+
+<div class="profiles" id="profiles">
+ <div class="profiles-inner" style="padding-top:80px;padding-bottom:85px">
+  <div class="section-head">
+   <small>GET TO KNOW THEM</small>
+   <h2>PROFILES</h2>
+   <p data-th="ทำความรู้จักกับพวกเขา" data-en="GET TO KNOW OUR ARTISTS">ทำความรู้จักกับพวกเขา</p>
+  </div>
+  <div class="profile-grid">
+   <a class="profile-card" href="#teeteepor">
+    <div class="profile-image">TEETEEPOR</div>
+    <h3>TEETEEPOR</h3>
+    <p data-th="ตี๋ตี๋ป๋อ" data-en="DUO PROFILE">ตี๋ตี๋ป๋อ</p>
+    <span class="more" data-th="ดูโปรไฟล์" data-en="VIEW PROFILE">ดูโปรไฟล์</span>
+   </a>
+   <a class="profile-card" href="#teetee">
+    <div class="profile-image">TEETEE</div>
+    <h3>TEETEE</h3>
+    <p data-th="ตี๋ตี๋" data-en="ARTIST PROFILE">ตี๋ตี๋</p>
+    <span class="more" data-th="ดูโปรไฟล์" data-en="VIEW PROFILE">ดูโปรไฟล์</span>
+   </a>
+   <a class="profile-card" href="#por">
+    <div class="profile-image">POR</div>
+    <h3>POR</h3>
+    <p data-th="ป๋อ" data-en="ARTIST PROFILE">ป๋อ</p>
+    <span class="more" data-th="ดูโปรไฟล์" data-en="VIEW PROFILE">ดูโปรไฟล์</span>
+   </a>
+   <a class="profile-card" href="#bokbera">
+    <div class="profile-image">BOKBERA</div>
+    <h3>BOKBERA</h3>
+    <p data-th="บ้อกแบร์" data-en="PROFILE">บ้อกแบร์</p>
+    <span class="more" data-th="ดูโปรไฟล์" data-en="VIEW PROFILE">ดูโปรไฟล์</span>
+   </a>
+   <a class="profile-card" href="#dexx">
+    <div class="profile-image">DEXX</div>
+    <h3>DEXX</h3>
+    <p data-th="โปรไฟล์" data-en="PROFILE">โปรไฟล์</p>
+    <span class="more" data-th="ดูโปรไฟล์" data-en="VIEW PROFILE">ดูโปรไฟล์</span>
+   </a>
+  </div>
+ </div>
+</div>
+
+<div id="profile-pages">
+ <section class="profile-page" id="teeteepor" data-profile="teeteepor"><div class="profile-hero"><div class="eyebrow">DUO PROFILE</div><h1>TEETEEPOR</h1><p>พื้นที่รวบรวมเรื่องราวและผลงานร่วมกัน</p></div><div class="profile-content"><a class="profile-back" href="#profiles" onclick="showProfiles()">← BACK TO PROFILES</a><div class="subnav"><a href="#tp-about">Profile</a><a href="#tp-schedule">Schedule</a><a href="#tp-works">Journey</a><a href="#tp-awards">Highlights</a></div><div class="profile-block" id="tp-about"><h2>About TEETEEPOR</h2><p>รวบรวมประวัติและข้อมูลของตี๋ตี๋และป๋อในฐานะคู่ พร้อมอัปเดตข้อมูลที่ตรวจสอบแล้ว</p></div><div class="profile-block" id="tp-schedule"><h2>Schedule</h2><p>รออัปเดตวัน เวลา และสถานที่จากประกาศทางการ</p></div><div class="profile-block" id="tp-works"><h2>Journey & Works</h2><p>รวบรวมผลงาน ซีรีส์ รายการ เพลง และกิจกรรมร่วมกัน แบ่งตามปี</p></div><div class="profile-block" id="tp-awards"><h2>Highlights & Awards</h2><p>พื้นที่บันทึกไฮไลต์และรางวัลเมื่อมีข้อมูลยืนยัน</p></div></div></section>
+ <section class="profile-page" id="teetee" data-profile="teetee"><div class="profile-hero"><div class="eyebrow">ARTIST PROFILE</div><h1>TEETEE</h1><p>โปรไฟล์และเส้นทางผลงานของตี๋ตี๋</p></div><div class="profile-content"><a class="profile-back" href="#profiles" onclick="showProfiles()">← BACK TO PROFILES</a><div class="subnav"><a href="#tee-profile">Profile</a><a href="#tee-schedule">Schedule</a><a href="#tee-works">Journey</a><a href="#tee-awards">Awards</a></div><div class="profile-block" id="tee-profile"><h2>Personal Profile</h2><p>พื้นที่สำหรับประวัติ ข้อมูลส่วนตัว และช่องทางติดตามอย่างเป็นทางการ</p></div><div class="profile-block"><h2>Socials</h2><p>จะเพิ่มลิงก์เมื่อยืนยันช่องทางทางการแล้ว</p></div><div class="profile-block" id="tee-schedule"><h2>Schedule</h2><p>รออัปเดตข้อมูลตารางงาน</p></div><div class="profile-block" id="tee-works"><h2>Journey & Works</h2><p>ผลงานการแสดง ซีรีส์ รายการ วาไรตี้ เพลง แบรนด์ และแคมเปญ แบ่งตามปี</p></div><div class="profile-block" id="tee-awards"><h2>Awards & Highlights</h2><p>พื้นที่รวบรวมรางวัลและช่วงเวลาสำคัญ</p></div></div></section>
+ <section class="profile-page" id="por" data-profile="por"><div class="profile-hero"><div class="eyebrow">ARTIST PROFILE</div><h1>POR</h1><p>โปรไฟล์และเส้นทางผลงานของป๋อ</p></div><div class="profile-content"><a class="profile-back" href="#profiles" onclick="showProfiles()">← BACK TO PROFILES</a><div class="subnav"><a href="#por-profile">Profile</a><a href="#por-schedule">Schedule</a><a href="#por-works">Journey</a><a href="#por-awards">Awards</a></div><div class="profile-block" id="por-profile"><h2>Personal Profile</h2><p>พื้นที่สำหรับประวัติ ข้อมูลส่วนตัว และช่องทางติดตามอย่างเป็นทางการ</p></div><div class="profile-block"><h2>Socials</h2><p>จะเพิ่มลิงก์เมื่อยืนยันช่องทางทางการแล้ว</p></div><div class="profile-block" id="por-schedule"><h2>Schedule</h2><p>รออัปเดตข้อมูลตารางงาน</p></div><div class="profile-block" id="por-works"><h2>Journey & Works</h2><p>ผลงานการแสดง ซีรีส์ รายการ วาไรตี้ เพลง แบรนด์ และแคมเปญ แบ่งตามปี</p></div><div class="profile-block" id="por-awards"><h2>Awards & Highlights</h2><p>พื้นที่รวบรวมรางวัลและช่วงเวลาสำคัญ</p></div></div></section>
+ <section class="profile-page" id="bokbera" data-profile="bokbera"><div class="profile-hero"><div class="eyebrow">PROFILE</div><h1>BOKBERA</h1><p>พื้นที่รวบรวมข้อมูลและกิจกรรม</p></div><div class="profile-content"><a class="profile-back" href="#profiles" onclick="showProfiles()">← BACK TO PROFILES</a><div class="profile-block"><h2>Profile & About</h2><p>พื้นที่สำหรับประวัติและข้อมูลที่ยืนยันแล้ว</p></div><div class="profile-block"><h2>Socials & Schedule</h2><p>รอเพิ่มช่องทางและตารางงานที่ตรวจสอบแล้ว</p></div><div class="profile-block"><h2>Journey & Highlights</h2><p>พื้นที่รวบรวมผลงานและช่วงเวลาสำคัญ</p></div></div></section>
+ <section class="profile-page" id="dexx" data-profile="dexx"><div class="profile-hero"><div class="eyebrow">GROUP PROFILE</div><h1>DEXX</h1><p>Galaxy Blue · Profile, Journey & Activities</p></div><div class="profile-content"><a class="profile-back" href="#profiles" onclick="showProfiles()">← BACK TO PROFILES</a><div class="profile-block"><h2>About DEXX</h2><p>พื้นที่สำหรับข้อมูลสมาชิก ประวัติ และช่องทางทางการ</p></div><div class="profile-block"><h2>Schedule & Works</h2><p>รออัปเดตตารางงาน ผลงาน และกิจกรรมที่ยืนยันแล้ว</p></div><div class="profile-block"><h2>Highlights</h2><p>พื้นที่รวบรวมไฮไลต์และรางวัล</p></div></div></section>
+</div>
+
+<section id="schedule">
+ <div class="schedule-shell">
+  <div class="schedule-titlebar"><h2>Upcoming Schedule</h2><a class="schedule-calendar-link" href="#schedule-list">View full calendar</a></div>
+  <div class="schedule-grid" id="schedule-list">
+   <article class="schedule-card schedule-duo"><div class="schedule-head"><span class="schedule-mark">TEETEEPOR</span><span class="schedule-status">UP NEXT</span></div><h3>ตารางงานคู่</h3><p>รวบรวมตารางงานและกิจกรรมร่วมกันของตี๋ตี๋และป๋อ</p><div class="schedule-empty">รอประกาศวัน เวลา และสถานที่อย่างเป็นทางการ</div></article>
+   <article class="schedule-card schedule-tee"><div class="schedule-head"><span class="schedule-mark">TEETEE</span><span class="schedule-status">UP NEXT</span></div><h3>ตารางงานตี๋ตี๋</h3><div class="schedule-empty">รอประกาศวัน เวลา และสถานที่อย่างเป็นทางการ</div></article>
+   <article class="schedule-card schedule-por"><div class="schedule-head"><span class="schedule-mark">POR</span><span class="schedule-status">UP NEXT</span></div><h3>ตารางงานป๋อ</h3><div class="schedule-empty">รอประกาศวัน เวลา และสถานที่อย่างเป็นทางการ</div></article>
+   <article class="schedule-card schedule-dexx"><div class="schedule-head"><span class="schedule-mark">DEXX</span><span class="schedule-status">UP NEXT</span></div><h3>DEXX SCHEDULE</h3><div class="schedule-empty">รอประกาศวัน เวลา และสถานที่อย่างเป็นทางการ</div></article>
+   <article class="schedule-card schedule-bokbera"><div class="schedule-head"><span class="schedule-mark">BOKBERA</span><span class="schedule-status">UP NEXT</span></div><h3>BOKBERA SCHEDULE</h3><div class="schedule-empty">รอประกาศวัน เวลา และสถานที่อย่างเป็นทางการ</div></article>
+  </div>
+  <p class="schedule-note">ป้าย UP NEXT ใช้เป็นตัวบอกหมวดตารางงานในระหว่างรอประกาศกำหนดการที่ยืนยันแล้ว</p>
+ </div>
+</section>
+
+<section id="works" style="background:#f1eff3;max-width:none">
+ <div style="max-width:1200px;margin:auto">
+  <div class="section-head">
+   <small>THEIR JOURNEY</small>
+   <h2>WORKS & NEWS</h2>
+   <p data-th="ผลงาน ข่าวสาร และความเคลื่อนไหว" data-en="WORKS, NEWS & UPDATES">ผลงาน ข่าวสาร และความเคลื่อนไหว</p>
+  </div>
+  <div class="card-grid">
+   <div class="info-card"><small>TEETEEPOR</small><h3 data-th="ผลงานคู่" data-en="Duo Works">ผลงานคู่</h3><p data-th="รวบรวมผลงานและกิจกรรมของตี๋ตี๋ป๋อ" data-en="TeeTeePor's joint works and activities.">รวบรวมผลงานและกิจกรรมของตี๋ตี๋ป๋อ</p></div>
+   <div class="info-card"><small>INDIVIDUAL</small><h3 data-th="ผลงานเดี่ยว" data-en="Individual Works">ผลงานเดี่ยว</h3><p data-th="ผลงานแยกตามศิลปิน" data-en="Individual artist projects and works.">ผลงานแยกตามศิลปิน</p></div>
+   <div class="info-card"><small>ARCHIVE</small><h3 data-th="คลังข่าวสาร" data-en="News Archive">คลังข่าวสาร</h3><p data-th="บันทึกข่าวสารและช่วงเวลาสำคัญ" data-en="A collection of news and memorable moments.">บันทึกข่าวสารและช่วงเวลาสำคัญ</p></div>
+  </div>
+ </div>
+</section>
+
+<section id="brands">
+ <div class="section-head">
+  <small>FASHION & COLLABORATIONS</small>
+  <h2>BRANDS & PROJECTS</h2>
+  <p data-th="แบรนด์ แฟชั่น และโปรเจกต์ต่าง ๆ" data-en="BRANDS, FASHION & PROJECTS">แบรนด์ แฟชั่น และโปรเจกต์ต่าง ๆ</p>
+ </div>
+ <div class="card-grid">
+  <div class="info-card"><small>BRANDS</small><h3 data-th="แบรนด์และแคมเปญ" data-en="Brands & Campaigns">แบรนด์และแคมเปญ</h3><p data-th="รวบรวมงานร่วมกับแบรนด์และแคมเปญต่าง ๆ" data-en="Brand collaborations and campaigns.">รวบรวมงานร่วมกับแบรนด์และแคมเปญต่าง ๆ</p></div>
+  <div class="info-card"><small>FASHION</small><h3 data-th="แฟชั่นและสไตล์" data-en="Fashion & Style">แฟชั่นและสไตล์</h3><p data-th="รวมลุค เสื้อผ้า และรายละเอียดแฟชั่น" data-en="Fashion looks, outfits and style details.">รวมลุค เสื้อผ้า และรายละเอียดแฟชั่น</p></div>
+  <div class="info-card"><small>FAN PROJECTS</small><h3 data-th="โปรเจกต์สนับสนุน" data-en="Support Projects">โปรเจกต์สนับสนุน</h3><p data-th="พื้นที่รวบรวมโปรเจกต์จากแฟน ๆ" data-en="Fan-led support projects and activities.">พื้นที่รวบรวมโปรเจกต์จากแฟน ๆ</p></div>
+ </div>
+</section>
+
+<div class="guide trend-guide" id="guide">
+ <div class="guide-inner trend-guide-inner">
+  <div class="trend-guide-heading">
+   <div>
+    <div class="trend-guide-kicker">BS / SUPPORT</div>
+    <h2>คู่มือปั่นแท็ก</h2>
+    <p data-th="แนวทางการเทรนด์และสนับสนุนแฮชแท็กไปด้วยกัน" data-en="A guide to trending and hashtag support together">แนวทางการเทรนด์และสนับสนุนแฮชแท็กไปด้วยกัน</p>
+   </div>
+   <a class="trend-guide-full" href="#guide" aria-label="เปิดคู่มือทั้งเล่ม">เปิดคู่มือทั้งเล่ม <span>→</span></a>
+  </div>
+  <div class="trend-guide-row">
+   <article class="trend-guide-card trend-basic">
+    <h3><span class="trend-guide-icon">▤</span> พื้นฐาน</h3>
+    <div class="trend-guide-topic"><h4>ดูตารางงานว่าวันนี้มีอะไร</h4><p>เวลาเริ่มและแท็กประจำวันอยู่ในหน้าตาราง</p></div>
+    <div class="trend-guide-topic"><h4>คัดลอกแฮชแท็กจากหน้าเว็บ</h4><p>ตรวจตัวสะกดและรูปแบบให้ตรงกับแท็กที่ประกาศ</p></div>
+    <div class="trend-guide-topic"><h4>โพสต์ในช่วงเวลาที่กำหนด</h4><p>เขียนข้อความที่เกี่ยวข้องด้วยถ้อยคำของตัวเอง ไม่โพสต์ซ้ำข้อความเดิม</p></div>
+   </article>
+   <article class="trend-guide-card trend-algorithm">
+    <h3><span class="trend-guide-icon">▦</span> อัลกอริทึม</h3>
+    <div class="trend-guide-topic"><h4>เทรนด์พิจารณาจากหลายปัจจัย</h4><p>ระบบดูความนิยมของหัวข้อในช่วงเวลานั้น โดยจำนวนโพสต์เป็นเพียงหนึ่งในหลายปัจจัย</p></div>
+    <div class="trend-guide-topic"><h4>เน้นบัญชีและโพสต์ที่มีคุณภาพ</h4><p>ระบบอาจกรองโพสต์สแปม บัญชีที่ไม่น่าเชื่อถือ และเนื้อหาที่ไม่เหมาะสม</p></div>
+    <div class="trend-guide-topic"><h4>มีส่วนร่วมอย่างเป็นธรรมชาติ</h4><p>รีโพสต์หรือตอบกลับเมื่อมีเนื้อหาที่เกี่ยวข้อง หลีกเลี่ยงการทำซ้ำหรือสแปม</p></div>
+   </article>
+   <article class="trend-guide-card trend-hashtag">
+    <h3><span class="trend-guide-icon">#</span> แฮชแท็ก</h3>
+    <div class="trend-guide-topic"><h4>แฮชแท็กต้องสะกดให้ตรงกัน</h4><p>ห้ามเว้นวรรคหรือใส่เครื่องหมายวรรคตอนกลางแฮชแท็ก</p></div>
+    <div class="trend-guide-topic"><h4>ใส่คีย์เวิร์ดในข้อความได้</h4><p>ค้นหาด้วยคำทั่วไปได้ แต่จะไม่ถูกจัดเป็นแฮชแท็กหากไม่มีเครื่องหมาย #</p></div>
+    <div class="trend-guide-topic"><h4>ใช้แฮชแท็กเท่าที่จำเป็น</h4><p>X แนะนำให้ใช้ไม่เกิน 2 แฮชแท็กต่อโพสต์ และหลีกเลี่ยงการยัดแท็กที่ไม่เกี่ยวข้อง</p></div>
+   </article>
+  </div>
+ </div>
+</div>
+
+<section id="links">
+ <div class="section-head">
+  <small>STAY CONNECTED</small>
+  <h2>OFFICIAL CHANNELS</h2>
+  <p data-th="ช่องทางติดตามที่เกี่ยวข้อง" data-en="PLACES TO FOLLOW">ช่องทางติดตามที่เกี่ยวข้อง</p>
+ </div>
+ <p class="intro" data-th="พื้นที่สำหรับรวบรวมลิงก์ช่องทางติดตามของศิลปินและช่องทางข่าวสารที่เกี่ยวข้อง จะเพิ่มลิงก์จริงเมื่อมีการตรวจสอบข้อมูลแล้ว"
+ data-en="A place to collect artist and related news links. Verified links will be added here.">
+ พื้นที่สำหรับรวบรวมลิงก์ช่องทางติดตามของศิลปินและช่องทางข่าวสารที่เกี่ยวข้อง จะเพิ่มลิงก์จริงเมื่อมีการตรวจสอบข้อมูลแล้ว
+ </p>
+</section>
+</main>
+
+<footer>
+ <h2>TEETEEPOR HOUSE</h2>
+ <p>THE TEEPOR HUB</p>
+ <p>A HOME TO SUPPORT, A HUB TO DISCOVER</p>
+ <div class="footer-links">
+  <a href="#home">HOME</a>
+  <a href="#profiles">PROFILES</a>
+  <a href="#works">WORKS</a>
+  <a href="#guide">TREND GUIDE</a>
+ </div>
+ <div class="copyright">
+  FAN-MADE WEBSITE · NOT AN OFFICIAL WEBSITE<br>
+  TEETEEPOR HOUSE © 2026
+ </div>
+</footer>
+
+<script>
+let currentLanguage = 'th';
+
+function toggleLanguage(){
+  currentLanguage = currentLanguage === 'th' ? 'en' : 'th';
+  document.documentElement.lang = currentLanguage;
+  document.querySelectorAll('[data-th]').forEach(element=>{
+    element.textContent = element.dataset[currentLanguage];
+  });
+}
+</script>
+</body>
+</html>
+
