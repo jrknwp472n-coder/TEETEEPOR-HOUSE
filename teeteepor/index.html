@@ -1,16 +1,21 @@
+
 <!DOCTYPE html>
 <html lang="th">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
 <title>TEETEEPOR HOUSE | THE TEEPOR HUB</title>
 <meta name="description" content="A home to support, a hub to discover.">
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+
 <style>
 :root{
   --bg:#fcfbfd;
+  --paper:#ffffff;
   --ink:#302d3a;
   --muted:#898492;
   --line:#eeeaf2;
@@ -18,645 +23,1436 @@
   --blue:#AFC4E8;
   --blend:#B9C5E8;
   --deep:#405987;
+  --soft-purple:#f3eff8;
+  --soft-blue:#f0f4fa;
 }
+
 *{
+  box-sizing:border-box;
   margin:0;
   padding:0;
-  box-sizing:border-box;
 }
+
 html{
   scroll-behavior:smooth;
+  scroll-padding-top:90px;
 }
+
 body{
   background:var(--bg);
   color:var(--ink);
   font-family:'Kanit',sans-serif;
   font-weight:300;
-  min-height:100vh;
+  line-height:1.7;
 }
+
 a{
   color:inherit;
   text-decoration:none;
 }
+
 button{
   font:inherit;
 }
+
+img{
+  display:block;
+  max-width:100%;
+}
+
+.serif{
+  font-family:'Playfair Display',serif;
+}
+
+.container{
+  width:min(1100px,88%);
+  margin:auto;
+}
+
+.eyebrow{
+  color:#8d82a1;
+  font-size:11px;
+  letter-spacing:3px;
+  font-weight:500;
+  text-transform:uppercase;
+}
+
+.section-heading{
+  text-align:center;
+  margin-bottom:38px;
+}
+
+.section-heading h2{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(27px,4vw,38px);
+  font-weight:500;
+  letter-spacing:1px;
+  line-height:1.25;
+  margin-top:8px;
+}
+
+.section-heading p{
+  color:var(--muted);
+  font-size:14px;
+  margin-top:9px;
+}
+
 /* HEADER */
-.header{
-  width:100%;
+
+.site-header{
   height:76px;
-  padding:0 6%;
+  position:sticky;
+  top:0;
+  z-index:1000;
+  background:rgba(252,251,253,.94);
+  backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--line);
+}
+
+.header-inner{
+  width:min(1160px,90%);
+  height:100%;
+  margin:auto;
   display:flex;
   align-items:center;
   justify-content:space-between;
-  background:rgba(252,251,253,.96);
-  border-bottom:1px solid var(--line);
-  position:sticky;
-  top:0;
-  z-index:100;
+  gap:14px;
 }
+
 .logo{
   font-family:'Playfair Display',serif;
-  font-size:19px;
+  font-size:20px;
   font-weight:600;
-  letter-spacing:2px;
-  color:var(--ink);
+  letter-spacing:.5px;
+  white-space:nowrap;
 }
-.header-right{
+
+.logo span{
+  color:#a995ca;
+}
+
+.header-actions{
   display:flex;
   align-items:center;
-  gap:22px;
+  gap:10px;
 }
-.language-button{
-  border:1px solid #e6e0ed;
-  background:transparent;
+
+.home-link,
+.language-btn,
+.menu-toggle{
+  border:1px solid var(--line);
+  background:#fff;
   color:var(--ink);
-  padding:6px 13px;
+  border-radius:30px;
+  padding:8px 15px;
   font-size:11px;
   letter-spacing:1px;
   cursor:pointer;
-  transition:.3s;
+  transition:.25s;
 }
-.language-button:hover{
-  background:#f1edf7;
+
+.home-link:hover,
+.language-btn:hover,
+.menu-toggle:hover{
+  background:var(--soft-purple);
+  border-color:var(--purple);
 }
-.menu-button{
-  width:34px;
-  height:34px;
-  border:0;
-  background:transparent;
-  display:flex;
-  flex-direction:column;
-  justify-content:center;
-  align-items:center;
-  gap:6px;
-  cursor:pointer;
+
+.menu-toggle{
+  width:39px;
+  height:39px;
+  padding:0;
+  display:grid;
+  place-items:center;
+  font-size:19px;
 }
-.menu-button span{
-  width:22px;
-  height:1.5px;
-  background:var(--ink);
-  transition:.3s;
-}
-.menu-button.active span:first-child{
-  transform:translateY(3.75px) rotate(45deg);
-}
-.menu-button.active span:last-child{
-  transform:translateY(-3.75px) rotate(-45deg);
-}
-/* MENU */
+
 .menu-panel{
-  position:fixed;
-  top:76px;
-  right:0;
-  width:100%;
-  max-width:340px;
-  padding:30px;
+  position:absolute;
+  right:5%;
+  top:68px;
+  width:min(300px,90vw);
   background:#fff;
   border:1px solid var(--line);
-  box-shadow:0 12px 30px rgba(50,40,70,.08);
-  z-index:99;
+  border-radius:15px;
+  padding:12px;
+  box-shadow:0 15px 40px rgba(55,45,75,.10);
   display:none;
 }
+
 .menu-panel.show{
   display:block;
 }
+
 .menu-panel a{
   display:block;
-  padding:13px 0;
-  border-bottom:1px solid var(--line);
+  padding:12px 14px;
+  border-radius:9px;
   font-size:13px;
-  letter-spacing:.5px;
   transition:.2s;
 }
+
 .menu-panel a:hover{
-  color:#8c79b3;
-  padding-left:5px;
+  background:var(--soft-purple);
 }
-/* MAIN */
-main{
-  width:min(1100px,88%);
-  margin:0 auto;
-}
+
 /* HERO */
+
 .hero{
-  padding:45px 0 35px;
-  text-align:center;
+  padding:75px 0 70px;
+  background:
+    radial-gradient(circle at 15% 15%,rgba(201,184,232,.28),transparent 35%),
+    radial-gradient(circle at 90% 80%,rgba(175,196,232,.32),transparent 38%),
+    #faf9fc;
 }
-/* PROFILE */
-.hero-profile{
-  width:min(100%,680px);
-  margin:0 auto;
+
+.hero-inner{
+  width:min(1080px,88%);
+  margin:auto;
   display:grid;
-  grid-template-columns:minmax(0,260px) 1fr;
+  grid-template-columns:1.05fr .95fr;
   align-items:center;
-  gap:28px;
-  text-align:left;
+  gap:65px;
 }
-.hero-photo{
-  width:100%;
-  aspect-ratio:4/5;
-  overflow:hidden;
-  background:linear-gradient(135deg,#e8e0f0,#e1eaf4);
-  border:1px solid #e5dfeb;
+
+.hero-image{
+  position:relative;
 }
-.hero-photo img{
+
+.hero-image img{
   width:100%;
-  height:100%;
+  aspect-ratio:4/4.4;
   object-fit:cover;
-  display:block;
+  object-position:center;
+  border-radius:180px 180px 18px 18px;
+  box-shadow:0 18px 45px rgba(72,60,100,.10);
 }
-.hero-profile-text{
-  display:flex;
-  flex-direction:column;
-  justify-content:center;
-  align-items:flex-start;
+
+.hero-image::after{
+  content:"";
+  position:absolute;
+  inset:13px -13px -13px 13px;
+  border:1px solid rgba(169,149,202,.5);
+  border-radius:180px 180px 18px 18px;
+  z-index:0;
+  pointer-events:none;
 }
-.hero-name{
-  font-family:'Playfair Display','Kanit',serif;
-  font-size:23px;
-  letter-spacing:2px;
-  color:var(--ink);
+
+.hero-image img{
+  position:relative;
+  z-index:1;
+}
+
+.hero-copy{
+  padding:10px 0;
+}
+
+.hero-copy .eyebrow{
   margin-bottom:15px;
 }
-.hero-description{
-  margin:0;
-  font-size:13px;
-  font-weight:300;
-  line-height:2.1;
-  color:#77717f;
-  text-align:left;
-}
-.profile-line{
-  width:35px;
-  height:2px;
-  background:var(--blend);
-  margin-top:20px;
-}
-/* TABLET */
-@media(max-width:900px){
-  .hero-profile{
-    width:min(100%,600px);
-    grid-template-columns:minmax(0,220px) 1fr;
-    gap:22px;
-  }
-}
-/* CATEGORY SECTION */
-.category-section{
-  padding:65px 0 75px;
-}
-.section-heading{
-  text-align:center;
-  margin-bottom:35px;
-}
-.section-heading .eyebrow{
-  font-size:10px;
-  letter-spacing:3px;
-  color:var(--muted);
-  margin-bottom:10px;
-}
-.section-heading h2{
-  font-family:'Playfair Display','Kanit',serif;
-  font-size:27px;
+
+.hero-copy h1{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(43px,6vw,68px);
   font-weight:500;
-  letter-spacing:1px;
-  color:var(--ink);
+  letter-spacing:2px;
+  line-height:1.08;
 }
-.section-heading p{
-  margin-top:8px;
+
+.hero-copy h1 span{
+  display:block;
+  color:#a995ca;
+}
+
+.hero-line{
+  width:55px;
+  height:2px;
+  background:linear-gradient(90deg,var(--purple),var(--blue));
+  margin:23px 0;
+}
+
+.hero-copy h3{
   font-size:12px;
-  color:#96909d;
-  line-height:1.8;
+  letter-spacing:3px;
+  font-weight:500;
+  color:#746b83;
 }
-/* CATEGORY GRID */
-.category-grid{
+
+.hero-description{
+  margin-top:17px;
+  color:#777482;
+  font-size:14px;
+  line-height:2;
+}
+
+.hero-button{
+  display:inline-flex;
+  align-items:center;
+  gap:15px;
+  margin-top:27px;
+  padding:12px 21px;
+  border-radius:30px;
+  background:linear-gradient(110deg,#d9cdea,#c8d7ee);
+  color:#40394e;
+  font-size:11px;
+  letter-spacing:1.5px;
+  transition:.25s;
+}
+
+.hero-button:hover{
+  transform:translateY(-3px);
+  box-shadow:0 8px 20px rgba(130,110,165,.16);
+}
+
+/* QUICK MENU */
+
+.quick-section{
+  padding:65px 0 75px;
+  background:#fff;
+}
+
+.quick-grid{
   display:grid;
   grid-template-columns:repeat(3,1fr);
-  gap:16px;
+  gap:18px;
 }
-.category-card{
-  position:relative;
-  min-height:155px;
-  padding:24px 22px;
+
+.quick-card{
+  min-height:145px;
+  padding:25px 20px;
   border:1px solid var(--line);
-  background:#fff;
+  border-radius:14px;
   display:flex;
   flex-direction:column;
-  justify-content:space-between;
-  transition:transform .3s, box-shadow .3s, border-color .3s;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  transition:.25s;
 }
-.category-card:hover{
-  transform:translateY(-4px);
-  box-shadow:0 10px 25px rgba(70,55,95,.06);
-  border-color:#dcd3e9;
+
+.quick-card:nth-child(1){
+  background:#f7f3fb;
 }
-.category-number{
+
+.quick-card:nth-child(2){
+  background:#f2f6fb;
+}
+
+.quick-card:nth-child(3){
+  background:#f5f4fa;
+}
+
+.quick-card:hover{
+  transform:translateY(-5px);
+  border-color:var(--blend);
+  box-shadow:0 12px 25px rgba(60,50,80,.07);
+}
+
+.quick-number{
   font-family:'Playfair Display',serif;
-  font-size:13px;
+  color:#a394bb;
+  font-size:25px;
+  line-height:1;
+  margin-bottom:12px;
+}
+
+.quick-card h3{
+  font-size:14px;
+  font-weight:500;
   letter-spacing:1px;
-  color:#aaa2b5;
 }
-.category-card h3{
-  font-size:15px;
-  font-weight:400;
-  line-height:1.6;
-  color:var(--ink);
-  margin-top:17px;
-}
-.category-card p{
-  font-size:10px;
-  letter-spacing:.5px;
-  color:#a19ba8;
+
+.quick-card p{
+  color:var(--muted);
+  font-size:11px;
   margin-top:5px;
 }
-.category-arrow{
+
+/* JOURNEY */
+
+.journey-section{
+  padding:85px 0 95px;
+  background:
+    linear-gradient(180deg,#f8f6fb 0%,#fbfafd 100%);
+}
+
+.journey-intro{
+  max-width:600px;
+  margin:-18px auto 55px;
+  text-align:center;
+  color:var(--muted);
+  font-size:14px;
+  line-height:1.9;
+}
+
+.journey-list{
+  position:relative;
+  max-width:850px;
+  margin:auto;
+}
+
+.journey-list::before{
+  content:"";
   position:absolute;
-  right:21px;
-  bottom:22px;
-  font-size:17px;
-  color:#aaa1b8;
-  transition:.3s;
+  top:10px;
+  bottom:10px;
+  left:50%;
+  width:1px;
+  background:linear-gradient(
+    to bottom,
+    var(--purple),
+    var(--blue),
+    #e9e4ef
+  );
+  transform:translateX(-50%);
 }
-.category-card:hover .category-arrow{
-  right:16px;
-  color:#81709e;
+
+.journey-item{
+  position:relative;
+  display:grid;
+  grid-template-columns:1fr 70px 1fr;
+  align-items:center;
+  margin-bottom:38px;
 }
-/* CATEGORY ACCENTS */
-.category-card:nth-child(1){border-top:2px solid var(--purple);}
-.category-card:nth-child(2){border-top:2px solid var(--blue);}
-.category-card:nth-child(3){border-top:2px solid var(--blend);}
-.category-card:nth-child(4){border-top:2px solid #d8c9e9;}
-.category-card:nth-child(5){border-top:2px solid #c4d0ec;}
-.category-card:nth-child(6){border-top:2px solid #d4cbe9;}
-.category-card:nth-child(7){border-top:2px solid #c3cce8;}
-.category-card:nth-child(8){border-top:2px solid #d8d0e9;}
-.category-card:nth-child(9){border-top:2px solid #c5d2e9;}
-.category-card:nth-child(10){border-top:2px solid #d0c4e7;}
-.category-card:nth-child(11){border-top:2px solid var(--deep);}
+
+.journey-item:last-child{
+  margin-bottom:0;
+}
+
+.journey-content{
+  background:#fff;
+  border:1px solid var(--line);
+  border-radius:14px;
+  padding:25px;
+  box-shadow:0 8px 25px rgba(55,45,75,.035);
+  transition:.25s;
+}
+
+.journey-content:hover{
+  transform:translateY(-4px);
+  box-shadow:0 12px 28px rgba(55,45,75,.08);
+}
+
+.journey-item:nth-child(odd) .journey-content{
+  grid-column:1;
+}
+
+.journey-item:nth-child(odd) .journey-photo{
+  grid-column:3;
+}
+
+.journey-item:nth-child(even) .journey-content{
+  grid-column:3;
+  grid-row:1;
+}
+
+.journey-item:nth-child(even) .journey-photo{
+  grid-column:1;
+  grid-row:1;
+}
+
+.journey-dot{
+  grid-column:2;
+  grid-row:1;
+  width:13px;
+  height:13px;
+  border-radius:50%;
+  background:var(--blend);
+  border:3px solid #fff;
+  box-shadow:0 0 0 1px #c8badc;
+  justify-self:center;
+  z-index:2;
+}
+
+.journey-photo{
+  overflow:hidden;
+  border-radius:13px;
+  background:#f1edf6;
+  min-height:190px;
+}
+
+.journey-photo img{
+  width:100%;
+  height:210px;
+  object-fit:cover;
+}
+
+.journey-tag{
+  color:#9b8bb5;
+  font-size:10px;
+  letter-spacing:2px;
+  font-weight:500;
+}
+
+.journey-content h3{
+  font-family:'Playfair Display',serif;
+  font-size:25px;
+  font-weight:500;
+  margin:7px 0 10px;
+}
+
+.journey-content p{
+  color:var(--muted);
+  font-size:13px;
+  line-height:1.9;
+}
+
+.journey-link{
+  display:inline-flex;
+  align-items:center;
+  gap:9px;
+  margin-top:17px;
+  font-size:10px;
+  letter-spacing:1.5px;
+  color:#827397;
+  font-weight:500;
+}
+
+.journey-link:hover{
+  color:#55466e;
+}
+
+/* EXPLORE */
+
+.explore-section{
+  padding:85px 0 95px;
+  background:#fff;
+}
+
+.explore-grid{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:17px;
+}
+
+.explore-card{
+  position:relative;
+  min-height:170px;
+  padding:27px;
+  border-radius:14px;
+  overflow:hidden;
+  display:flex;
+  flex-direction:column;
+  justify-content:flex-end;
+  border:1px solid var(--line);
+  transition:.25s;
+}
+
+.explore-card:nth-child(1){
+  background:linear-gradient(135deg,#f0eaf7,#faf8fc);
+}
+
+.explore-card:nth-child(2){
+  background:linear-gradient(135deg,#edf2fa,#fafbfe);
+}
+
+.explore-card:nth-child(3){
+  background:linear-gradient(135deg,#f3eff8,#f8f7fb);
+}
+
+.explore-card:nth-child(4){
+  background:linear-gradient(135deg,#edf2f8,#f8f9fc);
+}
+
+.explore-card:hover{
+  transform:translateY(-4px);
+  border-color:#d8cce8;
+}
+
+.explore-number{
+  position:absolute;
+  right:22px;
+  top:12px;
+  font-family:'Playfair Display',serif;
+  font-size:52px;
+  color:rgba(120,105,150,.12);
+}
+
+.explore-card h3{
+  font-family:'Playfair Display',serif;
+  font-size:24px;
+  font-weight:500;
+}
+
+.explore-card p{
+  color:var(--muted);
+  font-size:12px;
+  margin-top:4px;
+}
+
+.explore-arrow{
+  margin-top:13px;
+  font-size:11px;
+  letter-spacing:1.5px;
+  color:#857699;
+}
+
+/* ALL CATEGORIES */
+
+.archive-section{
+  padding:55px 0 75px;
+  background:#faf9fc;
+}
+
+.archive-heading{
+  text-align:center;
+  margin-bottom:25px;
+}
+
+.archive-heading h2{
+  font-family:'Playfair Display',serif;
+  font-weight:500;
+  font-size:25px;
+}
+
+.archive-heading p{
+  color:var(--muted);
+  font-size:12px;
+  margin-top:5px;
+}
+
+.archive-grid{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:10px;
+}
+
+.archive-link{
+  padding:13px 12px;
+  text-align:center;
+  background:#fff;
+  border:1px solid var(--line);
+  border-radius:9px;
+  font-size:12px;
+  transition:.2s;
+}
+
+.archive-link:hover{
+  background:var(--soft-purple);
+  border-color:var(--purple);
+}
+
 /* FOOTER */
-.footer{
-  border-top:1px solid var(--line);
-  padding:32px 6%;
+
+.site-footer{
+  padding:42px 20px 25px;
+  background:#eeeaf3;
   text-align:center;
 }
+
 .footer-logo{
   font-family:'Playfair Display',serif;
-  font-size:17px;
-  letter-spacing:2px;
-  color:var(--ink);
+  font-size:22px;
+  font-weight:600;
+  letter-spacing:1px;
 }
-.footer-text{
-  margin-top:9px;
+
+.footer-tagline{
+  color:#797184;
+  font-size:10px;
+  letter-spacing:2px;
+  margin-top:7px;
+}
+
+.back-top{
+  display:inline-block;
+  margin:20px 0;
+  padding:8px 17px;
+  border:1px solid #d9d0e4;
+  border-radius:30px;
   font-size:10px;
   letter-spacing:1px;
-  color:#aaa3b0;
 }
-.footer-copy{
-  margin-top:15px;
-  font-size:9px;
-  color:#b8b2bd;
+
+.copyright{
+  border-top:1px solid rgba(100,85,120,.12);
+  padding-top:17px;
+  color:#898492;
+  font-size:10px;
+  letter-spacing:.5px;
 }
-/* MOBILE */
+
+/* LANGUAGE */
+
+[data-en]{
+  transition:opacity .15s;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:800px){
+
+  .hero-inner{
+    gap:35px;
+  }
+
+  .journey-item{
+    grid-template-columns:1fr 40px 1fr;
+  }
+
+  .journey-content{
+    padding:19px;
+  }
+
+  .journey-content h3{
+    font-size:21px;
+  }
+
+  .journey-photo img{
+    height:180px;
+  }
+
+  .archive-grid{
+    grid-template-columns:repeat(3,1fr);
+  }
+}
+
 @media(max-width:600px){
-  .header{
-    height:65px;
-    padding:0 5%;
+
+  .site-header{
+    height:66px;
   }
-  .menu-panel{
-    top:65px;
+
+  .header-inner{
+    width:92%;
   }
-  main{
-    width:90%;
-  }
-  .hero{
-    padding:35px 0 25px;
-  }
-  .hero-profile{
-    width:100%;
-    grid-template-columns:minmax(0,42%) 1fr;
-    gap:15px;
-  }
-  .hero-name{
+
+  .logo{
     font-size:17px;
-    margin-bottom:9px;
-    letter-spacing:1px;
   }
-  .hero-description{
+
+  .home-link{
+    padding:7px 10px;
+    font-size:9px;
+  }
+
+  .language-btn{
+    padding:7px 10px;
     font-size:10px;
-    line-height:1.85;
   }
-  .profile-line{
-    margin-top:12px;
+
+  .header-actions{
+    gap:6px;
   }
-  .category-section{
+
+  .menu-toggle{
+    width:35px;
+    height:35px;
+  }
+
+  .menu-panel{
+    top:60px;
+  }
+
+  .hero{
     padding:48px 0 55px;
   }
-  .category-grid{
-    grid-template-columns:repeat(2,1fr);
-    gap:11px;
+
+  .hero-inner{
+    grid-template-columns:1fr;
+    gap:30px;
+    width:84%;
   }
-  .category-card{
-    min-height:140px;
-    padding:18px 15px;
+
+  .hero-image{
+    width:78%;
+    margin:auto;
   }
-  .category-card h3{
-    font-size:13px;
+
+  .hero-image img{
+    aspect-ratio:4/4.2;
   }
-  .category-card p{
+
+  .hero-copy{
+    text-align:center;
+  }
+
+  .hero-copy .eyebrow{
     font-size:9px;
   }
-  .category-arrow{
+
+  .hero-copy h1{
+    font-size:49px;
+  }
+
+  .hero-line{
+    margin:17px auto;
+  }
+
+  .hero-description{
+    font-size:13px;
+    text-align:left;
+  }
+
+  .hero-button{
+    margin-top:20px;
+  }
+
+  .quick-section{
+    padding:48px 0 55px;
+  }
+
+  .quick-grid{
+    gap:9px;
+  }
+
+  .quick-card{
+    min-height:120px;
+    padding:15px 7px;
+  }
+
+  .quick-number{
+    font-size:21px;
+  }
+
+  .quick-card h3{
+    font-size:10px;
+    letter-spacing:.4px;
+  }
+
+  .quick-card p{
+    font-size:9px;
+  }
+
+  .journey-section,
+  .explore-section{
+    padding:62px 0 70px;
+  }
+
+  .section-heading{
+    margin-bottom:30px;
+  }
+
+  .journey-intro{
+    margin:-12px auto 35px;
+    font-size:12px;
+  }
+
+  .journey-list{
+    max-width:440px;
+  }
+
+  .journey-list::before{
+    left:8px;
+  }
+
+  .journey-item{
+    display:grid;
+    grid-template-columns:17px 1fr;
+    gap:12px;
+    margin-bottom:25px;
+  }
+
+  .journey-dot{
+    grid-column:1;
+    grid-row:1 / span 2;
+    justify-self:start;
+    margin-top:25px;
+  }
+
+  .journey-item:nth-child(odd) .journey-content,
+  .journey-item:nth-child(even) .journey-content{
+    grid-column:2;
+    grid-row:1;
+  }
+
+  .journey-item:nth-child(odd) .journey-photo,
+  .journey-item:nth-child(even) .journey-photo{
+    grid-column:2;
+    grid-row:2;
+  }
+
+  .journey-content{
+    padding:20px;
+  }
+
+  .journey-content h3{
+    font-size:23px;
+  }
+
+  .journey-content p{
+    font-size:12px;
+  }
+
+  .journey-photo img{
+    height:190px;
+  }
+
+  .explore-grid{
+    gap:10px;
+  }
+
+  .explore-card{
+    min-height:140px;
+    padding:17px;
+  }
+
+  .explore-card h3{
+    font-size:18px;
+  }
+
+  .explore-card p{
+    font-size:10px;
+  }
+
+  .explore-number{
+    font-size:40px;
     right:13px;
-    bottom:15px;
+  }
+
+  .archive-grid{
+    grid-template-columns:repeat(2,1fr);
   }
 }
+
 @media(max-width:380px){
-  .hero-profile{
-    gap:11px;
-  }
-  .hero-name{
+
+  .logo{
     font-size:15px;
   }
-  .hero-description{
+
+  .home-link{
+    padding:6px 8px;
+  }
+
+  .hero-copy h1{
+    font-size:42px;
+  }
+
+  .quick-card h3{
     font-size:9px;
-    line-height:1.75;
   }
-  .category-card{
-    padding:15px 12px;
-    min-height:135px;
-  }
-  .category-card h3{
-    font-size:12px;
+
+  .explore-card h3{
+    font-size:16px;
   }
 }
 </style>
 </head>
+
 <body>
+
 <!-- HEADER -->
-<header class="header">
-  <a href="../index.html" class="logo">
-    TEETEEPOR HOUSE
-  </a>
-  <div class="header-right">
-    <button class="language-button" id="languageButton" type="button">
-      EN
-    </button>
-    <button class="menu-button" id="menuButton"
-      type="button" aria-label="Open menu"
-      aria-expanded="false">
-      <span></span>
-      <span></span>
-    </button>
+<header class="site-header" id="top">
+  <div class="header-inner">
+
+    <a href="../index.html" class="logo">
+      TEETEEPOR <span>HOUSE</span>
+    </a>
+
+    <div class="header-actions">
+      <a href="../index.html" class="home-link">← HOME</a>
+
+      <button class="language-btn" id="languageBtn" type="button">
+        EN
+      </button>
+
+      <button class="menu-toggle" id="menuToggle"
+        type="button" aria-label="Open menu"
+        aria-expanded="false">
+        ☰
+      </button>
+    </div>
   </div>
+
+  <nav class="menu-panel" id="menuPanel">
+    <a href="../index.html">HOME</a>
+    <a href="#hero">ABOUT TEETEEPOR</a>
+    <a href="#quick-menu">QUICK MENU</a>
+    <a href="#journey">THEIR JOURNEY</a>
+    <a href="#explore">EXPLORE</a>
+    <a href="category.html?cat=profile">ALL PROFILES</a>
+    <a href="category.html?cat=schedule">SCHEDULE</a>
+  </nav>
 </header>
-<!-- MENU -->
-<nav class="menu-panel" id="menuPanel">
-  <a href="../index.html"
-     data-th="หน้าแรก"
-     data-en="HOME">หน้าแรก</a>
-  <a href="index.html"
-     data-th="TEETEEPOR"
-     data-en="TEETEEPOR">TEETEEPOR</a>
-  <a href="../index.html#categories"
-     data-th="หมวดหมู่ทั้งหมด"
-     data-en="ALL CATEGORIES">หมวดหมู่ทั้งหมด</a>
-</nav>
+
+
 <main>
-  <!-- HERO -->
-  <section class="hero">
-    <!-- PROFILE -->
-    <div class="hero-profile">
-      <div class="hero-photo">
-        <img src="../images/teeteepor.jpg"
-             alt="TEETEEPOR"
-             loading="eager">
-      </div>
-      <div class="hero-profile-text">
-        <div class="hero-name"
-             data-th="ตี๋ตี๋ป๋อ"
-             data-en="TEETEEPOR">
-          ตี๋ตี๋ป๋อ
-        </div>
-        <p class="hero-description"
-           data-th="จุดเริ่มต้นของตี๋ตี๋ป๋อเกิดขึ้นในรายการ DMD Friendship The Reality: It Takes Two เมื่อเส้นทางของตี๋ตี๋และป๋อได้มาบรรจบกัน ทั้งสองได้ทำกิจกรรมและเรียนรู้กันผ่านรายการ ก่อนจะตัดสินใจเลือกกันเป็นพาร์ตเนอร์อย่างเป็นทางการ คว้ารางวัล Best Partner และเริ่มต้นเดินทางร่วมกันในฐานะคู่พาร์ตเนอร์ที่พร้อมเติบโตไปด้วยกัน"
-           data-en="TEETEEPOR's story began on DMD Friendship The Reality: It Takes Two, where TeeTee and Por's paths crossed. Through shared activities and experiences, they got to know each other and eventually chose one another as official partners, winning the Best Partner award and beginning their journey together.">
-          จุดเริ่มต้นของตี๋ตี๋ป๋อเกิดขึ้นในรายการ DMD Friendship The Reality: It Takes Two เมื่อเส้นทางของตี๋ตี๋และป๋อได้มาบรรจบกัน ทั้งสองได้ทำกิจกรรมและเรียนรู้กันผ่านรายการ ก่อนจะตัดสินใจเลือกกันเป็นพาร์ตเนอร์อย่างเป็นทางการ คว้ารางวัล Best Partner และเริ่มต้นเดินทางร่วมกันในฐานะคู่พาร์ตเนอร์ที่พร้อมเติบโตไปด้วยกัน
-        </p>
-        <div class="profile-line"></div>
-      </div>
+
+<!-- HERO -->
+<section class="hero" id="hero">
+  <div class="hero-inner">
+
+    <div class="hero-image">
+      <img src="../images/teeteepor.jpg"
+        alt="TEETEE and POR">
     </div>
-  </section>
-  <!-- CATEGORIES -->
-  <section class="category-section" id="categories">
-    <div class="section-heading">
+
+    <div class="hero-copy">
+
       <div class="eyebrow"
-           data-th="EXPLORE THEIR STORY"
-           data-en="EXPLORE THEIR STORY">
-        EXPLORE THEIR STORY
+        data-th="ยินดีต้อนรับสู่ TEETEEPOR HOUSE"
+        data-en="WELCOME TO TEETEEPOR HOUSE">
+        ยินดีต้อนรับสู่ TEETEEPOR HOUSE
       </div>
-      <h2 data-th="ข้อมูลและผลงาน"
-          data-en="TEETEEPOR ARCHIVE">
-        ข้อมูลและผลงาน
-      </h2>
-      <p data-th="รวบรวมทุกเรื่องราว ผลงาน และช่วงเวลาสำคัญไว้ในที่เดียว"
-         data-en="A collection of their works, stories and memorable moments.">
-        รวบรวมทุกเรื่องราว ผลงาน และช่วงเวลาสำคัญไว้ในที่เดียว
+
+      <h1>
+        TEE<span>TEEPOR</span>
+      </h1>
+
+      <div class="hero-line"></div>
+
+      <h3>THE TEEPOR HUB</h3>
+
+      <p class="hero-description"
+        data-th="จุดเริ่มต้นของตี๋ตี๋ป๋อเกิดขึ้นในรายการ DMD Friendship The Reality: It Takes Two เมื่อเส้นทางของตี๋ตี๋และป๋อได้มาบรรจบกัน ทั้งสองได้ทำกิจกรรมและเรียนรู้กันผ่านรายการ ก่อนจะตัดสินใจเลือกกันเป็นพาร์ตเนอร์อย่างเป็นทางการ คว้ารางวัล Best Partner และเริ่มต้นเดินทางร่วมกันในฐานะคู่พาร์ตเนอร์ที่พร้อมเติบโตไปด้วยกัน"
+        data-en="TEETEEPOR's story began on DMD Friendship The Reality: It Takes Two, where TeeTee and Por's paths crossed. Through shared activities and experiences, they got to know each other and eventually chose one another as official partners, winning the Best Partner award and beginning their journey together.">
+
+        จุดเริ่มต้นของตี๋ตี๋ป๋อเกิดขึ้นในรายการ
+        DMD Friendship The Reality: It Takes Two
+        เมื่อเส้นทางของตี๋ตี๋และป๋อได้มาบรรจบกัน
+        ทั้งสองได้ทำกิจกรรมและเรียนรู้กันผ่านรายการ
+        ก่อนจะตัดสินใจเลือกกันเป็นพาร์ตเนอร์อย่างเป็นทางการ
+        คว้ารางวัล Best Partner และเริ่มต้นเดินทางร่วมกัน
+        ในฐานะคู่พาร์ตเนอร์ที่พร้อมเติบโตไปด้วยกัน
+
       </p>
+
+      <a href="#journey" class="hero-button">
+        DISCOVER THEIR JOURNEY <span>→</span>
+      </a>
+
     </div>
-    <div class="category-grid">
-      <a href="category.html?cat=profile"
-         class="category-card">
-        <span class="category-number">01</span>
-        <div>
-          <h3 data-th="ประวัติและข้อมูลส่วนตัว"
-              data-en="PROFILE & BIOGRAPHY">ประวัติและข้อมูลส่วนตัว</h3>
-          <p data-th="ทำความรู้จักทั้งสองคน"
-             data-en="GET TO KNOW THEM">ทำความรู้จักทั้งสองคน</p>
-        </div>
-        <span class="category-arrow">↗</span>
+  </div>
+</section>
+
+
+<!-- QUICK MENU -->
+<section class="quick-section" id="quick-menu">
+  <div class="container">
+
+    <div class="section-heading">
+      <div class="eyebrow">GET TO KNOW THEM</div>
+      <h2>QUICK MENU</h2>
+      <p>เริ่มต้นทำความรู้จักและติดตามเรื่องราวของทั้งคู่</p>
+    </div>
+
+    <div class="quick-grid">
+
+      <a href="category.html?cat=profile&person=teetee"
+        class="quick-card">
+        <div class="quick-number">01</div>
+        <h3>TEETEE PROFILE</h3>
+        <p>Get to know TeeTee</p>
       </a>
-      <a href="category.html?cat=series"
-         class="category-card">
-        <span class="category-number">02</span>
-        <div>
-          <h3 data-th="ซีรีส์และภาพยนตร์"
-              data-en="SERIES & FILMS">ซีรีส์และภาพยนตร์</h3>
-          <p data-th="ผลงานการแสดง"
-             data-en="ACTING WORKS">ผลงานการแสดง</p>
-        </div>
-        <span class="category-arrow">↗</span>
+
+      <a href="category.html?cat=profile&person=por"
+        class="quick-card">
+        <div class="quick-number">02</div>
+        <h3>POR PROFILE</h3>
+        <p>Get to know Por</p>
       </a>
-      <a href="category.html?cat=music"
-         class="category-card">
-        <span class="category-number">03</span>
-        <div>
-          <h3 data-th="เพลงและผลงานเพลง"
-              data-en="MUSIC & SONGS">เพลงและผลงานเพลง</h3>
-          <p data-th="เพลงและผลงานดนตรี"
-             data-en="MUSICAL WORKS">เพลงและผลงานดนตรี</p>
-        </div>
-        <span class="category-arrow">↗</span>
-      </a>
-      <a href="category.html?cat=variety"
-         class="category-card">
-        <span class="category-number">04</span>
-        <div>
-          <h3 data-th="รายการโทรทัศน์และวาไรตี้"
-              data-en="TV & VARIETY SHOWS">รายการโทรทัศน์และวาไรตี้</h3>
-          <p data-th="รายการและเรียลลิตี้"
-             data-en="SHOWS & REALITY">รายการและเรียลลิตี้</p>
-        </div>
-        <span class="category-arrow">↗</span>
-      </a>
-      <a href="category.html?cat=concerts"
-         class="category-card">
-        <span class="category-number">05</span>
-        <div>
-          <h3 data-th="คอนเสิร์ต"
-              data-en="CONCERTS">คอนเสิร์ต</h3>
-          <p data-th="เวทีและการแสดง"
-             data-en="LIVE PERFORMANCES">เวทีและการแสดง</p>
-        </div>
-        <span class="category-arrow">↗</span>
-      </a>
-      <a href="category.html?cat=brands"
-         class="category-card">
-        <span class="category-number">06</span>
-        <div>
-          <h3 data-th="แบรนด์และพรีเซนเตอร์"
-              data-en="BRANDS & ENDORSEMENTS">แบรนด์และพรีเซนเตอร์</h3>
-          <p data-th="งานร่วมกับแบรนด์ต่าง ๆ"
-             data-en="BRAND COLLABORATIONS">งานร่วมกับแบรนด์ต่าง ๆ</p>
-        </div>
-        <span class="category-arrow">↗</span>
-      </a>
-      <a href="category.html?cat=fashion"
-         class="category-card">
-        <span class="category-number">07</span>
-        <div>
-          <h3 data-th="แฟชั่นและนิตยสาร"
-              data-en="FASHION & MAGAZINES">แฟชั่นและนิตยสาร</h3>
-          <p data-th="แฟชั่นและภาพถ่าย"
-             data-en="FASHION & PHOTOGRAPHY">แฟชั่นและภาพถ่าย</p>
-        </div>
-        <span class="category-arrow">↗</span>
-      </a>
-      <a href="category.html?cat=events"
-         class="category-card">
-        <span class="category-number">08</span>
-        <div>
-          <h3 data-th="งานอีเวนต์และการปรากฏตัว"
-              data-en="EVENTS & APPEARANCES">งานอีเวนต์และการปรากฏตัว</h3>
-          <p data-th="กิจกรรมและงานพิเศษ"
-             data-en="SPECIAL EVENTS">กิจกรรมและงานพิเศษ</p>
-        </div>
-        <span class="category-arrow">↗</span>
-      </a>
-      <a href="category.html?cat=awards"
-         class="category-card">
-        <span class="category-number">09</span>
-        <div>
-          <h3 data-th="รางวัลและความสำเร็จ"
-              data-en="AWARDS & ACHIEVEMENTS">รางวัลและความสำเร็จ</h3>
-          <p data-th="ความสำเร็จในเส้นทาง"
-             data-en="MILESTONES & HONORS">ความสำเร็จในเส้นทาง</p>
-        </div>
-        <span class="category-arrow">↗</span>
-      </a>
-      <a href="category.html?cat=projects"
-         class="category-card">
-        <span class="category-number">10</span>
-        <div>
-          <h3 data-th="ผลงานและโปรเจกต์"
-              data-en="WORKS & PROJECTS">ผลงานและโปรเจกต์</h3>
-          <p data-th="โปรเจกต์และกิจกรรมพิเศษ"
-             data-en="PROJECTS & SPECIAL WORKS">โปรเจกต์และกิจกรรมพิเศษ</p>
-        </div>
-        <span class="category-arrow">↗</span>
-      </a>
+
       <a href="category.html?cat=schedule"
-         class="category-card">
-        <span class="category-number">11</span>
-        <div>
-          <h3 data-th="ตารางงาน"
-              data-en="SCHEDULE">ตารางงาน</h3>
-          <p data-th="ติดตามกำหนดการต่าง ๆ"
-             data-en="UPCOMING ACTIVITIES">ติดตามกำหนดการต่าง ๆ</p>
-        </div>
-        <span class="category-arrow">↗</span>
+        class="quick-card">
+        <div class="quick-number">03</div>
+        <h3>SCHEDULE</h3>
+        <p>Follow their activities</p>
       </a>
+
     </div>
-  </section>
+  </div>
+</section>
+
+
+<!-- THEIR JOURNEY -->
+<section class="journey-section" id="journey">
+  <div class="container">
+
+    <div class="section-heading">
+      <div class="eyebrow">EVERY STEP, EVERY STORY</div>
+      <h2>THEIR JOURNEY</h2>
+      <p>ทุกช่วงเวลา ทุกผลงาน และทุกก้าวของการเดินทาง</p>
+    </div>
+
+    <p class="journey-intro">
+      เรื่องราวการเดินทางของตี๋ตี๋และป๋อ
+      ตั้งแต่จุดเริ่มต้นจนถึงผลงานและช่วงเวลาสำคัญ
+      ที่อยากรวบรวมไว้ให้ทุกคนได้ย้อนกลับมาค้นพบ
+    </p>
+
+    <div class="journey-list">
+
+      <!-- 01 THE BEGINNING -->
+      <article class="journey-item">
+
+        <div class="journey-content">
+          <div class="journey-tag">CHAPTER 01</div>
+          <h3>THE BEGINNING</h3>
+
+          <p>
+            จุดเริ่มต้นของการเดินทาง
+            จากการพบกันใน DMD Friendship The Reality:
+            It Takes Two สู่การเลือกเป็นพาร์ตเนอร์
+            และเริ่มต้นเรื่องราวร่วมกัน
+          </p>
+
+          <a href="category.html?cat=profile"
+            class="journey-link">
+            DISCOVER MORE →
+          </a>
+        </div>
+
+        <div class="journey-dot"></div>
+
+        <div class="journey-photo">
+          <img src="../images/teeteepor.jpg"
+            alt="TEETEEPOR beginning">
+        </div>
+
+      </article>
+
+
+      <!-- 02 SERIES -->
+      <article class="journey-item">
+
+        <div class="journey-content">
+          <div class="journey-tag">CHAPTER 02</div>
+          <h3>SERIES</h3>
+
+          <p>
+            รวมผลงานด้านการแสดง
+            ซีรีส์ บทบาทต่าง ๆ
+            และเรื่องราวเบื้องหลังผลงาน
+            ที่เป็นส่วนหนึ่งของการเดินทาง
+          </p>
+
+          <a href="category.html?cat=series"
+            class="journey-link">
+            EXPLORE SERIES →
+          </a>
+        </div>
+
+        <div class="journey-dot"></div>
+
+        <div class="journey-photo">
+          <img src="../images/teeteepor.jpg"
+            alt="TEETEEPOR series">
+        </div>
+
+      </article>
+
+
+      <!-- 03 VARIETY -->
+      <article class="journey-item">
+
+        <div class="journey-content">
+          <div class="journey-tag">CHAPTER 03</div>
+          <h3>VARIETY</h3>
+
+          <p>
+            ความสนุกนอกเหนือจากผลงานการแสดง
+            ทั้งรายการวาไรตี้ รายการออนไลน์
+            และกิจกรรมต่าง ๆ ที่ทำให้ได้เห็นอีกมุมหนึ่งของทั้งคู่
+          </p>
+
+          <a href="category.html?cat=variety"
+            class="journey-link">
+            EXPLORE VARIETY →
+          </a>
+        </div>
+
+        <div class="journey-dot"></div>
+
+        <div class="journey-photo">
+          <img src="../images/teeteepor.jpg"
+            alt="TEETEEPOR variety">
+        </div>
+
+      </article>
+
+
+      <!-- 04 MUSIC -->
+      <article class="journey-item">
+
+        <div class="journey-content">
+          <div class="journey-tag">CHAPTER 04</div>
+          <h3>MUSIC</h3>
+
+          <p>
+            อีกหนึ่งพื้นที่ของการแสดงออก
+            ผ่านบทเพลง มิวสิกวิดีโอ
+            เพลงประกอบ และการแสดงทางดนตรี
+          </p>
+
+          <a href="category.html?cat=music"
+            class="journey-link">
+            EXPLORE MUSIC →
+          </a>
+        </div>
+
+        <div class="journey-dot"></div>
+
+        <div class="journey-photo">
+          <img src="../images/teeteepor.jpg"
+            alt="TEETEEPOR music">
+        </div>
+
+      </article>
+
+
+      <!-- 05 SPECIAL MOMENTS -->
+      <article class="journey-item">
+
+        <div class="journey-content">
+          <div class="journey-tag">CHAPTER 05</div>
+          <h3>SPECIAL MOMENTS</h3>
+
+          <p>
+            รวบรวมช่วงเวลาพิเศษ
+            งานอีเวนต์ คอนเสิร์ต รางวัล
+            และโปรเจกต์ต่าง ๆ
+            ที่ร่วมเติมเต็มการเดินทางของทั้งคู่
+          </p>
+
+          <a href="category.html?cat=events"
+            class="journey-link">
+            EXPLORE MORE →
+          </a>
+        </div>
+
+        <div class="journey-dot"></div>
+
+        <div class="journey-photo">
+          <img src="../images/teeteepor.jpg"
+            alt="TEETEEPOR special moments">
+        </div>
+
+      </article>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- EXPLORE -->
+<section class="explore-section" id="explore">
+  <div class="container">
+
+    <div class="section-heading">
+      <div class="eyebrow">FIND WHAT YOU ARE LOOKING FOR</div>
+      <h2>EXPLORE</h2>
+      <p>เลือกค้นหาข้อมูลและผลงานในหมวดที่สนใจ</p>
+    </div>
+
+    <div class="explore-grid">
+
+      <a href="category.html?cat=schedule"
+        class="explore-card">
+        <div class="explore-number">01</div>
+        <h3>SCHEDULE</h3>
+        <p>ตารางงานและกำหนดการต่าง ๆ</p>
+        <div class="explore-arrow">VIEW DETAILS →</div>
+      </a>
+
+      <a href="category.html?cat=series"
+        class="explore-card">
+        <div class="explore-number">02</div>
+        <h3>SERIES & WORKS</h3>
+        <p>ผลงานและเส้นทางการแสดง</p>
+        <div class="explore-arrow">VIEW DETAILS →</div>
+      </a>
+
+      <a href="category.html?cat=brands"
+        class="explore-card">
+        <div class="explore-number">03</div>
+        <h3>PRESENTERS & BRANDS</h3>
+        <p>แบรนด์และงานพรีเซนเตอร์</p>
+        <div class="explore-arrow">VIEW DETAILS →</div>
+      </a>
+
+      <a href="category.html?cat=projects"
+        class="explore-card">
+        <div class="explore-number">04</div>
+        <h3>PROJECTS</h3>
+        <p>โปรเจกต์และกิจกรรมพิเศษ</p>
+        <div class="explore-arrow">VIEW DETAILS →</div>
+      </a>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ALL CATEGORIES -->
+<section class="archive-section" id="all-categories">
+  <div class="container">
+
+    <div class="archive-heading">
+      <h2>ALL CATEGORIES</h2>
+      <p>ค้นหาข้อมูลทั้งหมดใน TEETEEPOR HOUSE</p>
+    </div>
+
+    <div class="archive-grid">
+
+      <a class="archive-link"
+        href="category.html?cat=profile">PROFILE</a>
+
+      <a class="archive-link"
+        href="category.html?cat=series">SERIES</a>
+
+      <a class="archive-link"
+        href="category.html?cat=music">MUSIC</a>
+
+      <a class="archive-link"
+        href="category.html?cat=variety">VARIETY</a>
+
+      <a class="archive-link"
+        href="category.html?cat=concerts">CONCERTS</a>
+
+      <a class="archive-link"
+        href="category.html?cat=brands">BRANDS</a>
+
+      <a class="archive-link"
+        href="category.html?cat=fashion">FASHION</a>
+
+      <a class="archive-link"
+        href="category.html?cat=events">EVENTS</a>
+
+      <a class="archive-link"
+        href="category.html?cat=awards">AWARDS</a>
+
+      <a class="archive-link"
+        href="category.html?cat=projects">PROJECTS</a>
+
+      <a class="archive-link"
+        href="category.html?cat=schedule">SCHEDULE</a>
+
+    </div>
+  </div>
+</section>
+
 </main>
+
+
 <!-- FOOTER -->
-<footer class="footer">
+<footer class="site-footer">
+
   <div class="footer-logo">
     TEETEEPOR HOUSE
   </div>
-  <div class="footer-text"
-       data-th="A HOME TO SUPPORT, A HUB TO DISCOVER."
-       data-en="A HOME TO SUPPORT, A HUB TO DISCOVER.">
+
+  <div class="footer-tagline">
     A HOME TO SUPPORT, A HUB TO DISCOVER.
   </div>
-  <div class="footer-copy">
+
+  <a href="#top" class="back-top">
+    BACK TO TOP ↑
+  </a>
+
+  <div class="copyright">
     © 2026 TEETEEPOR HOUSE · FAN-MADE WEBSITE
   </div>
+
 </footer>
+
+
 <script>
 /* LANGUAGE SWITCH */
-const languageButton =
-  document.getElementById('languageButton');
+
+const languageBtn = document.getElementById('languageBtn');
+
 let currentLanguage =
   localStorage.getItem('teeteepor-language') || 'TH';
-function changeLanguage(language){
+
+function setLanguage(language){
+
   currentLanguage = language;
+
   document.documentElement.lang =
-    language.toLowerCase();
+    language === 'TH' ? 'th' : 'en';
+
   document.querySelectorAll('[data-th][data-en]')
     .forEach(element => {
+
       element.textContent =
-        element.getAttribute(
-          language === 'TH' ? 'data-th' : 'data-en'
-        );
+        element.dataset[language.toLowerCase()];
+
     });
-  languageButton.textContent =
+
+  languageBtn.textContent =
     language === 'TH' ? 'EN' : 'TH';
+
   localStorage.setItem(
     'teeteepor-language',
     language
   );
 }
-languageButton.addEventListener('click', () => {
-  const nextLanguage =
-    currentLanguage === 'TH' ? 'EN' : 'TH';
-  changeLanguage(nextLanguage);
+
+languageBtn.addEventListener('click', () => {
+
+  setLanguage(
+    currentLanguage === 'TH' ? 'EN' : 'TH'
+  );
+
 });
+
+setLanguage(currentLanguage);
+
+
 /* HAMBURGER MENU */
-const menuButton =
-  document.getElementById('menuButton');
+
+const menuToggle =
+  document.getElementById('menuToggle');
+
 const menuPanel =
   document.getElementById('menuPanel');
-menuButton.addEventListener('click', () => {
+
+menuToggle.addEventListener('click', () => {
+
   const isOpen =
     menuPanel.classList.toggle('show');
-  menuButton.classList.toggle('active', isOpen);
-  menuButton.setAttribute(
+
+  menuToggle.setAttribute(
     'aria-expanded',
     String(isOpen)
   );
+
+  menuToggle.textContent =
+    isOpen ? '×' : '☰';
+
 });
+
 menuPanel.querySelectorAll('a').forEach(link => {
+
   link.addEventListener('click', () => {
+
     menuPanel.classList.remove('show');
-    menuButton.classList.remove('active');
-    menuButton.setAttribute(
+
+    menuToggle.setAttribute(
       'aria-expanded',
       'false'
     );
+
+    menuToggle.textContent = '☰';
+
   });
+
 });
-/* INITIAL LANGUAGE */
-changeLanguage(currentLanguage);
+
+
+/* CLOSE MENU WHEN CLICKING OUTSIDE */
+
+document.addEventListener('click', event => {
+
+  if(
+    !menuPanel.contains(event.target) &&
+    !menuToggle.contains(event.target)
+  ){
+
+    menuPanel.classList.remove('show');
+
+    menuToggle.setAttribute(
+      'aria-expanded',
+      'false'
+    );
+
+    menuToggle.textContent = '☰';
+
+  }
+
+});
 </script>
+
 </body>
 </html>
