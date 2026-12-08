@@ -178,7 +178,10 @@ section{max-width:1200px;margin:auto;padding:85px 5%}
 }
 
 /* PROFILES */
-.profiles{background:#f1eff3;max-width:none}
+.profiles{
+  background:#f1eff3;
+  max-width:none;
+}
 .profiles-inner{
   max-width:1200px;
   margin:auto;
@@ -187,7 +190,7 @@ section{max-width:1200px;margin:auto;padding:85px 5%}
 .profile-grid{
   display:grid;
   grid-template-columns:repeat(3,minmax(0,1fr));
-  gap:clamp(5px,1.5vw,18px);
+  gap:clamp(8px,1.8vw,20px);
   width:100%;
 }
 .profile-card{
@@ -195,10 +198,11 @@ section{max-width:1200px;margin:auto;padding:85px 5%}
   min-width:0;
   max-width:100%;
   overflow:hidden;
-  background:white;
+  background:#fff;
   border:1px solid #e9e5ed;
+  border-radius:8px;
   text-align:center;
-  padding:0 0 24px;
+  padding:0 0 22px;
   transition:.25s;
 }
 .profile-card:hover{
@@ -207,7 +211,8 @@ section{max-width:1200px;margin:auto;padding:85px 5%}
 }
 .profile-image{
   width:100%;
-  height:clamp(100px,19vw,235px);
+  aspect-ratio:4 / 5;
+  height:auto;
   overflow:hidden;
   display:flex;
   align-items:center;
@@ -225,9 +230,15 @@ section{max-width:1200px;margin:auto;padding:85px 5%}
   object-fit:cover;
   object-position:center;
 }
-.profile-card:nth-child(2) .profile-image{background:linear-gradient(140deg,#e7def0,#f1eaf2)}
-.profile-card:nth-child(3) .profile-image{background:linear-gradient(140deg,#dce5ee,#e9edf2)}
-.profile-card:nth-child(4) .profile-image{background:linear-gradient(140deg,#f1dfe3,#e8cbd3)}
+.profile-card:nth-child(2) .profile-image{
+  background:linear-gradient(140deg,#e7def0,#f1eaf2);
+}
+.profile-card:nth-child(3) .profile-image{
+  background:linear-gradient(140deg,#dce5ee,#e9edf2);
+}
+.profile-card:nth-child(4) .profile-image{
+  background:linear-gradient(140deg,#f1dfe3,#e8cbd3);
+}
 .profile-card:nth-child(5) .profile-image{
   background:
     radial-gradient(circle at 18% 24%,rgba(255,255,255,.95) 0 1px,transparent 2px),
@@ -238,16 +249,18 @@ section{max-width:1200px;margin:auto;padding:85px 5%}
   color:#fff;
 }
 .profile-card h3{
-  font-size:clamp(10px,1.4vw,17px);
+  font-size:clamp(11px,1.4vw,17px);
   letter-spacing:clamp(.3px,.25vw,2px);
-  margin:18px 0 3px;
+  margin:16px 0 3px;
 }
 .profile-card p,
-.profile-card .more{font-size:clamp(8px,.95vw,11px)}
+.profile-card .more{
+  font-size:clamp(9px,.95vw,11px);
+}
 .profile-card p{color:var(--muted)}
 .profile-card .more{
   display:inline-block;
-  margin-top:14px;
+  margin-top:12px;
   color:#8d80a8;
   border-bottom:1px solid #c9c0d8;
 }
