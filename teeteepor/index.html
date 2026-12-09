@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="th">
 <head>
@@ -22,8 +21,12 @@
   --purple: #C9B8E8;
   --blue: #AFC4E8;
   --deep: #405987;
+
+  --upcoming: #C98291;
+  --upcoming-light: #D9A7AE;
+  --upcoming-bg: #f7f5f9;
+
   --max: 1180px;
-  --upcoming: #C87982;
 }
 
 * {
@@ -60,13 +63,11 @@ img {
 }
 
 .container {
-  width: min(var(--max), 90%);
+  width: min(var(--max),90%);
   margin-inline: auto;
 }
 
-/* =================================
-   HEADER
-================================= */
+/* HEADER */
 
 .site-header {
   position: sticky;
@@ -79,7 +80,7 @@ img {
 }
 
 .header-inner {
-  width: min(1280px, 92%);
+  width: min(1280px,92%);
   min-height: 72px;
   margin: auto;
   display: flex;
@@ -89,7 +90,6 @@ img {
 }
 
 .logo {
-  font-family: 'Kanit', sans-serif;
   font-size: 17px;
   font-weight: 600;
   letter-spacing: 2px;
@@ -167,14 +167,14 @@ img {
   transform: translateY(-5.5px) rotate(-45deg);
 }
 
-/* DROPDOWN MENU */
+/* DROPDOWN */
 
 .menu-panel {
   display: none;
   position: absolute;
   top: calc(100% + 1px);
   right: 4%;
-  width: min(320px, 92vw);
+  width: min(320px,92vw);
   max-height: calc(100vh - 100px);
   overflow-y: auto;
   overscroll-behavior: contain;
@@ -213,9 +213,7 @@ img {
   color: #81729c;
 }
 
-/* =================================
-   INTRO BACKGROUND
-================================= */
+/* INTRO */
 
 .intro-area {
   background:
@@ -223,8 +221,6 @@ img {
     radial-gradient(ellipse at 88% 78%,rgba(175,196,232,.36),transparent 45%),
     linear-gradient(135deg,#f3eef8 0%,#f7f5f9 48%,#edf2f9 100%);
 }
-
-/* BACK HOME */
 
 .back-home-section {
   width: min(1320px,92%);
@@ -251,9 +247,7 @@ img {
   transform: translateX(-3px);
 }
 
-/* =================================
-   HERO
-================================= */
+/* HERO */
 
 .hero {
   padding: clamp(25px,3.5vw,46px) 0 34px;
@@ -365,9 +359,7 @@ img {
   font-size: 17px;
 }
 
-/* =================================
-   QUICK MENU
-================================= */
+/* QUICK MENU */
 
 .quick-section {
   padding: 50px 0 55px;
@@ -419,9 +411,7 @@ img {
   font-size: 10px;
 }
 
-/* =================================
-   GENERAL SECTIONS
-================================= */
+/* GENERAL SECTIONS */
 
 .section {
   padding: clamp(68px,8vw,92px) 0;
@@ -472,7 +462,12 @@ img {
   font-size: 13px;
 }
 
+/* HORIZONTAL ARCHIVE */
+
 .journey-archive {
+  --archive-top-space: 8px;
+  --timeline-y: 18px;
+
   position: relative;
   display: grid;
   grid-auto-flow: column;
@@ -480,7 +475,7 @@ img {
   gap: 30px;
   overflow-x: auto;
   overflow-y: hidden;
-  padding: 8px 4px 24px;
+  padding: var(--archive-top-space) 4px 24px;
   scroll-snap-type: x mandatory;
   scrollbar-width: thin;
   scrollbar-color: #cfc5dc transparent;
@@ -489,12 +484,27 @@ img {
 }
 
 .journey-archive::-webkit-scrollbar {
-  height: 4px;
+  height: 3px;
 }
 
 .journey-archive::-webkit-scrollbar-thumb {
   background: #cfc5dc;
   border-radius: 10px;
+}
+
+/* TIMELINE LINE */
+
+.journey-archive::before {
+  content: "";
+  position: absolute;
+  top: calc(var(--archive-top-space) + var(--timeline-y) - 1px);
+  left: 8px;
+  right: auto;
+  width: calc(4 * 240px + 3 * 30px - 16px);
+  height: 2px;
+  background: #cfc6d8;
+  pointer-events: none;
+  z-index: 0;
 }
 
 .journey-year {
@@ -504,27 +514,17 @@ img {
   scroll-snap-stop: always;
 }
 
-/* TIMELINE LINE */
-
-.journey-archive::before {
-  content: "";
-  position: absolute;
-  top: 21px;
-  left: 4px;
-  right: 4px;
-  height: 1px;
-  background: #cfc6d8;
-  pointer-events: none;
-}
+/* YEAR HEADING */
 
 .year-heading {
   position: relative;
   display: flex;
   justify-content: center;
   align-items: flex-start;
-  margin-bottom: 25px;
-  min-height: 64px;
+  margin-bottom: 20px;
+  min-height: 53px;
   white-space: nowrap;
+  z-index: 1;
 }
 
 .year-heading::before,
@@ -534,48 +534,64 @@ img {
 
 .year-label {
   position: relative;
-  padding-top: 39px;
+  display: inline-block;
+  padding-top: 30px;
   color: #514b5d;
   font-family: 'Kanit',sans-serif;
-  font-size: 21px;
+  font-size: 15px;
   font-weight: 500;
-  letter-spacing: 1px;
+  letter-spacing: .5px;
   line-height: 1.2;
+  z-index: 2;
 }
+
+/* TIMELINE DOT */
 
 .year-label::before {
   content: "";
   position: absolute;
-  width: 11px;
-  height: 11px;
-  top: 15px;
+  width: 12px;
+  height: 12px;
+  top: calc(var(--timeline-y) - 6px);
   left: 50%;
   transform: translateX(-50%);
+  box-sizing: border-box;
   border-radius: 50%;
   background: #a99abb;
-  border: 3px solid #f7f5f9;
-  box-shadow: 0 0 0 1px #b9a9c9;
+  border: 2px solid #f7f5f9;
+  box-shadow: none;
+  z-index: 3;
 }
 
-/* UPCOMING YEAR - 2027 */
-
-.journey-year.is-upcoming .year-label {
-  color: var(--upcoming);
-}
-
-.journey-year.is-upcoming .year-label::before {
-  background: var(--upcoming);
-  box-shadow: 0 0 0 1px var(--upcoming);
-}
-
-/* POSTERS */
+/* POSTER + DETAILS CARD */
 
 .journey-work {
   display: block;
   width: min(100%,180px);
   margin: 0 auto;
+  padding: 8px;
   text-align: left;
   cursor: pointer;
+
+  border: 1px solid transparent;
+  border-radius: 14px;
+  background: transparent;
+
+  transition:
+    border-color .3s ease,
+    box-shadow .3s ease,
+    transform .3s ease,
+    background .3s ease;
+}
+
+/* SAME LIGHT PURPLE HOVER FOR ALL SERIES */
+
+.journey-work:hover,
+.journey-work:focus-visible {
+  border-color: #C9B8E8;
+  background: rgba(255,255,255,.45);
+  box-shadow: 0 8px 20px rgba(201,184,232,.25);
+  transform: translateY(-4px);
 }
 
 .journey-poster {
@@ -584,7 +600,8 @@ img {
   overflow: hidden;
   background: #e9e4ee;
   border: 1px solid #e5e0e9;
-  border-radius: 12px;
+  border-radius: 10px;
+  transition: border-color .3s ease;
 }
 
 .journey-poster img {
@@ -595,7 +612,13 @@ img {
   transition: transform .4s ease;
 }
 
-.journey-work:hover .journey-poster img {
+.journey-work:hover .journey-poster,
+.journey-work:focus-visible .journey-poster {
+  border-color: #d7c9ec;
+}
+
+.journey-work:hover .journey-poster img,
+.journey-work:focus-visible .journey-poster img {
   transform: scale(1.035);
 }
 
@@ -619,54 +642,85 @@ img {
   text-align: left;
   color: var(--ink);
   font-family: 'Kanit',sans-serif;
-  font-size: 14px;
+  font-size: 16px;
   font-weight: 500;
-  line-height: 1.6;
+  line-height: 1.55;
   transition: color .2s;
 }
 
-.journey-work:hover .journey-work-title {
+/* SAME TITLE HOVER FOR ALL SERIES */
+
+.journey-work:hover .journey-work-title,
+.journey-work:focus-visible .journey-work-title {
   color: #81729c;
 }
 
-.journey-work-title .english-title {
-  display: block;
+/* All series titles use the same size and weight */
+
+.journey-work-title .english-title,
+.journey-work-title .thai-title {
+  display: inline;
   font-family: 'Kanit',sans-serif;
-  font-size: 15px;
+  font-size: 16px;
   font-weight: 500;
+  letter-spacing: 0;
+}
+
+.journey-work-title .title-separator {
+  display: inline;
+  padding: 0 3px;
+  color: #aaa2b1;
+  font-size: 14px;
+  font-weight: 300;
+}
+
+/* CAST CREDIT */
+
+.journey-cast {
+  margin-top: 4px;
+  color: #8d8497;
+  font-family: 'Kanit',sans-serif;
+  font-size: 11px;
+  font-weight: 300;
+  line-height: 1.6;
+}
+
+.journey-cast span {
+  display: block;
+}
+
+/* =================================
+   COMING SOON
+================================= */
+
+.journey-year.is-upcoming .year-label {
+  color: var(--upcoming);
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: .4px;
+}
+
+.journey-year.is-upcoming .year-label::before {
+  background: var(--upcoming);
+  border-color: #f7f5f9;
+}
+
+/* COMING SOON USES THE SAME CARD AS OTHER SERIES */
+
+.journey-year.is-upcoming .journey-work {
+  width: min(100%,180px);
+}
+
+/* UPCOMING DATE - SAME COLOR AS OTHER DATES */
+
+.journey-year.is-upcoming .journey-air-date {
+  color: #8d8497;
+  font-size: 11px;
+  font-weight: 400;
   letter-spacing: .2px;
 }
 
-.journey-work-title .thai-title {
-  display: block;
-  margin-top: 2px;
-  font-family: 'Kanit',sans-serif;
-  font-size: 13px;
-  font-weight: 400;
-}
-
-/* DEFAULT STATUS */
-
-.journey-status {
-  display: inline-block;
-  margin-top: 8px;
-  padding: 3px 11px;
-  border: 1px solid #d8cce6;
-  border-radius: 30px;
-  color: #81729c;
-  background: #f1edf6;
-  font-family: 'Kanit',sans-serif;
-  font-size: 10px;
-  letter-spacing: .5px;
-}
-
-/* UPCOMING STATUS */
-
-.journey-status.is-upcoming {
-  border-color: rgba(200,121,130,.38);
-  color: var(--upcoming);
-  background: #f8edef;
-}
+/* JOURNEY NOTE */
 
 .journey-note {
   margin-top: 27px;
@@ -677,9 +731,7 @@ img {
   letter-spacing: 2px;
 }
 
-/* =================================
-   EXPLORE
-================================= */
+/* EXPLORE */
 
 .explore-grid {
   display: grid;
@@ -748,9 +800,7 @@ img {
   font-size: 11px;
 }
 
-/* =================================
-   CATEGORIES
-================================= */
+/* CATEGORIES */
 
 .categories-section {
   background: #fff;
@@ -789,9 +839,7 @@ img {
   font-size: 13px;
 }
 
-/* =================================
-   FOOTER
-================================= */
+/* FOOTER */
 
 .site-footer {
   padding: 38px 0 20px;
@@ -841,9 +889,7 @@ img {
   font-size: 10px;
 }
 
-/* =================================
-   TABLET
-================================= */
+/* TABLET */
 
 @media (max-width: 900px) {
   .hero-inner {
@@ -911,9 +957,7 @@ img {
   }
 }
 
-/* =================================
-   MOBILE HEADER & MENU
-================================= */
+/* MOBILE */
 
 @media (max-width: 600px) {
 
@@ -957,21 +1001,14 @@ img {
     left: 4%;
     right: 4%;
     width: auto;
-
-    max-height: calc(
-      100dvh - 85px - env(safe-area-inset-top)
-    );
-
+    max-height: calc(100dvh - 85px - env(safe-area-inset-top));
     overflow-y: auto;
     overscroll-behavior: contain;
-
     padding: 14px;
     background: rgba(255,255,255,.98);
     border: 1px solid #e9e3ef;
     border-radius: 16px;
-
     box-shadow: 0 12px 35px rgba(48,45,58,.13);
-
     -webkit-overflow-scrolling: touch;
   }
 
@@ -1126,21 +1163,39 @@ img {
     padding: 8px 5% 20px;
   }
 
+  /* เส้นยาวผ่านทั้ง 4 ปี ไปเกือบสุดขอบขวาของปี 2024 */
+
   .journey-archive::before {
     left: 5%;
-    right: 5%;
+    right: auto;
+    width: calc(4 * 210px + 3 * 22px - 10%);
+    top: 25px;
+    height: 2px;
   }
 
   .year-heading {
-    margin-bottom: 21px;
+    margin-bottom: 18px;
+    min-height: 50px;
   }
 
   .year-label {
-    font-size: 21px;
+    padding-top: 30px;
+    font-size: 14px;
+  }
+
+  .year-label::before {
+    width: 12px;
+    height: 12px;
+    top: 12px;
   }
 
   .journey-work {
     width: min(100%,165px);
+    padding: 7px;
+  }
+
+  .journey-poster {
+    aspect-ratio: 2/3;
   }
 
   .journey-air-date {
@@ -1150,18 +1205,35 @@ img {
 
   .journey-work-title {
     margin-top: 5px;
+    font-size: 15px;
+  }
+
+  .journey-work-title .english-title,
+  .journey-work-title .thai-title {
+    font-size: 15px;
+  }
+
+  .journey-work-title .title-separator {
     font-size: 13px;
   }
 
-  .journey-work-title .english-title {
-    font-size: 14px;
+  .journey-cast {
+    font-size: 10px;
   }
 
-  .journey-work-title .thai-title {
-    font-size: 12px;
+  /* COMING SOON MOBILE */
+
+  .journey-year.is-upcoming .year-label {
+    font-size: 13px;
   }
 
-  .journey-status {
+  .journey-year.is-upcoming .journey-work {
+    width: min(100%,165px);
+    padding: 7px;
+  }
+
+  .journey-year.is-upcoming .journey-air-date {
+    color: #8d8497;
     font-size: 10px;
   }
 
@@ -1214,9 +1286,7 @@ img {
   }
 }
 
-/* =================================
-   SMALL MOBILE : 380px
-================================= */
+/* SMALL MOBILE */
 
 @media (max-width: 380px) {
 
@@ -1256,9 +1326,7 @@ img {
     top: calc(62px + env(safe-area-inset-top));
     left: 3.5%;
     right: 3.5%;
-    max-height: calc(
-      100dvh - 78px - env(safe-area-inset-top)
-    );
+    max-height: calc(100dvh - 78px - env(safe-area-inset-top));
     padding: 12px;
     border-radius: 14px;
   }
@@ -1287,8 +1355,36 @@ img {
     gap: 18px;
   }
 
+  /* เส้นยาวไปเกือบสุดขอบขวาของปี 2024 บนจอเล็ก */
+
+  .journey-archive::before {
+    left: 5%;
+    right: auto;
+    width: calc(4 * 190px + 3 * 18px - 10%);
+  }
+
   .journey-work {
     width: min(100%,155px);
+    padding: 6px;
+  }
+
+  .journey-year.is-upcoming .journey-work {
+    width: min(100%,155px);
+    padding: 6px;
+  }
+
+  .journey-year.is-upcoming .year-label {
+    font-size: 12px;
+  }
+
+  .journey-work-title,
+  .journey-work-title .english-title,
+  .journey-work-title .thai-title {
+    font-size: 14px;
+  }
+
+  .journey-cast {
+    font-size: 10px;
   }
 
   .explore-card {
@@ -1443,9 +1539,7 @@ a:focus-visible {
 
 <main>
 
-<!-- =================================
-     HERO SECTION
-================================= -->
+<!-- HERO -->
 
 <div class="intro-area">
 
@@ -1493,9 +1587,7 @@ a:focus-visible {
   </section>
 </div>
 
-<!-- =================================
-     QUICK MENU
-================================= -->
+<!-- QUICK MENU -->
 
 <section class="quick-section" id="quick-menu">
   <div class="container">
@@ -1504,38 +1596,30 @@ a:focus-visible {
 
       <a class="quick-card"
         href="category.html?cat=profile&person=teetee">
-
         <small data-th="ทำความรู้จัก" data-en="GET TO KNOW">ทำความรู้จัก</small>
         <strong>TEETEE PROFILE</strong>
         <span class="arrow" data-th="ดูโปรไฟล์ →" data-en="VIEW PROFILE →">ดูโปรไฟล์ →</span>
-
       </a>
 
       <a class="quick-card"
         href="category.html?cat=profile&person=por">
-
         <small data-th="ทำความรู้จัก" data-en="GET TO KNOW">ทำความรู้จัก</small>
         <strong>POR PROFILE</strong>
         <span class="arrow" data-th="ดูโปรไฟล์ →" data-en="VIEW PROFILE →">ดูโปรไฟล์ →</span>
-
       </a>
 
       <a class="quick-card"
         href="category.html?cat=schedule">
-
         <small data-th="ติดตามตารางงาน" data-en="KEEP UPDATED">ติดตามตารางงาน</small>
         <strong>SCHEDULE</strong>
         <span class="arrow" data-th="ดูตารางงาน →" data-en="VIEW SCHEDULE →">ดูตารางงาน →</span>
-
       </a>
 
     </div>
   </div>
 </section>
 
-<!-- =================================
-     THEIR JOURNEY
-================================= -->
+<!-- THEIR JOURNEY -->
 
 <section class="section journey-section" id="journey">
 
@@ -1554,9 +1638,7 @@ a:focus-visible {
       <p
         data-th="ติดตามเรื่องราวและผลงานซีรีส์ของตี๋ตี๋และป๋อ"
         data-en="Explore the series and on-screen journey of TeeTee and Por.">
-
         ติดตามเรื่องราวและผลงานซีรีส์ของตี๋ตี๋และป๋อ
-
       </p>
 
     </div>
@@ -1564,19 +1646,17 @@ a:focus-visible {
     <div class="journey-intro"
       data-th="เรียงเรื่องราวตามปี พร้อมเก็บทุกช่วงเวลาสำคัญไว้ด้วยกัน"
       data-en="A collection of their series, arranged by year.">
-
       เรียงเรื่องราวตามปี พร้อมเก็บทุกช่วงเวลาสำคัญไว้ด้วยกัน
-
     </div>
 
     <div class="journey-archive">
 
-      <!-- 2027 -->
+      <!-- COMING SOON -->
 
       <article class="journey-year is-upcoming">
 
         <div class="year-heading">
-          <span class="year-label">2027</span>
+          <span class="year-label">COMING SOON</span>
         </div>
 
         <a class="journey-work"
@@ -1586,18 +1666,26 @@ a:focus-visible {
           <div class="journey-poster">
             <img
               src="../images/teeteepor.jpg"
-              alt="Friend Benefit - Sanit Khae Phuean">
+              alt="Friend Benefit - สนิทแค่เพื่อน">
           </div>
 
-          <div class="journey-work-title">
-            <span class="english-title">Friend Benefit</span>
-            <span class="thai-title">สนิทแค่เพื่อน</span>
-          </div>
-
-          <div class="journey-status is-upcoming"
+          <div class="journey-air-date"
             data-th="เร็ว ๆ นี้"
             data-en="COMING SOON">
             เร็ว ๆ นี้
+          </div>
+
+          <div class="journey-work-title">
+            <span class="thai-title">สนิทแค่เพื่อน</span>
+            <span class="title-separator">|</span>
+            <span class="english-title">Friend Benefit</span>
+          </div>
+
+          <div class="journey-cast">
+            <span data-th="“ตี๋ตี๋-วันพิชิต” รับบท “จ๋าย”"
+              data-en="TeeTee Wanpichit as “Jai”">“ตี๋ตี๋-วันพิชิต” รับบท “จ๋าย”</span>
+            <span data-th="“ป๋อ-ศุภการ” รับบท “ปิ๊ก”"
+              data-en="Por Suphakarn as “Pik”">“ป๋อ-ศุภการ” รับบท “ปิ๊ก”</span>
           </div>
 
         </a>
@@ -1618,7 +1706,7 @@ a:focus-visible {
           <div class="journey-poster">
             <img
               src="../images/teetee.jpg"
-              alt="Duang with You - ด้วงกับเธอ">
+              alt="ด้วงกับเธอ - Duang with You">
           </div>
 
           <div class="journey-air-date"
@@ -1628,8 +1716,16 @@ a:focus-visible {
           </div>
 
           <div class="journey-work-title">
-            <span class="english-title">Duang with You</span>
             <span class="thai-title">ด้วงกับเธอ</span>
+            <span class="title-separator">|</span>
+            <span class="english-title">Duang with You</span>
+          </div>
+
+          <div class="journey-cast">
+            <span data-th="“ตี๋ตี๋-วันพิชิต” รับบท “ด้วง”"
+              data-en="TeeTee Wanpichit as “Duang”">“ตี๋ตี๋-วันพิชิต” รับบท “ด้วง”</span>
+            <span data-th="“ป๋อ-ศุภการ” รับบท “ฉิน”"
+              data-en="Por Suphakarn as “Qin”">“ป๋อ-ศุภการ” รับบท “ฉิน”</span>
           </div>
 
         </a>
@@ -1663,6 +1759,13 @@ a:focus-visible {
             <span class="english-title">Your Sky of Us</span>
           </div>
 
+          <div class="journey-cast">
+            <span data-th="“ตี๋ตี๋-วันพิชิต” รับบท “ใกล้ใจ”"
+              data-en="TeeTee Wanpichit as “Klaijai”">“ตี๋ตี๋-วันพิชิต” รับบท “ใกล้ใจ”</span>
+            <span data-th="“ป๋อ-ศุภการ” รับบท “พันลี้”"
+              data-en="Por Suphakarn as “Phanlee”">“ป๋อ-ศุภการ” รับบท “พันลี้”</span>
+          </div>
+
         </a>
       </article>
 
@@ -1681,7 +1784,7 @@ a:focus-visible {
           <div class="journey-poster">
             <img
               src="../images/teeteepor.jpg"
-              alt="Your Sky - กี่หมื่นฟ้า">
+              alt="กี่หมื่นฟ้า - Your Sky">
           </div>
 
           <div class="journey-air-date"
@@ -1691,8 +1794,16 @@ a:focus-visible {
           </div>
 
           <div class="journey-work-title">
-            <span class="english-title">Your Sky</span>
             <span class="thai-title">กี่หมื่นฟ้า</span>
+            <span class="title-separator">|</span>
+            <span class="english-title">Your Sky</span>
+          </div>
+
+          <div class="journey-cast">
+            <span data-th="“ตี๋ตี๋-วันพิชิต” รับบท “ใกล้ใจ”"
+              data-en="TeeTee Wanpichit as “Klaijai”">“ตี๋ตี๋-วันพิชิต” รับบท “ใกล้ใจ”</span>
+            <span data-th="“ป๋อ-ศุภการ” รับบท “พันลี้”"
+              data-en="Por Suphakarn as “Phanlee”">“ป๋อ-ศุภการ” รับบท “พันลี้”</span>
           </div>
 
         </a>
@@ -1707,9 +1818,7 @@ a:focus-visible {
   </div>
 </section>
 
-<!-- =================================
-     EXPLORE
-================================= -->
+<!-- EXPLORE -->
 
 <section class="section" id="explore">
 
@@ -1720,9 +1829,7 @@ a:focus-visible {
       <div class="section-kicker"
         data-th="เลือกค้นหาสิ่งที่สนใจ"
         data-en="FIND WHAT YOU ARE LOOKING FOR">
-
         เลือกค้นหาสิ่งที่สนใจ
-
       </div>
 
       <h2>EXPLORE</h2>
@@ -1730,9 +1837,7 @@ a:focus-visible {
       <p
         data-th="เริ่มต้นค้นพบข้อมูลและผลงานที่คุณสนใจได้ที่นี่"
         data-en="Start exploring the information and works you are interested in.">
-
         เริ่มต้นค้นพบข้อมูลและผลงานที่คุณสนใจได้ที่นี่
-
       </p>
 
     </div>
@@ -1775,9 +1880,7 @@ a:focus-visible {
   </div>
 </section>
 
-<!-- =================================
-     ALL CATEGORIES
-================================= -->
+<!-- ALL CATEGORIES -->
 
 <section class="section categories-section" id="categories">
 
@@ -1796,9 +1899,7 @@ a:focus-visible {
       <p
         data-th="รวมหมวดหมู่ทั้งหมด เพื่อให้ค้นหาสิ่งที่ต้องการได้ง่ายขึ้น"
         data-en="All categories in one place, making it easier to find what you need.">
-
         รวมหมวดหมู่ทั้งหมด เพื่อให้ค้นหาสิ่งที่ต้องการได้ง่ายขึ้น
-
       </p>
 
     </div>
@@ -1855,9 +1956,7 @@ a:focus-visible {
 
 </main>
 
-<!-- =================================
-     FOOTER
-================================= -->
+<!-- FOOTER -->
 
 <footer class="site-footer" id="footer">
 
@@ -1889,10 +1988,6 @@ a:focus-visible {
 
   </div>
 </footer>
-
-<!-- =================================
-     JAVASCRIPT
-================================= -->
 
 <script>
 
@@ -1955,7 +2050,6 @@ languageBtn.addEventListener('click', () => {
 
 });
 
-
 /* HAMBURGER MENU */
 
 function openMenu() {
@@ -1988,15 +2082,11 @@ menuToggle.addEventListener('click', () => {
 
 });
 
-
 /* CLOSE MENU AFTER SELECTING A LINK */
 
 menuPanel.querySelectorAll('a').forEach(link => {
-
   link.addEventListener('click', closeMenu);
-
 });
-
 
 /* CLICK OUTSIDE TO CLOSE */
 
@@ -2011,7 +2101,6 @@ document.addEventListener('click', event => {
 
 });
 
-
 /* ESCAPE KEY */
 
 document.addEventListener('keydown', event => {
@@ -2021,7 +2110,6 @@ document.addEventListener('keydown', event => {
   }
 
 });
-
 
 /* CLOSE MENU WHEN SCREEN RESIZES */
 
@@ -2033,13 +2121,10 @@ window.addEventListener('resize', () => {
 
 });
 
-
 /* PREVENT MENU FROM REMAINING OPEN AFTER PAGE NAVIGATION */
 
 window.addEventListener('pageshow', () => {
-
   closeMenu();
-
 });
 
 </script>
