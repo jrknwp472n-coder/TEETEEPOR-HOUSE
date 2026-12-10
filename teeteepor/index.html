@@ -52,7 +52,9 @@ a {
   text-decoration: none;
 }
 
-button {
+button,
+input,
+select {
   font: inherit;
 }
 
@@ -444,7 +446,7 @@ img {
   font-size: 13px;
 }
 
-/* THEIR JOURNEY TIMELINE */
+/* THEIR JOURNEY */
 
 .journey-section {
   background: #f7f5f9;
@@ -453,10 +455,228 @@ img {
 
 .journey-intro {
   max-width: 600px;
-  margin: -17px auto 42px;
+  margin: -17px auto 35px;
   text-align: center;
   color: var(--muted);
   font-size: 13px;
+}
+
+/* JOURNEY SEARCH AND FILTERS */
+
+.journey-tools {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 19px;
+  margin: 0 auto 43px;
+}
+
+.journey-search-wrap {
+  display: block;
+  width: min(100%,520px);
+  position: relative;
+}
+
+.journey-search-wrap::before {
+  content: "⌕";
+  position: absolute;
+  left: 17px;
+  top: 50%;
+  transform: translateY(-52%);
+  color: #9b91a8;
+  font-size: 23px;
+  pointer-events: none;
+}
+
+.journey-search {
+  width: 100%;
+  min-height: 48px;
+  padding: 10px 18px 10px 47px;
+  border: 1px solid #e3dce9;
+  border-radius: 30px;
+  outline: none;
+  background: rgba(255,255,255,.82);
+  color: var(--ink);
+  font-size: 13px;
+  transition: .2s;
+}
+
+.journey-search::placeholder {
+  color: #aaa3b1;
+}
+
+.journey-search:focus {
+  border-color: #b9a8d5;
+  box-shadow: 0 0 0 3px rgba(201,184,232,.18);
+}
+
+.journey-filters {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 9px;
+}
+
+.journey-filter {
+  min-height: 39px;
+  padding: 8px 17px;
+  border: 1px solid #e3dce9;
+  border-radius: 30px;
+  background: rgba(255,255,255,.7);
+  color: #716a7c;
+  font-size: 11px;
+  letter-spacing: .4px;
+  cursor: pointer;
+  transition: .2s;
+}
+
+.journey-filter:hover {
+  border-color: #c9b8e8;
+  background: #f1edf7;
+}
+
+.journey-filter.active {
+  border-color: transparent;
+  background: linear-gradient(100deg,#d9c9e9,#c7d9f0);
+  color: #403b4d;
+  font-weight: 500;
+}
+
+/* JOURNEY SUBHEADINGS */
+
+.journey-block {
+  margin-top: 0;
+}
+
+.journey-block-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  margin-bottom: 19px;
+}
+
+.journey-block-heading h3 {
+  color: #514b5d;
+  font-family: 'Playfair Display',serif;
+  font-size: 17px;
+  font-weight: 500;
+  letter-spacing: 1.1px;
+}
+
+.journey-block-heading .heading-line {
+  flex: 1;
+  height: 1px;
+  background: #e3dce9;
+}
+
+/* LATEST WORKS */
+
+.journey-latest {
+  margin-bottom: 46px;
+}
+
+.journey-latest-grid {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 15px;
+}
+
+.journey-latest-card {
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 17px;
+  padding: 13px;
+  border: 1px solid #e8e2ec;
+  border-radius: 13px;
+  background: rgba(255,255,255,.68);
+  transition: .25s;
+}
+
+.journey-latest-card:hover {
+  transform: translateY(-3px);
+  border-color: #cfc1df;
+  box-shadow: 0 9px 22px rgba(74,62,91,.07);
+}
+
+.journey-latest-poster {
+  width: 76px;
+  flex: 0 0 76px;
+  aspect-ratio: 2 / 3;
+  overflow: hidden;
+  border-radius: 8px;
+  background: #e9e4ee;
+}
+
+.journey-latest-poster img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+}
+
+.journey-latest-info {
+  min-width: 0;
+}
+
+.journey-latest-year {
+  color: #9b91a8;
+  font-size: 10px;
+  letter-spacing: 1.4px;
+}
+
+.journey-latest-title {
+  margin-top: 4px;
+  color: var(--ink);
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+.journey-latest-subtitle {
+  margin-top: 3px;
+  color: #8d8497;
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.journey-latest-arrow {
+  display: inline-block;
+  margin-top: 8px;
+  color: #9185a4;
+  font-size: 11px;
+}
+
+/* YEAR FILTER */
+
+.journey-year-controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.journey-year-controls label {
+  color: #8d8497;
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+.journey-year-select {
+  min-width: 112px;
+  min-height: 35px;
+  padding: 5px 28px 5px 12px;
+  border: 1px solid #e3dce9;
+  border-radius: 20px;
+  background: rgba(255,255,255,.8);
+  color: #514b5d;
+  font-size: 11px;
+  outline: none;
+  cursor: pointer;
+}
+
+.journey-year-select:focus {
+  border-color: #b9a8d5;
 }
 
 /* HORIZONTAL ARCHIVE */
@@ -480,6 +700,14 @@ img {
   -webkit-overflow-scrolling: touch;
 }
 
+.journey-archive[hidden],
+.journey-latest[hidden],
+.journey-latest-card[hidden],
+.journey-year[hidden],
+.journey-empty[hidden] {
+  display: none !important;
+}
+
 .journey-archive::-webkit-scrollbar {
   height: 3px;
 }
@@ -488,8 +716,6 @@ img {
   background: #cfc5dc;
   border-radius: 10px;
 }
-
-/* TIMELINE LINE */
 
 .journey-archive::before {
   content: "";
@@ -542,8 +768,6 @@ img {
   z-index: 2;
 }
 
-/* TIMELINE DOT */
-
 .year-label::before {
   content: "";
   position: absolute;
@@ -586,8 +810,6 @@ img {
   box-shadow: 0 8px 20px rgba(201,184,232,.25);
   transform: translateY(-4px);
 }
-
-/* POSTER: SAME FRAME SIZE FOR EVERY SERIES */
 
 .journey-poster {
   display: block;
@@ -707,6 +929,20 @@ img {
   font-size: 11px;
   font-weight: 400;
   letter-spacing: .2px;
+}
+
+/* EMPTY STATE */
+
+.journey-empty {
+  max-width: 600px;
+  margin: 8px auto 20px;
+  padding: 28px 20px;
+  border: 1px dashed #d9d0e2;
+  border-radius: 13px;
+  background: rgba(255,255,255,.45);
+  text-align: center;
+  color: #8d8497;
+  font-size: 13px;
 }
 
 /* JOURNEY NOTE */
@@ -1142,8 +1378,77 @@ img {
   .journey-intro {
     width: 90%;
     margin-top: -10px;
-    margin-bottom: 30px;
+    margin-bottom: 25px;
     font-size: 12px;
+  }
+
+  .journey-tools {
+    gap: 15px;
+    margin-bottom: 34px;
+  }
+
+  .journey-search {
+    min-height: 45px;
+    font-size: 12px;
+  }
+
+  .journey-filters {
+    gap: 7px;
+  }
+
+  .journey-filter {
+    min-height: 36px;
+    padding: 7px 12px;
+    font-size: 10px;
+  }
+
+  .journey-block-heading {
+    margin-bottom: 15px;
+  }
+
+  .journey-block-heading h3 {
+    font-size: 15px;
+  }
+
+  .journey-latest {
+    margin-bottom: 37px;
+  }
+
+  .journey-latest-grid {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .journey-latest-card {
+    gap: 13px;
+    padding: 10px;
+  }
+
+  .journey-latest-poster {
+    width: 67px;
+    flex-basis: 67px;
+  }
+
+  .journey-latest-title {
+    font-size: 14px;
+  }
+
+  .journey-latest-subtitle {
+    font-size: 10px;
+  }
+
+  .journey-year-controls {
+    gap: 6px;
+  }
+
+  .journey-year-controls label {
+    font-size: 10px;
+  }
+
+  .journey-year-select {
+    min-width: 95px;
+    min-height: 33px;
+    font-size: 10px;
   }
 
   .journey-archive {
@@ -1223,8 +1528,6 @@ img {
     font-size: 10px;
   }
 
-  /* COMING SOON MOBILE */
-
   .journey-year.is-upcoming .year-label {
     font-size: 13px;
   }
@@ -1237,6 +1540,11 @@ img {
   .journey-year.is-upcoming .journey-air-date {
     color: #8d8497;
     font-size: 10px;
+  }
+
+  .journey-empty {
+    padding: 23px 15px;
+    font-size: 12px;
   }
 
   .journey-note {
@@ -1387,6 +1695,19 @@ img {
     font-size: 10px;
   }
 
+  .journey-filters {
+    gap: 6px;
+  }
+
+  .journey-filter {
+    padding-inline: 10px;
+    font-size: 9px;
+  }
+
+  .journey-block-heading h3 {
+    font-size: 14px;
+  }
+
   .explore-card {
     min-height: 135px;
     padding: 11px;
@@ -1446,7 +1767,9 @@ img {
 /* ACCESSIBILITY */
 
 button:focus-visible,
-a:focus-visible {
+a:focus-visible,
+input:focus-visible,
+select:focus-visible {
   outline: 2px solid #b9a8d5;
   outline-offset: 3px;
 }
@@ -1626,191 +1949,361 @@ a:focus-visible {
     <div class="section-heading">
 
       <div class="section-kicker"
-        data-th="ผลงานซีรีส์ของตี๋ตี๋และป๋อ"
-        data-en="TEETEE & POR ON SCREEN">
-        ผลงานซีรีส์ของตี๋ตี๋และป๋อ
+        data-th="ผลงานและเส้นทางของตี๋ตี๋และป๋อ"
+        data-en="TEETEE & POR — WORKS AND JOURNEY">
+        ผลงานและเส้นทางของตี๋ตี๋และป๋อ
       </div>
 
       <h2>THEIR JOURNEY</h2>
 
       <p
-        data-th="ติดตามเรื่องราวและผลงานซีรีส์ของตี๋ตี๋และป๋อ"
-        data-en="Explore the series and on-screen journey of TeeTee and Por.">
-        ติดตามเรื่องราวและผลงานซีรีส์ของตี๋ตี๋และป๋อ
+        data-th="รวมผลงานซีรีส์ รายการ อีเวนต์ และผลงานอื่น ๆ ไว้ในที่เดียว"
+        data-en="Explore their series, shows, events and other works in one place.">
+        รวมผลงานซีรีส์ รายการ อีเวนต์ และผลงานอื่น ๆ ไว้ในที่เดียว
       </p>
 
     </div>
 
     <div class="journey-intro"
-      data-th="เรียงเรื่องราวตามปี พร้อมเก็บทุกช่วงเวลาสำคัญไว้ด้วยกัน"
-      data-en="A collection of their series, arranged by year.">
-      เรียงเรื่องราวตามปี พร้อมเก็บทุกช่วงเวลาสำคัญไว้ด้วยกัน
+      data-th="ค้นหาผลงานที่สนใจ หรือเลือกดูตามหมวดหมู่และปีได้เลย"
+      data-en="Search for a title or browse by category and year.">
+      ค้นหาผลงานที่สนใจ หรือเลือกดูตามหมวดหมู่และปีได้เลย
     </div>
 
-    <div class="journey-archive">
+    <!-- SEARCH AND CATEGORY FILTERS -->
 
-      <!-- COMING SOON -->
+    <div class="journey-tools">
 
-      <article class="journey-year is-upcoming">
+      <label class="journey-search-wrap">
+        <span class="sr-only" style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;">Search works</span>
+        <input
+          type="search"
+          id="journeySearch"
+          class="journey-search"
+          placeholder="ค้นหาชื่อผลงาน..."
+          data-placeholder-th="ค้นหาชื่อผลงาน..."
+          data-placeholder-en="Search works..."
+          autocomplete="off">
+      </label>
 
-        <div class="year-heading">
-          <span class="year-label">COMING SOON</span>
-        </div>
+      <div class="journey-filters" role="group" aria-label="Filter works">
 
-        <a class="journey-work"
-          href="series/friend-benefit-series.html"
-          aria-label="Friend Benefit Series">
+        <button
+          type="button"
+          class="journey-filter active"
+          data-journey-filter="series"
+          aria-pressed="true"
+          data-th="ซีรีส์และภาพยนตร์"
+          data-en="SERIES & FILMS">
+          ซีรีส์และภาพยนตร์
+        </button>
 
-          <div class="journey-poster">
-            <img
-              src="../images/friend-benefit.jpg"
-              alt="Friend Benefit - สนิทแค่เพื่อน">
+        <button
+          type="button"
+          class="journey-filter"
+          data-journey-filter="variety"
+          aria-pressed="false"
+          data-th="รายการและวาไรตี้"
+          data-en="VARIETY & SHOWS">
+          รายการและวาไรตี้
+        </button>
+
+        <button
+          type="button"
+          class="journey-filter"
+          data-journey-filter="events"
+          aria-pressed="false"
+          data-th="อีเวนต์"
+          data-en="EVENTS">
+          อีเวนต์
+        </button>
+
+        <button
+          type="button"
+          class="journey-filter"
+          data-journey-filter="other"
+          aria-pressed="false"
+          data-th="ผลงานอื่น ๆ"
+          data-en="OTHER WORKS">
+          ผลงานอื่น ๆ
+        </button>
+
+      </div>
+    </div>
+
+    <!-- LATEST WORKS -->
+
+    <div class="journey-block journey-latest" id="journeyLatest">
+
+      <div class="journey-block-heading">
+        <h3 data-th="ผลงานล่าสุด" data-en="LATEST WORKS">ผลงานล่าสุด</h3>
+        <span class="heading-line"></span>
+      </div>
+
+      <div class="journey-latest-grid">
+
+        <a
+          class="journey-latest-card"
+          data-journey-card
+          data-category="series"
+          data-year="2027"
+          data-search="สนิทแค่เพื่อน friend benefit 2027 teetee por">
+
+          <div class="journey-latest-poster">
+            <img src="../images/friend-benefit.jpg" alt="Friend Benefit - สนิทแค่เพื่อน">
           </div>
 
-          <div class="journey-air-date"
-            data-th="เร็ว ๆ นี้"
-            data-en="COMING SOON">
-            เร็ว ๆ นี้
-          </div>
-
-          <div class="journey-work-title">
-            <span class="thai-title">สนิทแค่เพื่อน</span>
-            <span class="title-separator">|</span>
-            <span class="english-title">Friend Benefit</span>
-          </div>
-
-          <div class="journey-cast">
-            <span data-th="“ตี๋ตี๋-วันพิชิต” รับบท “จ๋าย”"
-              data-en="TeeTee Wanpichit as “Jai”">“ตี๋ตี๋-วันพิชิต” รับบท “จ๋าย”</span>
-            <span data-th="“ป๋อ-ศุภการ” รับบท “ปิ๊ก”"
-              data-en="Por Suppakarn as “Pik”">“ป๋อ-ศุภการ” รับบท “ปิ๊ก”</span>
-          </div>
-
-        </a>
-      </article>
-
-      <!-- 2026 -->
-
-      <article class="journey-year">
-
-        <div class="year-heading">
-          <span class="year-label">2026</span>
-        </div>
-
-        <a class="journey-work"
-          href="series/duang-with-you-series.html"
-          aria-label="Duang with You Series">
-
-          <div class="journey-poster">
-            <img
-              src="../images/duang-with-you.jpg"
-              alt="ด้วงกับเธอ - Duang with You">
-          </div>
-
-          <div class="journey-air-date"
-            data-th="31 มกราคม 2026"
-            data-en="31 JANUARY 2026">
-            31 มกราคม 2026
-          </div>
-
-          <div class="journey-work-title">
-            <span class="thai-title">ด้วงกับเธอ</span>
-            <span class="title-separator">|</span>
-            <span class="english-title">Duang with You</span>
-          </div>
-
-          <div class="journey-cast">
-            <span data-th="“ตี๋ตี๋-วันพิชิต” รับบท “ด้วง”"
-              data-en="TeeTee Wanpichit as “Duang”">“ตี๋ตี๋-วันพิชิต” รับบท “ด้วง”</span>
-            <span data-th="“ป๋อ-ศุภการ” รับบท “ฉิน”"
-              data-en="Por Suppakarn as “Qin”">“ป๋อ-ศุภการ” รับบท “ฉิน”</span>
-          </div>
-
-        </a>
-      </article>
-
-      <!-- 2025 -->
-
-      <article class="journey-year">
-
-        <div class="year-heading">
-          <span class="year-label">2025</span>
-        </div>
-
-        <a class="journey-work"
-          href="series/your-sky-of-us-series.html"
-          aria-label="Your Sky of Us Series">
-
-          <div class="journey-poster">
-            <img
-              src="../images/your-sky-of-us.jpg"
-              alt="Your Sky of Us">
-          </div>
-
-          <div class="journey-air-date"
-            data-th="29 มีนาคม 2025"
-            data-en="29 MARCH 2025">
-            29 มีนาคม 2025
-          </div>
-
-          <div class="journey-work-title">
-            <span class="english-title">Your Sky of Us</span>
-          </div>
-
-          <div class="journey-cast">
-            <span data-th="“ตี๋ตี๋-วันพิชิต” รับบท “ใกล้ใจ”"
-              data-en="TeeTee Wanpichit as “Klaijai”">“ตี๋ตี๋-วันพิชิต” รับบท “ใกล้ใจ”</span>
-            <span data-th="“ป๋อ-ศุภการ” รับบท “พันลี้”"
-              data-en="Por Suppakarn as “Phanlee”">“ป๋อ-ศุภการ” รับบท “พันลี้”</span>
+          <div class="journey-latest-info">
+            <div class="journey-latest-year">2027 · COMING SOON</div>
+            <div class="journey-latest-title">สนิทแค่เพื่อน</div>
+            <div class="journey-latest-subtitle">Friend Benefit</div>
+            <span class="journey-latest-arrow" data-th="ดูรายละเอียด →" data-en="VIEW DETAILS →">ดูรายละเอียด →</span>
           </div>
 
         </a>
-      </article>
 
-      <!-- 2024 -->
+        <a
+          class="journey-latest-card"
+          data-journey-card
+          data-category="series"
+          data-year="2026"
+          data-search="ด้วงกับเธอ duang with you 2026 teetee por">
 
-      <article class="journey-year">
-
-        <div class="year-heading">
-          <span class="year-label">2024</span>
-        </div>
-
-        <a class="journey-work"
-          href="series/your-sky-series.html"
-          aria-label="Your Sky Series">
-
-          <div class="journey-poster">
-            <img
-              src="../images/your-sky.jpg"
-              alt="กี่หมื่นฟ้า - Your Sky">
+          <div class="journey-latest-poster">
+            <img src="../images/duang-with-you.jpg" alt="Duang with You - ด้วงกับเธอ">
           </div>
 
-          <div class="journey-air-date"
-            data-th="17 พฤศจิกายน 2024"
-            data-en="17 NOVEMBER 2024">
-            17 พฤศจิกายน 2024
-          </div>
-
-          <div class="journey-work-title">
-            <span class="thai-title">กี่หมื่นฟ้า</span>
-            <span class="title-separator">|</span>
-            <span class="english-title">Your Sky</span>
-          </div>
-
-          <div class="journey-cast">
-            <span data-th="“ตี๋ตี๋-วันพิชิต” รับบท “ใกล้ใจ”"
-              data-en="TeeTee Wanpichit as “Klaijai”">“ตี๋ตี๋-วันพิชิต” รับบท “ใกล้ใจ”</span>
-            <span data-th="“ป๋อ-ศุภการ” รับบท “พันลี้”"
-              data-en="Por Suppakarn as “Phanlee”">“ป๋อ-ศุภการ” รับบท “พันลี้”</span>
+          <div class="journey-latest-info">
+            <div class="journey-latest-year">2026</div>
+            <div class="journey-latest-title">ด้วงกับเธอ</div>
+            <div class="journey-latest-subtitle">Duang with You</div>
+            <span class="journey-latest-arrow" data-th="ดูรายละเอียด →" data-en="VIEW DETAILS →">ดูรายละเอียด →</span>
           </div>
 
         </a>
-      </article>
 
+      </div>
+    </div>
+
+    <!-- JOURNEY BY YEAR -->
+
+    <div class="journey-block">
+
+      <div class="journey-block-heading">
+
+        <h3 data-th="ผลงานตามปี" data-en="JOURNEY BY YEAR">ผลงานตามปี</h3>
+
+        <span class="heading-line"></span>
+
+        <div class="journey-year-controls">
+          <label for="journeyYear" data-th="ปี" data-en="YEAR">ปี</label>
+
+          <select id="journeyYear" class="journey-year-select">
+            <option value="all" data-th="ทุกปี" data-en="ALL YEARS">ทุกปี</option>
+            <option value="2027">2027</option>
+            <option value="2026">2026</option>
+            <option value="2025">2025</option>
+            <option value="2024">2024</option>
+          </select>
+        </div>
+
+      </div>
+
+      <div class="journey-archive" id="journeyArchive">
+
+        <!-- 2027 -->
+
+        <article
+          class="journey-year is-upcoming"
+          data-journey-card
+          data-category="series"
+          data-year="2027"
+          data-search="สนิทแค่เพื่อน friend benefit 2027 teetee wanpichit jai por suppakarn pik">
+
+          <div class="year-heading">
+            <span class="year-label">COMING SOON</span>
+          </div>
+
+          <a class="journey-work"
+            href="series/friend-benefit-series.html"
+            aria-label="Friend Benefit Series">
+
+            <div class="journey-poster">
+              <img
+                src="../images/friend-benefit.jpg"
+                alt="Friend Benefit - สนิทแค่เพื่อน">
+            </div>
+
+            <div class="journey-air-date"
+              data-th="เร็ว ๆ นี้"
+              data-en="COMING SOON">
+              เร็ว ๆ นี้
+            </div>
+
+            <div class="journey-work-title">
+              <span class="thai-title">สนิทแค่เพื่อน</span>
+              <span class="title-separator">|</span>
+              <span class="english-title">Friend Benefit</span>
+            </div>
+
+            <div class="journey-cast">
+              <span data-th="“ตี๋ตี๋-วันพิชิต” รับบท “จ๋าย”"
+                data-en="TeeTee Wanpichit as “Jai”">“ตี๋ตี๋-วันพิชิต” รับบท “จ๋าย”</span>
+              <span data-th="“ป๋อ-ศุภการ” รับบท “ปิ๊ก”"
+                data-en="Por Suppakarn as “Pik”">“ป๋อ-ศุภการ” รับบท “ปิ๊ก”</span>
+            </div>
+
+          </a>
+        </article>
+
+        <!-- 2026 -->
+
+        <article
+          class="journey-year"
+          data-journey-card
+          data-category="series"
+          data-year="2026"
+          data-search="ด้วงกับเธอ duang with you 2026 teetee wanpichit duang por suppakarn qin">
+
+          <div class="year-heading">
+            <span class="year-label">2026</span>
+          </div>
+
+          <a class="journey-work"
+            href="series/duang-with-you-series.html"
+            aria-label="Duang with You Series">
+
+            <div class="journey-poster">
+              <img
+                src="../images/duang-with-you.jpg"
+                alt="ด้วงกับเธอ - Duang with You">
+            </div>
+
+            <div class="journey-air-date"
+              data-th="31 มกราคม 2026"
+              data-en="31 JANUARY 2026">
+              31 มกราคม 2026
+            </div>
+
+            <div class="journey-work-title">
+              <span class="thai-title">ด้วงกับเธอ</span>
+              <span class="title-separator">|</span>
+              <span class="english-title">Duang with You</span>
+            </div>
+
+            <div class="journey-cast">
+              <span data-th="“ตี๋ตี๋-วันพิชิต” รับบท “ด้วง”"
+                data-en="TeeTee Wanpichit as “Duang”">“ตี๋ตี๋-วันพิชิต” รับบท “ด้วง”</span>
+              <span data-th="“ป๋อ-ศุภการ” รับบท “ฉิน”"
+                data-en="Por Suppakarn as “Qin”">“ป๋อ-ศุภการ” รับบท “ฉิน”</span>
+            </div>
+
+          </a>
+        </article>
+
+        <!-- 2025 -->
+
+        <article
+          class="journey-year"
+          data-journey-card
+          data-category="series"
+          data-year="2025"
+          data-search="your sky of us 2025 teetee wanpichit klaijai por suppakarn phanlee">
+
+          <div class="year-heading">
+            <span class="year-label">2025</span>
+          </div>
+
+          <a class="journey-work"
+            href="series/your-sky-of-us-series.html"
+            aria-label="Your Sky of Us Series">
+
+            <div class="journey-poster">
+              <img
+                src="../images/your-sky-of-us.jpg"
+                alt="Your Sky of Us">
+            </div>
+
+            <div class="journey-air-date"
+              data-th="29 มีนาคม 2025"
+              data-en="29 MARCH 2025">
+              29 มีนาคม 2025
+            </div>
+
+            <div class="journey-work-title">
+              <span class="english-title">Your Sky of Us</span>
+            </div>
+
+            <div class="journey-cast">
+              <span data-th="“ตี๋ตี๋-วันพิชิต” รับบท “ใกล้ใจ”"
+                data-en="TeeTee Wanpichit as “Klaijai”">“ตี๋ตี๋-วันพิชิต” รับบท “ใกล้ใจ”</span>
+              <span data-th="“ป๋อ-ศุภการ” รับบท “พันลี้”"
+                data-en="Por Suppakarn as “Phanlee”">“ป๋อ-ศุภการ” รับบท “พันลี้”</span>
+            </div>
+
+          </a>
+        </article>
+
+        <!-- 2024 -->
+
+        <article
+          class="journey-year"
+          data-journey-card
+          data-category="series"
+          data-year="2024"
+          data-search="กี่หมื่นฟ้า your sky 2024 teetee wanpichit klaijai por suppakarn phanlee">
+
+          <div class="year-heading">
+            <span class="year-label">2024</span>
+          </div>
+
+          <a class="journey-work"
+            href="series/your-sky-series.html"
+            aria-label="Your Sky Series">
+
+            <div class="journey-poster">
+              <img
+                src="../images/your-sky.jpg"
+                alt="กี่หมื่นฟ้า - Your Sky">
+            </div>
+
+            <div class="journey-air-date"
+              data-th="17 พฤศจิกายน 2024"
+              data-en="17 NOVEMBER 2024">
+              17 พฤศจิกายน 2024
+            </div>
+
+            <div class="journey-work-title">
+              <span class="thai-title">กี่หมื่นฟ้า</span>
+              <span class="title-separator">|</span>
+              <span class="english-title">Your Sky</span>
+            </div>
+
+            <div class="journey-cast">
+              <span data-th="“ตี๋ตี๋-วันพิชิต” รับบท “ใกล้ใจ”"
+                data-en="TeeTee Wanpichit as “Klaijai”">“ตี๋ตี๋-วันพิชิต” รับบท “ใกล้ใจ”</span>
+              <span data-th="“ป๋อ-ศุภการ” รับบท “พันลี้”"
+                data-en="Por Suppakarn as “Phanlee”">“ป๋อ-ศุภการ” รับบท “พันลี้”</span>
+            </div>
+
+          </a>
+        </article>
+
+      </div>
+    </div>
+
+    <!-- EMPTY MESSAGE -->
+
+    <div class="journey-empty" id="journeyEmpty" aria-live="polite" hidden>
+      <span
+        data-th="กำลังรวบรวมข้อมูลผลงานในหมวดนี้ แล้วพบกันเร็ว ๆ นี้"
+        data-en="More works in this category will be added soon.">
+        กำลังรวบรวมข้อมูลผลงานในหมวดนี้ แล้วพบกันเร็ว ๆ นี้
+      </span>
     </div>
 
     <div class="journey-note">
-      TEETEEPOR SERIES COLLECTION
+      TEETEEPOR WORKS COLLECTION
     </div>
 
   </div>
@@ -2005,6 +2498,14 @@ function setLanguage(language) {
     element.textContent = element.dataset[selected];
   });
 
+  const journeySearch = document.getElementById('journeySearch');
+
+  if(journeySearch) {
+    journeySearch.placeholder = selected === 'th'
+      ? journeySearch.dataset.placeholderTh
+      : journeySearch.dataset.placeholderEn;
+  }
+
   languageBtn.textContent = selected === 'th' ? 'EN' : 'TH';
 
   languageBtn.setAttribute(
@@ -2047,6 +2548,99 @@ languageBtn.addEventListener('click', () => {
   setLanguage(current === 'th' ? 'en' : 'th');
 
 });
+
+/* JOURNEY FILTER SYSTEM */
+
+const journeySearch = document.getElementById('journeySearch');
+const journeyYear = document.getElementById('journeyYear');
+const journeyFilters = document.querySelectorAll('[data-journey-filter]');
+const journeyCards = document.querySelectorAll('[data-journey-card]');
+const journeyLatest = document.getElementById('journeyLatest');
+const journeyArchive = document.getElementById('journeyArchive');
+const journeyEmpty = document.getElementById('journeyEmpty');
+
+let activeJourneyCategory = 'series';
+
+function filterJourney() {
+
+  const searchTerm = (journeySearch.value || '')
+    .trim()
+    .toLocaleLowerCase();
+
+  const selectedYear = journeyYear.value;
+
+  let visibleArchiveCount = 0;
+  let visibleLatestCount = 0;
+
+  journeyCards.forEach(card => {
+
+    const matchesCategory =
+      card.dataset.category === activeJourneyCategory;
+
+    const matchesYear =
+      selectedYear === 'all' ||
+      card.dataset.year === selectedYear;
+
+    const searchContent = (
+      (card.dataset.search || '') + ' ' + card.textContent
+    ).toLocaleLowerCase();
+
+    const matchesSearch =
+      !searchTerm || searchContent.includes(searchTerm);
+
+    const shouldShow =
+      matchesCategory && matchesYear && matchesSearch;
+
+    card.hidden = !shouldShow;
+
+    if(shouldShow && card.classList.contains('journey-year')) {
+      visibleArchiveCount++;
+    }
+
+    if(shouldShow && card.classList.contains('journey-latest-card')) {
+      visibleLatestCount++;
+    }
+
+  });
+
+  const isSeries = activeJourneyCategory === 'series';
+
+  journeyLatest.hidden = !isSeries || visibleLatestCount === 0;
+  journeyArchive.hidden = !isSeries || visibleArchiveCount === 0;
+  journeyEmpty.hidden = isSeries && visibleArchiveCount > 0;
+
+}
+
+journeySearch.addEventListener('input', filterJourney);
+
+journeyYear.addEventListener('change', filterJourney);
+
+journeyFilters.forEach(button => {
+
+  button.addEventListener('click', () => {
+
+    activeJourneyCategory = button.dataset.journeyFilter;
+
+    journeyFilters.forEach(filterButton => {
+
+      const isActive =
+        filterButton === button;
+
+      filterButton.classList.toggle('active', isActive);
+      filterButton.setAttribute(
+        'aria-pressed',
+        isActive ? 'true' : 'false'
+      );
+
+    });
+
+    filterJourney();
+
+  });
+
+});
+
+filterJourney();
 
 /* HAMBURGER MENU */
 
