@@ -595,11 +595,11 @@ img {
   transform: translateY(-4px);
 }
 
-/* POSTER */
+/* POSTER: SAME FRAME SIZE, SHOW FULL IMAGE */
 
 .journey-poster {
   width: 100%;
-  aspect-ratio: 2/3;
+  aspect-ratio: 2 / 3;
   overflow: hidden;
   background: #e9e4ee;
   border: 1px solid #e5e0e9;
@@ -608,11 +608,13 @@ img {
 }
 
 .journey-poster img {
+  display: block;
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain;
   object-position: center;
-  transition: transform .4s ease;
+  background: #e9e4ee;
+  transition: none;
 }
 
 .journey-work:hover .journey-poster,
@@ -620,9 +622,11 @@ img {
   border-color: #d7c9ec;
 }
 
+/* NO POSTER ZOOM ON HOVER */
+
 .journey-work:hover .journey-poster img,
 .journey-work:focus-visible .journey-poster img {
-  transform: scale(1.035);
+  transform: none;
 }
 
 /* DATE */
