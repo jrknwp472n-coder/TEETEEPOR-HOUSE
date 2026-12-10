@@ -570,84 +570,6 @@ img {
   background: #e3dce9;
 }
 
-/* LATEST WORKS */
-
-.journey-latest {
-  margin-bottom: 46px;
-}
-
-.journey-latest-grid {
-  display: grid;
-  grid-template-columns: repeat(2,minmax(0,1fr));
-  gap: 15px;
-}
-
-.journey-latest-card {
-  min-width: 0;
-  display: flex;
-  align-items: center;
-  gap: 17px;
-  padding: 13px;
-  border: 1px solid #e8e2ec;
-  border-radius: 13px;
-  background: rgba(255,255,255,.68);
-  transition: .25s;
-}
-
-.journey-latest-card:hover {
-  transform: translateY(-3px);
-  border-color: #cfc1df;
-  box-shadow: 0 9px 22px rgba(74,62,91,.07);
-}
-
-.journey-latest-poster {
-  width: 76px;
-  flex: 0 0 76px;
-  aspect-ratio: 3 / 4;
-  overflow: hidden;
-  border-radius: 8px;
-  background: #e9e4ee;
-}
-
-.journey-latest-poster img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center;
-}
-
-.journey-latest-info {
-  min-width: 0;
-}
-
-.journey-latest-year {
-  color: #9b91a8;
-  font-size: 10px;
-  letter-spacing: 1.4px;
-}
-
-.journey-latest-title {
-  margin-top: 4px;
-  color: var(--ink);
-  font-size: 15px;
-  font-weight: 500;
-  line-height: 1.5;
-}
-
-.journey-latest-subtitle {
-  margin-top: 3px;
-  color: #8d8497;
-  font-size: 11px;
-  line-height: 1.5;
-}
-
-.journey-latest-arrow {
-  display: inline-block;
-  margin-top: 8px;
-  color: #9185a4;
-  font-size: 11px;
-}
-
 /* YEAR FILTER */
 
 .journey-year-controls {
@@ -701,8 +623,6 @@ img {
 }
 
 .journey-archive[hidden],
-.journey-latest[hidden],
-.journey-latest-card[hidden],
 .journey-year[hidden],
 .journey-empty[hidden] {
   display: none !important;
@@ -1328,33 +1248,6 @@ img {
     font-size: 15px;
   }
 
-  .journey-latest {
-    margin-bottom: 37px;
-  }
-
-  .journey-latest-grid {
-    grid-template-columns: 1fr;
-    gap: 10px;
-  }
-
-  .journey-latest-card {
-    gap: 13px;
-    padding: 10px;
-  }
-
-  .journey-latest-poster {
-    width: 67px;
-    flex-basis: 67px;
-  }
-
-  .journey-latest-title {
-    font-size: 14px;
-  }
-
-  .journey-latest-subtitle {
-    font-size: 10px;
-  }
-
   .journey-year-controls {
     gap: 6px;
   }
@@ -1911,60 +1804,6 @@ select:focus-visible {
       </div>
     </div>
 
-    <!-- LATEST WORKS -->
-
-    <div class="journey-block journey-latest" id="journeyLatest">
-
-      <div class="journey-block-heading">
-        <h3 data-th="ผลงานล่าสุด" data-en="LATEST WORKS">ผลงานล่าสุด</h3>
-        <span class="heading-line"></span>
-      </div>
-
-      <div class="journey-latest-grid">
-
-        <a
-          class="journey-latest-card"
-          data-journey-card
-          data-category="series"
-          data-year="2027"
-          data-search="สนิทแค่เพื่อน friend benefit 2027 teetee por">
-
-          <div class="journey-latest-poster">
-            <img src="../images/friend-benefit.jpg" alt="Friend Benefit - สนิทแค่เพื่อน">
-          </div>
-
-          <div class="journey-latest-info">
-            <div class="journey-latest-year">2027 · COMING SOON</div>
-            <div class="journey-latest-title">สนิทแค่เพื่อน</div>
-            <div class="journey-latest-subtitle">Friend Benefit</div>
-            <span class="journey-latest-arrow" data-th="ดูรายละเอียด →" data-en="VIEW DETAILS →">ดูรายละเอียด →</span>
-          </div>
-
-        </a>
-
-        <a
-          class="journey-latest-card"
-          data-journey-card
-          data-category="series"
-          data-year="2026"
-          data-search="ด้วงกับเธอ duang with you 2026 teetee por">
-
-          <div class="journey-latest-poster">
-            <img src="../images/duang-with-you.jpg" alt="Duang with You - ด้วงกับเธอ">
-          </div>
-
-          <div class="journey-latest-info">
-            <div class="journey-latest-year">2026</div>
-            <div class="journey-latest-title">ด้วงกับเธอ</div>
-            <div class="journey-latest-subtitle">Duang with You</div>
-            <span class="journey-latest-arrow" data-th="ดูรายละเอียด →" data-en="VIEW DETAILS →">ดูรายละเอียด →</span>
-          </div>
-
-        </a>
-
-      </div>
-    </div>
-
     <!-- JOURNEY BY YEAR -->
 
     <div class="journey-block">
@@ -2373,7 +2212,6 @@ const journeySearch = document.getElementById('journeySearch');
 const journeyYear = document.getElementById('journeyYear');
 const journeyFilters = document.querySelectorAll('[data-journey-filter]');
 const journeyCards = document.querySelectorAll('[data-journey-card]');
-const journeyLatest = document.getElementById('journeyLatest');
 const journeyArchive = document.getElementById('journeyArchive');
 const journeyEmpty = document.getElementById('journeyEmpty');
 
@@ -2388,7 +2226,6 @@ function filterJourney() {
   const selectedYear = journeyYear.value;
 
   let visibleArchiveCount = 0;
-  let visibleLatestCount = 0;
 
   journeyCards.forEach(card => {
 
@@ -2415,15 +2252,10 @@ function filterJourney() {
       visibleArchiveCount++;
     }
 
-    if(shouldShow && card.classList.contains('journey-latest-card')) {
-      visibleLatestCount++;
-    }
-
   });
 
   const isSeries = activeJourneyCategory === 'series';
 
-  journeyLatest.hidden = !isSeries || visibleLatestCount === 0;
   journeyArchive.hidden = !isSeries || visibleArchiveCount === 0;
   journeyEmpty.hidden = isSeries && visibleArchiveCount > 0;
 
