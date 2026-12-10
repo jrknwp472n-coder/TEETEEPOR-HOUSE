@@ -956,75 +956,6 @@ img {
   letter-spacing: 2px;
 }
 
-/* EXPLORE */
-
-.explore-grid {
-  display: grid;
-  grid-template-columns: repeat(4,minmax(0,1fr));
-  gap: 17px;
-}
-
-.explore-card {
-  position: relative;
-  min-height: 180px;
-  display: flex;
-  align-items: flex-end;
-  padding: 18px;
-  border-radius: 12px;
-  overflow: hidden;
-  background: linear-gradient(145deg,#e8e0f0,#dce6f2);
-  transition: .25s;
-}
-
-.explore-card:hover {
-  transform: translateY(-5px);
-}
-
-.explore-card:nth-child(2) {
-  background: linear-gradient(145deg,#e7e0f0,#e5eaf5);
-}
-
-.explore-card:nth-child(3) {
-  background: linear-gradient(145deg,#dce8f3,#e8e3f1);
-}
-
-.explore-card:nth-child(4) {
-  background: linear-gradient(145deg,#e8e4f0,#dce5f2);
-}
-
-.explore-card::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(0deg,rgba(42,39,52,.48),transparent 75%);
-}
-
-.explore-card-content {
-  position: relative;
-  z-index: 1;
-  color: #fff;
-}
-
-.explore-card small {
-  display: block;
-  font-size: 9px;
-  letter-spacing: 2px;
-}
-
-.explore-card h3 {
-  margin-top: 5px;
-  font-family: 'Playfair Display',serif;
-  font-size: clamp(15px,1.7vw,18px);
-  font-weight: 500;
-  line-height: 1.4;
-}
-
-.explore-card span {
-  display: block;
-  margin-top: 8px;
-  font-size: 11px;
-}
-
 /* CATEGORIES */
 
 .categories-section {
@@ -1122,14 +1053,6 @@ img {
 
   .hero-description {
     line-height: 1.9;
-  }
-
-  .explore-grid {
-    grid-template-columns: repeat(2,minmax(0,1fr));
-  }
-
-  .explore-card {
-    min-height: 165px;
   }
 
   .category-list {
@@ -1546,26 +1469,6 @@ img {
     margin-top: 23px;
   }
 
-  /* EXPLORE */
-
-  .explore-grid {
-    grid-template-columns: repeat(2,minmax(0,1fr));
-    gap: 11px;
-  }
-
-  .explore-card {
-    min-height: 145px;
-    padding: 13px;
-  }
-
-  .explore-card h3 {
-    font-size: 15px;
-  }
-
-  .explore-card span {
-    font-size: 10px;
-  }
-
   /* CATEGORIES */
 
   .category-list {
@@ -1702,20 +1605,6 @@ img {
   .journey-block-heading h3 {
     font-size: 14px;
   }
-
-  .explore-card {
-    min-height: 135px;
-    padding: 11px;
-  }
-
-  .explore-card h3 {
-    font-size: 13px;
-  }
-
-  .explore-card small {
-    font-size: 8px;
-    letter-spacing: 1.4px;
-  }
 }
 
 /* EXTRA SMALL MOBILE */
@@ -1838,10 +1727,6 @@ select:focus-visible {
       <a href="#journey"
         data-th="เรื่องราวของพวกเขา"
         data-en="THEIR JOURNEY">เรื่องราวของพวกเขา</a>
-
-      <a href="#explore"
-        data-th="สำรวจ"
-        data-en="EXPLORE">สำรวจ</a>
 
       <a href="#categories"
         data-th="หมวดหมู่ทั้งหมด"
@@ -2301,68 +2186,6 @@ select:focus-visible {
       TEETEEPOR WORKS COLLECTION
     </div>
 
-  </div>
-</section>
-
-<!-- EXPLORE -->
-
-<section class="section" id="explore">
-
-  <div class="container">
-
-    <div class="section-heading">
-
-      <div class="section-kicker"
-        data-th="เลือกค้นหาสิ่งที่สนใจ"
-        data-en="FIND WHAT YOU ARE LOOKING FOR">
-        เลือกค้นหาสิ่งที่สนใจ
-      </div>
-
-      <h2>EXPLORE</h2>
-
-      <p
-        data-th="เริ่มต้นค้นพบข้อมูลและผลงานที่คุณสนใจได้ที่นี่"
-        data-en="Start exploring the information and works you are interested in.">
-        เริ่มต้นค้นพบข้อมูลและผลงานที่คุณสนใจได้ที่นี่
-      </p>
-
-    </div>
-
-    <div class="explore-grid">
-
-      <a class="explore-card" href="category.html?cat=schedule">
-        <div class="explore-card-content">
-          <small>01 / KEEP UPDATED</small>
-          <h3>SCHEDULE</h3>
-          <span data-th="ตารางงานและกิจกรรม →" data-en="UPCOMING ACTIVITIES →">ตารางงานและกิจกรรม →</span>
-        </div>
-      </a>
-
-      <a class="explore-card" href="category.html?cat=series">
-        <div class="explore-card-content">
-          <small>02 / ON SCREEN</small>
-          <h3>SERIES &amp; WORKS</h3>
-          <span data-th="ซีรีส์และผลงาน →" data-en="SERIES AND WORKS →">ซีรีส์และผลงาน →</span>
-        </div>
-      </a>
-
-      <a class="explore-card" href="category.html?cat=brands">
-        <div class="explore-card-content">
-          <small>03 / COLLABORATIONS</small>
-          <h3>PRESENTERS &amp; BRANDS</h3>
-          <span data-th="พรีเซนเตอร์และแบรนด์ →" data-en="PRESENTERS AND BRANDS →">พรีเซนเตอร์และแบรนด์ →</span>
-        </div>
-      </a>
-
-      <a class="explore-card" href="category.html?cat=projects">
-        <div class="explore-card-content">
-          <small>04 / OUR COLLECTION</small>
-          <h3>PROJECTS</h3>
-          <span data-th="โปรเจกต์และกิจกรรม →" data-en="PROJECTS AND ACTIVITIES →">โปรเจกต์และกิจกรรม →</span>
-        </div>
-      </a>
-
-    </div>
   </div>
 </section>
 
