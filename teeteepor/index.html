@@ -615,7 +615,10 @@ img {
   object-fit: contain;
   object-position: center;
   background: #e9e4ee;
-  transition: none;
+
+  /* ซูมเล็กน้อย โดยยังรักษาสัดส่วนภาพ */
+  transform: scale(1.025);
+  transition: transform .3s ease;
 }
 
 .journey-work:hover .journey-poster,
@@ -623,11 +626,11 @@ img {
   border-color: #d7c9ec;
 }
 
-/* NO POSTER ZOOM ON HOVER */
+/* SLIGHT POSTER ZOOM ON HOVER */
 
 .journey-work:hover .journey-poster img,
 .journey-work:focus-visible .journey-poster img {
-  transform: none;
+  transform: scale(1.04);
 }
 
 /* DATE */
@@ -1213,6 +1216,14 @@ img {
     width: 100%;
     height: 100%;
     object-fit: contain;
+    object-position: center;
+    transform: scale(1.025);
+    transition: transform .3s ease;
+  }
+
+  .journey-work:hover .journey-poster img,
+  .journey-work:focus-visible .journey-poster img {
+    transform: scale(1.04);
   }
 
   .journey-air-date {
