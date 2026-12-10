@@ -595,9 +595,10 @@ img {
   transform: translateY(-4px);
 }
 
-/* POSTER: SAME FRAME SIZE, SHOW FULL IMAGE */
+/* POSTER: SAME FRAME SIZE FOR EVERY SERIES */
 
 .journey-poster {
+  display: block;
   width: 100%;
   aspect-ratio: 2 / 3;
   overflow: hidden;
@@ -1201,8 +1202,17 @@ img {
     padding: 7px;
   }
 
+  /* กรอบโปสเตอร์มือถือคงขนาด 2:3 เหมือนกันทุกเรื่อง */
+
   .journey-poster {
-    aspect-ratio: 2/3;
+    width: 100%;
+    aspect-ratio: 2 / 3;
+  }
+
+  .journey-poster img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
   }
 
   .journey-air-date {
