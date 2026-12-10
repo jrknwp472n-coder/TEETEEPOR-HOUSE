@@ -5,7 +5,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#F7F5EF">
-<title>TEETEEPOR HOUSE | SERIES</title>
+<title>TEETEEPOR HOUSE | Friend Benefit</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -13,13 +13,15 @@
 
 <style>
 :root {
-  --paper:#faf9f7;
+  --paper:#F7F5EF;
   --white:#fff;
-  --ink:#292735;
-  --muted:#777482;
-  --line:#e9e6e9;
-  --purple:#C9B8E8;
-  --blue:#AFC4E8;
+  --ink:#344638;
+  --muted:#78816F;
+  --line:#E5E4D9;
+  --forest:#344638;
+  --olive:#78845A;
+  --gold:#E6B91E;
+  --denim:#526879;
 }
 
 * {
@@ -40,18 +42,20 @@ a {
   text-decoration:none;
 }
 
+/* HEADER */
+
 .site-header {
   position:sticky;
   top:0;
-  z-index:10;
-  background:rgba(250,249,247,.97);
+  z-index:100;
+  background:rgba(247,245,239,.97);
   backdrop-filter:blur(14px);
-  border-bottom:1px solid var(--line);
+  border-bottom:1px solid #DDE1D4;
 }
 
 .header-inner {
-  width:min(1180px,90%);
-  min-height:72px;
+  width:min(1280px,92%);
+  min-height:76px;
   margin:auto;
   display:flex;
   align-items:center;
@@ -62,21 +66,107 @@ a {
   font-size:17px;
   font-weight:600;
   letter-spacing:2px;
+  color:#292735;
+  white-space:nowrap;
 }
 
 .logo span {
   color:#9688b5;
 }
 
+.header-actions {
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+
 .language-btn {
-  min-width:45px;
-  min-height:39px;
-  padding:6px 13px;
-  border:1px solid var(--line);
+  min-width:42px;
+  height:42px;
+  padding:0 12px;
+  border:1px solid #D9DDCF;
   border-radius:30px;
   background:#fff;
-  color:var(--ink);
+  color:var(--forest);
+  font-family:inherit;
+  font-size:12px;
   cursor:pointer;
+}
+
+.menu-toggle {
+  width:42px;
+  height:42px;
+  border:1px solid #D9DDCF;
+  border-radius:50%;
+  background:#fff;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  gap:5px;
+  cursor:pointer;
+}
+
+.menu-toggle span {
+  display:block;
+  width:17px;
+  height:1.5px;
+  background:var(--forest);
+  border-radius:5px;
+  transition:.25s;
+}
+
+.menu-toggle.active span:nth-child(1) {
+  transform:translateY(6.5px) rotate(45deg);
+}
+
+.menu-toggle.active span:nth-child(2) {
+  opacity:0;
+}
+
+.menu-toggle.active span:nth-child(3) {
+  transform:translateY(-6.5px) rotate(-45deg);
+}
+
+.menu-panel {
+  position:absolute;
+  top:calc(100% + 10px);
+  right:4%;
+  width:min(260px,88vw);
+  padding:12px;
+  background:#fff;
+  border:1px solid #E2E4D9;
+  border-radius:15px;
+  box-shadow:0 12px 35px rgba(52,70,56,.13);
+  display:none;
+}
+
+.menu-panel.open {
+  display:block;
+}
+
+.menu-panel a {
+  display:block;
+  padding:11px 13px;
+  border-radius:9px;
+  color:var(--forest);
+  font-size:12px;
+  letter-spacing:1px;
+  transition:.2s;
+}
+
+.menu-panel a:hover {
+  background:#EEF1E8;
+}
+
+/* HERO BACKGROUND */
+
+.detail-hero {
+  padding:0 0 75px;
+  background:
+    radial-gradient(ellipse at 12% 12%,rgba(120,132,90,.30),transparent 43%),
+    radial-gradient(ellipse at 88% 78%,rgba(82,104,121,.20),transparent 45%),
+    linear-gradient(135deg,#E7EBDD,#F7F5EF 48%,#E6EBDD);
 }
 
 .back-area {
@@ -90,31 +180,24 @@ a {
   align-items:center;
   gap:9px;
   padding:8px 16px;
-  border:1px solid #D8D2E0;
+  border:1px solid #BFCBB5;
   border-radius:30px;
-  background:#EEEAF3;
-  color:#655D70;
+  background:#E5EBDD;
+  color:#40543B;
   font-size:11px;
   letter-spacing:1px;
   transition:.2s;
 }
 
 .back-btn:hover {
-  background:#E4DEEC;
+  background:#D6E1CC;
   transform:translateX(-3px);
-}
-
-.detail-hero {
-  padding:55px 0 75px;
-  background:
-    radial-gradient(ellipse at 12% 12%,rgba(201,184,232,.34),transparent 43%),
-    radial-gradient(ellipse at 88% 78%,rgba(175,196,232,.36),transparent 45%),
-    linear-gradient(135deg,#f3eef8,#f7f5f9 48%,#edf2f9);
 }
 
 .detail-inner {
   width:min(1050px,90%);
-  margin:auto;
+  margin:0 auto;
+  padding-top:31px;
   display:grid;
   grid-template-columns:minmax(0,340px) minmax(0,1fr);
   align-items:center;
@@ -130,19 +213,20 @@ a {
   content:"";
   position:absolute;
   inset:15px 0 0 15px;
-  border:1px solid #c8bddb;
+  border:2px solid var(--olive);
   border-radius:18px;
 }
 
 .poster {
   position:relative;
   z-index:1;
+  display:block;
   width:100%;
   aspect-ratio:3/4;
   object-fit:cover;
   border-radius:17px;
-  background:#eeeaf2;
-  box-shadow:0 12px 35px rgba(48,45,58,.10);
+  background:#E9EDE2;
+  box-shadow:0 12px 35px rgba(52,70,56,.16);
 }
 
 .detail-copy {
@@ -150,7 +234,7 @@ a {
 }
 
 .eyebrow {
-  color:#9688b5;
+  color:var(--olive);
   font-size:10px;
   letter-spacing:3px;
   text-transform:uppercase;
@@ -161,6 +245,7 @@ a {
   font-size:clamp(25px,4vw,36px);
   font-weight:500;
   line-height:1.4;
+  color:var(--forest);
 }
 
 .detail-title-en {
@@ -169,13 +254,14 @@ a {
   font-size:clamp(29px,4vw,43px);
   font-weight:500;
   line-height:1.2;
+  color:var(--forest);
 }
 
 .title-divider {
   width:90px;
   height:3px;
   margin:22px 0;
-  background:linear-gradient(90deg,var(--purple),var(--blue));
+  background:linear-gradient(90deg,var(--olive),var(--gold));
   border-radius:5px;
 }
 
@@ -183,20 +269,23 @@ a {
   display:inline-block;
   padding:6px 13px;
   border-radius:30px;
-  background:#eeeaf3;
-  color:#77688e;
+  background:#F5E8B5;
+  color:#5B5123;
   font-size:11px;
 }
 
 .detail-description {
   margin-top:22px;
-  color:var(--muted);
+  color:#66735E;
   font-size:13px;
   line-height:2;
 }
 
+/* INFORMATION */
+
 .info-section {
   padding:65px 0 85px;
+  background:var(--paper);
 }
 
 .container {
@@ -210,7 +299,7 @@ a {
 }
 
 .section-kicker {
-  color:#9b91a8;
+  color:var(--olive);
   font-size:10px;
   letter-spacing:3px;
 }
@@ -220,11 +309,12 @@ a {
   font-family:'Playfair Display',serif;
   font-size:29px;
   font-weight:500;
+  color:var(--forest);
 }
 
 .info-card {
   padding:28px;
-  border:1px solid var(--line);
+  border:1px solid #DDE2D5;
   border-radius:15px;
   background:#fff;
 }
@@ -234,7 +324,7 @@ a {
   grid-template-columns:155px minmax(0,1fr);
   gap:20px;
   padding:15px 0;
-  border-bottom:1px solid #f0edf1;
+  border-bottom:1px solid #ECECE3;
 }
 
 .info-row:last-child {
@@ -242,12 +332,12 @@ a {
 }
 
 .info-label {
-  color:#958b9e;
+  color:var(--olive);
   font-size:12px;
 }
 
 .info-value {
-  color:var(--ink);
+  color:var(--forest);
   font-size:13px;
 }
 
@@ -260,7 +350,7 @@ a {
 
 .cast-card {
   padding:20px;
-  border:1px solid var(--line);
+  border:1px solid #DDE2D5;
   border-radius:13px;
   background:#fff;
 }
@@ -268,17 +358,20 @@ a {
 .cast-name {
   font-size:14px;
   font-weight:500;
+  color:var(--forest);
 }
 
 .cast-role {
   margin-top:5px;
-  color:var(--muted);
+  color:#78816F;
   font-size:12px;
 }
 
+/* FOOTER */
+
 .footer {
   padding:35px 0 22px;
-  background:#eeeaf3;
+  background:var(--forest);
   text-align:center;
 }
 
@@ -287,6 +380,7 @@ a {
   font-size:17px;
   font-weight:600;
   letter-spacing:2px;
+  color:var(--paper);
 }
 
 .footer-logo span {
@@ -295,153 +389,18 @@ a {
 
 .footer-tagline {
   margin-top:7px;
-  color:var(--muted);
+  color:#D9DFD0;
   font-size:10px;
   letter-spacing:2px;
 }
 
 .copyright {
   margin-top:20px;
-  color:#9993a0;
+  color:#C0CBB8;
   font-size:10px;
 }
 
-/* ==================================
-   FRIEND BENEFIT COLOR THEME
-   ใช้เฉพาะหน้า Friend Benefit
-================================== */
-
-body.friend-benefit-page {
-  --paper:#F7F5EF;
-  --white:#FFFFFF;
-  --ink:#344638;
-  --muted:#78816F;
-  --line:#E5E4D9;
-  background:#F7F5EF;
-  color:#344638;
-}
-
-body.friend-benefit-page .site-header {
-  background:rgba(247,245,239,.97);
-  border-bottom-color:#DDE1D4;
-}
-
-body.friend-benefit-page .logo {
-  color:#292735;
-}
-
-body.friend-benefit-page .logo span,
-body.friend-benefit-page .footer-logo span {
-  color:#E6B91E;
-}
-
-body.friend-benefit-page .language-btn {
-  border-color:#D9DDCF;
-  background:#FFFFFF;
-  color:#344638;
-}
-
-body.friend-benefit-page .back-btn {
-  border-color:#BFCBB5;
-  background:#E5EBDD;
-  color:#40543B;
-}
-
-body.friend-benefit-page .back-btn:hover {
-  background:#D6E1CC;
-}
-
-body.friend-benefit-page .detail-hero {
-  background:
-    radial-gradient(ellipse at 12% 12%,rgba(120,132,90,.30),transparent 43%),
-    radial-gradient(ellipse at 88% 78%,rgba(82,104,121,.20),transparent 45%),
-    linear-gradient(135deg,#E7EBDD,#F7F5EF 48%,#E6EBDD);
-}
-
-body.friend-benefit-page .poster-wrap::after {
-  border:2px solid #78845A;
-}
-
-body.friend-benefit-page .poster {
-  background:#E9EDE2;
-  box-shadow:0 12px 35px rgba(52,70,56,.16);
-}
-
-body.friend-benefit-page .eyebrow {
-  color:#78845A;
-}
-
-body.friend-benefit-page .detail-title-th,
-body.friend-benefit-page .detail-title-en {
-  color:#344638;
-}
-
-body.friend-benefit-page .title-divider {
-  background:linear-gradient(90deg,#78845A,#E6B91E);
-}
-
-body.friend-benefit-page .status {
-  background:#F5E8B5;
-  color:#5B5123;
-}
-
-body.friend-benefit-page .detail-description {
-  color:#66735E;
-}
-
-body.friend-benefit-page .section-kicker {
-  color:#78845A;
-}
-
-body.friend-benefit-page .section-heading h2 {
-  color:#344638;
-}
-
-body.friend-benefit-page .info-card {
-  border-color:#DDE2D5;
-  background:#FFFFFF;
-}
-
-body.friend-benefit-page .info-row {
-  border-bottom-color:#ECECE3;
-}
-
-body.friend-benefit-page .info-label {
-  color:#78845A;
-}
-
-body.friend-benefit-page .info-value {
-  color:#344638;
-}
-
-body.friend-benefit-page .cast-card {
-  border-color:#DDE2D5;
-  background:#FFFFFF;
-}
-
-body.friend-benefit-page .cast-name {
-  color:#344638;
-}
-
-body.friend-benefit-page .cast-role {
-  color:#78816F;
-}
-
-body.friend-benefit-page .footer {
-  background:#344638;
-}
-
-body.friend-benefit-page .footer-logo {
-  color:#F7F5EF;
-}
-
-body.friend-benefit-page .footer-tagline {
-  color:#D9DFD0;
-}
-
-body.friend-benefit-page .copyright {
-  color:#C0CBB8;
-}
+/* RESPONSIVE */
 
 @media(max-width:700px) {
   .header-inner {
@@ -453,14 +412,30 @@ body.friend-benefit-page .copyright {
     letter-spacing:1.3px;
   }
 
+  .header-actions {
+    gap:8px;
+  }
+
+  .language-btn,
+  .menu-toggle {
+    height:39px;
+    min-width:39px;
+    width:39px;
+  }
+
+  .menu-toggle {
+    gap:4.5px;
+  }
+
   .detail-hero {
-    padding:30px 0 48px;
+    padding-bottom:48px;
   }
 
   .detail-inner {
     grid-template-columns:1fr;
     gap:30px;
     max-width:480px;
+    padding-top:28px;
   }
 
   .poster-wrap {
@@ -496,6 +471,21 @@ body.friend-benefit-page .copyright {
   }
 }
 
+@media(max-width:380px) {
+  .header-inner {
+    width:92%;
+  }
+
+  .logo {
+    font-size:13px;
+    letter-spacing:1px;
+  }
+
+  .header-actions {
+    gap:6px;
+  }
+}
+
 @media(prefers-reduced-motion:reduce) {
   *,
   *::before,
@@ -511,43 +501,91 @@ body.friend-benefit-page .copyright {
 
 <header class="site-header">
   <div class="header-inner">
+
     <a href="../index.html" class="logo">
       TEETEEPOR <span>HOUSE</span>
     </a>
-    <button class="language-btn" id="languageBtn" type="button">EN</button>
-  </div>
-</header>
 
-<div class="back-area">
-  <a href="../index.html#journey" class="back-btn">
-    ← <span data-th="กลับไป THEIR JOURNEY" data-en="BACK TO THEIR JOURNEY">กลับไป THEIR JOURNEY</span>
-  </a>
-</div>
+    <div class="header-actions">
+      <button class="language-btn" id="languageBtn" type="button">EN</button>
+
+      <button
+        class="menu-toggle"
+        id="menuToggle"
+        type="button"
+        aria-label="Open menu"
+        aria-expanded="false"
+      >
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+
+  </div>
+
+  <nav class="menu-panel" id="menuPanel">
+    <a href="../index.html"
+       data-th="หน้าแรก"
+       data-en="HOME">หน้าแรก</a>
+
+    <a href="../index.html#about"
+       data-th="เกี่ยวกับ TEETEEPOR"
+       data-en="ABOUT US">เกี่ยวกับ TEETEEPOR</a>
+
+    <a href="../index.html#profile"
+       data-th="ทำความรู้จัก TEETEEPOR"
+       data-en="OUR PROFILES">ทำความรู้จัก TEETEEPOR</a>
+
+    <a href="../index.html#journey"
+       data-th="เส้นทางผลงาน"
+       data-en="OUR JOURNEY">เส้นทางผลงาน</a>
+
+    <a href="../index.html#schedule"
+       data-th="ตารางงาน"
+       data-en="SCHEDULE">ตารางงาน</a>
+  </nav>
+</header>
 
 <main>
 
 <section class="detail-hero">
+
+  <div class="back-area">
+    <a href="../index.html#journey" class="back-btn">
+      ← <span data-th="กลับไป THEIR JOURNEY" data-en="BACK TO THEIR JOURNEY">กลับไป THEIR JOURNEY</span>
+    </a>
+  </div>
+
   <div class="detail-inner">
 
     <div class="poster-wrap">
-      <img class="poster" id="poster" src="" alt="">
+      <img
+        class="poster"
+        src="../images/friend-benefit.jpg"
+        alt="Friend Benefit"
+      >
     </div>
 
     <div class="detail-copy">
       <div class="eyebrow">TEETEEPOR SERIES COLLECTION</div>
 
-      <h1 class="detail-title-th" id="titleTh"></h1>
-      <div class="detail-title-en" id="titleEn"></div>
+      <h1 class="detail-title-th">สนิทแค่เพื่อน</h1>
+      <div class="detail-title-en">Friend Benefit</div>
 
       <div class="title-divider"></div>
 
-      <span class="status" id="status"></span>
+      <span
+        class="status"
+        data-th="เร็ว ๆ นี้"
+        data-en="COMING SOON"
+      >เร็ว ๆ นี้</span>
 
-      <p class="detail-description"
+      <p
+        class="detail-description"
         data-th="บันทึกผลงานและรายละเอียดของ TEETEEPOR ไว้ในคลังเรื่องราวแห่งนี้"
-        data-en="A collection of TEETEEPOR's work and story, preserved in one place.">
-        บันทึกผลงานและรายละเอียดของ TEETEEPOR ไว้ในคลังเรื่องราวแห่งนี้
-      </p>
+        data-en="A collection of TEETEEPOR's work and story, preserved in one place."
+      >บันทึกผลงานและรายละเอียดของ TEETEEPOR ไว้ในคลังเรื่องราวแห่งนี้</p>
     </div>
 
   </div>
@@ -565,12 +603,20 @@ body.friend-benefit-page .copyright {
 
       <div class="info-row">
         <div class="info-label" data-th="ชื่อเรื่อง" data-en="TITLE">ชื่อเรื่อง</div>
-        <div class="info-value" id="infoTitle"></div>
+        <div
+          class="info-value"
+          data-th="สนิทแค่เพื่อน | Friend Benefit"
+          data-en="Friend Benefit"
+        >สนิทแค่เพื่อน | Friend Benefit</div>
       </div>
 
       <div class="info-row">
         <div class="info-label" data-th="วันออกอากาศ" data-en="RELEASE DATE">วันออกอากาศ</div>
-        <div class="info-value" id="infoDate"></div>
+        <div
+          class="info-value"
+          data-th="เร็ว ๆ นี้"
+          data-en="Coming soon"
+        >เร็ว ๆ นี้</div>
       </div>
 
       <div class="info-row">
@@ -580,7 +626,7 @@ body.friend-benefit-page .copyright {
 
       <div class="info-row">
         <div class="info-label" data-th="นักแสดง" data-en="CAST">นักแสดง</div>
-        <div class="info-value">TEETEE WANPICHIT & POR SUPPAKARN</div>
+        <div class="info-value">TEETEE WANPICHIT &amp; POR SUPPAKARN</div>
       </div>
 
     </div>
@@ -594,12 +640,20 @@ body.friend-benefit-page .copyright {
 
       <div class="cast-card">
         <div class="cast-name">TEETEE WANPICHIT</div>
-        <div class="cast-role" id="teeRole"></div>
+        <div
+          class="cast-role"
+          data-th="ตี๋ตี๋-วันพิชิต รับบท จ๋าย"
+          data-en="TeeTee Wanpichit As Jai"
+        >ตี๋ตี๋-วันพิชิต รับบท จ๋าย</div>
       </div>
 
       <div class="cast-card">
         <div class="cast-name">POR SUPPAKARN</div>
-        <div class="cast-role" id="porRole"></div>
+        <div
+          class="cast-role"
+          data-th="ป๋อ-ศุภการ รับบท ปิ๊ก"
+          data-en="Por Suppakarn As Pik"
+        >ป๋อ-ศุภการ รับบท ปิ๊ก</div>
       </div>
 
     </div>
@@ -617,131 +671,23 @@ body.friend-benefit-page .copyright {
 </footer>
 
 <script>
-const works = {
-  "friend-benefit-series.html": {
-    th:"สนิทแค่เพื่อน",
-    en:"Friend Benefit",
-    image:"../images/friend-benefit.jpg",
-    dateTh:"เร็ว ๆ นี้",
-    dateEn:"Coming soon",
-    statusTh:"เร็ว ๆ นี้",
-    statusEn:"COMING SOON",
-    teeTh:"รับบท จ๋าย",
-    teeEn:"As Jai",
-    porTh:"รับบท ปิ๊ก",
-    porEn:"As Pik"
-  },
-
-  "duang-with-you-series.html": {
-    th:"ด้วงกับเธอ",
-    en:"Duang with You",
-    image:"../images/duang-with-you.jpg",
-    dateTh:"31 มกราคม 2026",
-    dateEn:"31 January 2026",
-    statusTh:"ออกอากาศแล้ว",
-    statusEn:"RELEASED",
-    teeTh:"รับบท ด้วง",
-    teeEn:"As Duang",
-    porTh:"รับบท ฉิน",
-    porEn:"As Qin"
-  },
-
-  "your-sky-of-us-series.html": {
-    th:"Your Sky of Us",
-    en:"Your Sky of Us",
-    image:"../images/your-sky-of-us.jpg",
-    dateTh:"29 มีนาคม 2025",
-    dateEn:"29 March 2025",
-    statusTh:"ออกอากาศแล้ว",
-    statusEn:"RELEASED",
-    teeTh:"รับบท ใกล้ใจ",
-    teeEn:"As Klaijai",
-    porTh:"รับบท พันลี้",
-    porEn:"As Phanlee"
-  },
-
-  "your-sky-series.html": {
-    th:"กี่หมื่นฟ้า",
-    en:"Your Sky",
-    image:"../images/your-sky.jpg",
-    dateTh:"17 พฤศจิกายน 2024",
-    dateEn:"17 November 2024",
-    statusTh:"ออกอากาศแล้ว",
-    statusEn:"RELEASED",
-    teeTh:"รับบท ใกล้ใจ",
-    teeEn:"As Klaijai",
-    porTh:"รับบท พันลี้",
-    porEn:"As Phanlee"
-  }
-};
-
-/* Robustly detect the page filename */
-const currentPath = decodeURIComponent(window.location.pathname).toLowerCase();
-
-const filename = Object.keys(works).find(key =>
-  currentPath.includes(key.toLowerCase())
-);
-
-const work = filename ? works[filename] : null;
-
-/* Apply the theme only to Friend Benefit */
-if(filename === "friend-benefit-series.html") {
-  document.body.classList.add("friend-benefit-page");
-}
-
-if(work) {
-  document.getElementById("poster").src = work.image;
-  document.getElementById("poster").alt = work.en;
-  document.getElementById("titleTh").textContent = work.th;
-  document.getElementById("titleEn").textContent = work.en;
-  document.getElementById("status").textContent = work.statusTh;
-  document.getElementById("infoTitle").textContent = work.th + " | " + work.en;
-  document.getElementById("infoDate").textContent = work.dateTh;
-  document.getElementById("teeRole").textContent = "ตี๋ตี๋-วันพิชิต " + work.teeTh;
-  document.getElementById("porRole").textContent = "ป๋อ-ศุภการ " + work.porTh;
-
-  document.title = "TEETEEPOR HOUSE | " + work.en;
-} else {
-  console.error("Series page not found. Current URL:", window.location.href);
-}
-
 const languageBtn = document.getElementById("languageBtn");
+const menuToggle = document.getElementById("menuToggle");
+const menuPanel = document.getElementById("menuPanel");
 
 function setLanguage(language) {
   const selected = language === "en" ? "en" : "th";
+
   document.documentElement.lang = selected;
 
   document.querySelectorAll("[data-th][data-en]").forEach(element => {
     element.textContent = element.dataset[selected];
   });
 
-  if(work) {
-    document.getElementById("status").textContent =
-      selected === "th" ? work.statusTh : work.statusEn;
-
-    document.getElementById("infoDate").textContent =
-      selected === "th" ? work.dateTh : work.dateEn;
-
-    document.getElementById("teeRole").textContent =
-      selected === "th"
-        ? "ตี๋ตี๋-วันพิชิต " + work.teeTh
-        : "TeeTee Wanpichit " + work.teeEn;
-
-    document.getElementById("porRole").textContent =
-      selected === "th"
-        ? "ป๋อ-ศุภการ " + work.porTh
-        : "Por Suppakarn " + work.porEn;
-
-    document.getElementById("infoTitle").textContent =
-      selected === "th"
-        ? work.th + " | " + work.en
-        : work.en;
-  }
-
   languageBtn.textContent = selected === "th" ? "EN" : "TH";
 
   try {
-    localStorage.setItem("teeteepor-language",selected);
+    localStorage.setItem("teeteepor-language", selected);
   } catch(error) {}
 }
 
@@ -753,8 +699,34 @@ try {
 
 setLanguage(savedLanguage);
 
-languageBtn.addEventListener("click",() => {
+languageBtn.addEventListener("click", () => {
   setLanguage(document.documentElement.lang === "th" ? "en" : "th");
+});
+
+menuToggle.addEventListener("click", () => {
+  const isOpen = menuPanel.classList.toggle("open");
+
+  menuToggle.classList.toggle("active", isOpen);
+  menuToggle.setAttribute("aria-expanded", String(isOpen));
+});
+
+menuPanel.querySelectorAll("a").forEach(link => {
+  link.addEventListener("click", () => {
+    menuPanel.classList.remove("open");
+    menuToggle.classList.remove("active");
+    menuToggle.setAttribute("aria-expanded", "false");
+  });
+});
+
+document.addEventListener("click", event => {
+  if (
+    !menuPanel.contains(event.target) &&
+    !menuToggle.contains(event.target)
+  ) {
+    menuPanel.classList.remove("open");
+    menuToggle.classList.remove("active");
+    menuToggle.setAttribute("aria-expanded", "false");
+  }
 });
 </script>
 
