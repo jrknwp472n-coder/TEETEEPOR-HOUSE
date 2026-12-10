@@ -679,7 +679,7 @@ button {
 
     <a href="../index.html#about"
        data-th="เกี่ยวกับ TEETEEPOR"
-       data-en="ABOUT US">เกี่ยวกับ TEETEEPOR</a>
+       data-en="ABOUT TEETEEPOR">เกี่ยวกับ TEETEEPOR</a>
 
     <a href="../index.html#profile"
        data-th="ทำความรู้จัก TEETEEPOR"
@@ -702,9 +702,9 @@ button {
   <a href="../index.html#journey" class="back-btn">
     ←
     <span
-      data-th="กลับไป THEIR JOURNEY"
-      data-en="BACK TO THEIR JOURNEY"
-    >กลับไป THEIR JOURNEY</span>
+      data-th="กลับไปเส้นทางผลงาน"
+      data-en="BACK TO OUR JOURNEY"
+    >กลับไปเส้นทางผลงาน</span>
   </a>
 </div>
 
@@ -745,7 +745,7 @@ button {
     <p
       class="detail-description"
       data-th="เรื่องราวของสองเพื่อนสนิท ที่อาจมีความรู้สึกมากกว่าคำว่าเพื่อน"
-      data-en="A story of two close friends, with feelings that may be more than friendship."
+      data-en="A story of two close friends whose feelings may be more than friendship."
     >เรื่องราวของสองเพื่อนสนิท ที่อาจมีความรู้สึกมากกว่าคำว่าเพื่อน</p>
 
   </div>
@@ -792,19 +792,19 @@ button {
       <p
         class="synopsis-text"
         data-th="จ๋ายและปิ๊ก สองเพื่อนสนิทที่อยู่เคียงข้างกันมาอย่างยาวนาน ความผูกพันทำให้ทั้งคู่กลายเป็นส่วนสำคัญในชีวิตของกันและกัน จ๋ายมักสร้างเรื่องวุ่นวาย โดยมีปิ๊กคอยอยู่ข้าง ๆ และช่วยจัดการให้เสมอ&#10;&#10;แต่เมื่อความใกล้ชิดค่อย ๆ เปลี่ยนไป ความรู้สึกที่ไม่เคยเอ่ยออกมาก็เริ่มชัดเจนขึ้น เมื่อคำว่า “เพื่อน” อาจไม่เพียงพออีกต่อไป ความสัมพันธ์ครั้งนี้จะลงเอยอย่างไร?"
-        data-en="Jai and Pik have been close friends for a long time, becoming an important part of each other's lives. Jai often finds himself in trouble, while Pik is always there by his side, helping him through it.&#10;&#10;But as their closeness begins to change, feelings left unspoken slowly become clearer. When the word “friend” may no longer be enough, how will their story unfold?"
+        data-en="Jai and Pik have been close friends for a long time, becoming an important part of each other's lives. Jai often gets himself into trouble, while Pik is always by his side, helping him sort things out.&#10;&#10;But as their relationship begins to change, the feelings they've never spoken about slowly come to light. When being “just friends” may no longer be enough, how will their story unfold?"
       >จ๋ายและปิ๊ก สองเพื่อนสนิทที่อยู่เคียงข้างกันมาอย่างยาวนาน ความผูกพันทำให้ทั้งคู่กลายเป็นส่วนสำคัญในชีวิตของกันและกัน จ๋ายมักสร้างเรื่องวุ่นวาย โดยมีปิ๊กคอยอยู่ข้าง ๆ และช่วยจัดการให้เสมอ
 
       แต่เมื่อความใกล้ชิดค่อย ๆ เปลี่ยนไป ความรู้สึกที่ไม่เคยเอ่ยออกมาก็เริ่มชัดเจนขึ้น เมื่อคำว่า “เพื่อน” อาจไม่เพียงพออีกต่อไป ความสัมพันธ์ครั้งนี้จะลงเอยอย่างไร?</p>
 
       <div class="work-information">
 
-        <div class="section-kicker">WORK INFORMATION</div>
+        <div class="section-kicker">SERIES INFORMATION</div>
 
         <h2
           class="section-title"
           data-th="รายละเอียดผลงาน"
-          data-en="Project Details"
+          data-en="Series Details"
         >รายละเอียดผลงาน</h2>
 
         <div class="info-card">
@@ -951,6 +951,11 @@ function setLanguage(language) {
   });
 
   languageBtn.textContent = selected === "th" ? "EN" : "TH";
+
+  menuToggle.setAttribute(
+    "aria-label",
+    selected === "th" ? "เปิดเมนู" : "Open menu"
+  );
 
   try {
     localStorage.setItem("teeteepor-language", selected);
