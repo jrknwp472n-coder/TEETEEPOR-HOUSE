@@ -1,1 +1,612 @@
 
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#faf9f7">
+<title>TEETEEPOR HOUSE | SERIES</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --paper:#faf9f7;
+  --white:#fff;
+  --ink:#292735;
+  --muted:#777482;
+  --line:#e9e6e9;
+  --purple:#C9B8E8;
+  --blue:#AFC4E8;
+}
+
+* {
+  box-sizing:border-box;
+  margin:0;
+  padding:0;
+}
+
+body {
+  font-family:'IBM Plex Sans Thai',sans-serif;
+  color:var(--ink);
+  background:var(--paper);
+  line-height:1.7;
+}
+
+a {
+  color:inherit;
+  text-decoration:none;
+}
+
+.site-header {
+  position:sticky;
+  top:0;
+  z-index:10;
+  background:rgba(250,249,247,.97);
+  backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--line);
+}
+
+.header-inner {
+  width:min(1180px,90%);
+  min-height:72px;
+  margin:auto;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+}
+
+.logo {
+  font-size:17px;
+  font-weight:600;
+  letter-spacing:2px;
+}
+
+.logo span {
+  color:#9688b5;
+}
+
+.language-btn {
+  min-width:45px;
+  min-height:39px;
+  padding:6px 13px;
+  border:1px solid var(--line);
+  border-radius:30px;
+  background:#fff;
+  color:var(--ink);
+  cursor:pointer;
+}
+
+.back-area {
+  width:min(1180px,90%);
+  margin:auto;
+  padding:24px 0 0;
+}
+
+.back-btn {
+  display:inline-flex;
+  align-items:center;
+  gap:9px;
+  padding:8px 16px;
+  border:1px solid #D8D2E0;
+  border-radius:30px;
+  background:#EEEAF3;
+  color:#655D70;
+  font-size:11px;
+  letter-spacing:1px;
+  transition:.2s;
+}
+
+.back-btn:hover {
+  background:#E4DEEC;
+  transform:translateX(-3px);
+}
+
+.detail-hero {
+  padding:55px 0 75px;
+  background:
+    radial-gradient(ellipse at 12% 12%,rgba(201,184,232,.34),transparent 43%),
+    radial-gradient(ellipse at 88% 78%,rgba(175,196,232,.36),transparent 45%),
+    linear-gradient(135deg,#f3eef8,#f7f5f9 48%,#edf2f9);
+}
+
+.detail-inner {
+  width:min(1050px,90%);
+  margin:auto;
+  display:grid;
+  grid-template-columns:minmax(0,340px) minmax(0,1fr);
+  align-items:center;
+  gap:65px;
+}
+
+.poster-wrap {
+  padding:0 12px 12px 0;
+  position:relative;
+}
+
+.poster-wrap::after {
+  content:"";
+  position:absolute;
+  inset:15px 0 0 15px;
+  border:1px solid #c8bddb;
+  border-radius:18px;
+}
+
+.poster {
+  position:relative;
+  z-index:1;
+  width:100%;
+  aspect-ratio:3/4;
+  object-fit:cover;
+  border-radius:17px;
+  background:#eeeaf2;
+  box-shadow:0 12px 35px rgba(48,45,58,.10);
+}
+
+.detail-copy {
+  min-width:0;
+}
+
+.eyebrow {
+  color:#9688b5;
+  font-size:10px;
+  letter-spacing:3px;
+  text-transform:uppercase;
+}
+
+.detail-title-th {
+  margin-top:12px;
+  font-size:clamp(25px,4vw,36px);
+  font-weight:500;
+  line-height:1.4;
+}
+
+.detail-title-en {
+  margin-top:4px;
+  font-family:'Playfair Display',serif;
+  font-size:clamp(29px,4vw,43px);
+  font-weight:500;
+  line-height:1.2;
+}
+
+.title-divider {
+  width:90px;
+  height:1px;
+  margin:22px 0;
+  background:linear-gradient(90deg,var(--purple),var(--blue));
+}
+
+.status {
+  display:inline-block;
+  padding:6px 13px;
+  border-radius:30px;
+  background:#eeeaf3;
+  color:#77688e;
+  font-size:11px;
+}
+
+.detail-description {
+  margin-top:22px;
+  color:var(--muted);
+  font-size:13px;
+  line-height:2;
+}
+
+.info-section {
+  padding:65px 0 85px;
+}
+
+.container {
+  width:min(900px,90%);
+  margin:auto;
+}
+
+.section-heading {
+  text-align:center;
+  margin-bottom:35px;
+}
+
+.section-kicker {
+  color:#9b91a8;
+  font-size:10px;
+  letter-spacing:3px;
+}
+
+.section-heading h2 {
+  margin-top:5px;
+  font-family:'Playfair Display',serif;
+  font-size:29px;
+  font-weight:500;
+}
+
+.info-card {
+  padding:28px;
+  border:1px solid var(--line);
+  border-radius:15px;
+  background:#fff;
+}
+
+.info-row {
+  display:grid;
+  grid-template-columns:155px minmax(0,1fr);
+  gap:20px;
+  padding:15px 0;
+  border-bottom:1px solid #f0edf1;
+}
+
+.info-row:last-child {
+  border-bottom:0;
+}
+
+.info-label {
+  color:#958b9e;
+  font-size:12px;
+}
+
+.info-value {
+  color:var(--ink);
+  font-size:13px;
+}
+
+.cast-list {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:14px;
+  margin-top:22px;
+}
+
+.cast-card {
+  padding:20px;
+  border:1px solid var(--line);
+  border-radius:13px;
+  background:#fff;
+}
+
+.cast-name {
+  font-size:14px;
+  font-weight:500;
+}
+
+.cast-role {
+  margin-top:5px;
+  color:var(--muted);
+  font-size:12px;
+}
+
+.footer {
+  padding:35px 0 22px;
+  background:#eeeaf3;
+  text-align:center;
+}
+
+.footer-logo {
+  font-family:'Playfair Display',serif;
+  font-size:17px;
+  font-weight:600;
+  letter-spacing:2px;
+}
+
+.footer-logo span {
+  color:#9688b5;
+}
+
+.footer-tagline {
+  margin-top:7px;
+  color:var(--muted);
+  font-size:10px;
+  letter-spacing:2px;
+}
+
+.copyright {
+  margin-top:20px;
+  color:#9993a0;
+  font-size:10px;
+}
+
+@media(max-width:700px) {
+  .header-inner {
+    min-height:64px;
+  }
+
+  .logo {
+    font-size:15px;
+    letter-spacing:1.3px;
+  }
+
+  .detail-hero {
+    padding:30px 0 48px;
+  }
+
+  .detail-inner {
+    grid-template-columns:1fr;
+    gap:30px;
+    max-width:480px;
+  }
+
+  .poster-wrap {
+    width:72%;
+    max-width:280px;
+    margin:auto;
+  }
+
+  .detail-copy {
+    text-align:left;
+  }
+
+  .title-divider {
+    margin:17px 0;
+  }
+
+  .info-section {
+    padding:50px 0 65px;
+  }
+
+  .info-card {
+    padding:18px;
+  }
+
+  .info-row {
+    grid-template-columns:1fr;
+    gap:3px;
+    padding:12px 0;
+  }
+
+  .cast-list {
+    grid-template-columns:1fr;
+  }
+}
+
+@media(prefers-reduced-motion:reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior:auto!important;
+    transition-duration:.01ms!important;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a href="../index.html" class="logo">
+      TEETEEPOR <span>HOUSE</span>
+    </a>
+    <button class="language-btn" id="languageBtn" type="button">EN</button>
+  </div>
+</header>
+
+<div class="back-area">
+  <a href="../index.html#journey" class="back-btn">
+    ← <span data-th="กลับไป THEIR JOURNEY" data-en="BACK TO THEIR JOURNEY">กลับไป THEIR JOURNEY</span>
+  </a>
+</div>
+
+<main>
+
+<section class="detail-hero">
+  <div class="detail-inner">
+
+    <div class="poster-wrap">
+      <img class="poster" id="poster" src="" alt="">
+    </div>
+
+    <div class="detail-copy">
+      <div class="eyebrow">TEETEEPOR SERIES COLLECTION</div>
+
+      <h1 class="detail-title-th" id="titleTh"></h1>
+      <div class="detail-title-en" id="titleEn"></div>
+
+      <div class="title-divider"></div>
+
+      <span class="status" id="status"></span>
+
+      <p class="detail-description"
+        data-th="บันทึกผลงานและรายละเอียดของ TEETEEPOR ไว้ในคลังเรื่องราวแห่งนี้"
+        data-en="A collection of TEETEEPOR's work and story, preserved in one place.">
+        บันทึกผลงานและรายละเอียดของ TEETEEPOR ไว้ในคลังเรื่องราวแห่งนี้
+      </p>
+    </div>
+
+  </div>
+</section>
+
+<section class="info-section">
+  <div class="container">
+
+    <div class="section-heading">
+      <div class="section-kicker">WORK INFORMATION</div>
+      <h2 data-th="รายละเอียดผลงาน" data-en="PROJECT DETAILS">รายละเอียดผลงาน</h2>
+    </div>
+
+    <div class="info-card">
+
+      <div class="info-row">
+        <div class="info-label" data-th="ชื่อเรื่อง" data-en="TITLE">ชื่อเรื่อง</div>
+        <div class="info-value" id="infoTitle"></div>
+      </div>
+
+      <div class="info-row">
+        <div class="info-label" data-th="วันออกอากาศ" data-en="RELEASE DATE">วันออกอากาศ</div>
+        <div class="info-value" id="infoDate"></div>
+      </div>
+
+      <div class="info-row">
+        <div class="info-label" data-th="ประเภท" data-en="CATEGORY">ประเภท</div>
+        <div class="info-value" data-th="ซีรีส์" data-en="Series">ซีรีส์</div>
+      </div>
+
+      <div class="info-row">
+        <div class="info-label" data-th="นักแสดง" data-en="CAST">นักแสดง</div>
+        <div class="info-value">TEETEE WANPICHIT & POR SUPPAKARN</div>
+      </div>
+
+    </div>
+
+    <div class="section-heading" style="margin-top:45px;margin-bottom:22px;">
+      <div class="section-kicker">MAIN CAST</div>
+      <h2 data-th="นักแสดงและบทบาท" data-en="CAST & CHARACTERS">นักแสดงและบทบาท</h2>
+    </div>
+
+    <div class="cast-list">
+
+      <div class="cast-card">
+        <div class="cast-name">TEETEE WANPICHIT</div>
+        <div class="cast-role" id="teeRole"></div>
+      </div>
+
+      <div class="cast-card">
+        <div class="cast-name">POR SUPPAKARN</div>
+        <div class="cast-role" id="porRole"></div>
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <div class="footer-logo">TEETEEPOR <span>HOUSE</span></div>
+  <div class="footer-tagline">THE TEEPOR HUB</div>
+  <div class="footer-tagline">A HOME TO SUPPORT, A HUB TO DISCOVER</div>
+  <div class="copyright">© 2026 TEETEEPOR HOUSE. ALL RIGHTS RESERVED.</div>
+</footer>
+
+<script>
+const works = {
+  "friend-benefit-series.html": {
+    th:"สนิทแค่เพื่อน",
+    en:"Friend Benefit",
+    image:"../images/friend-benefit.jpg",
+    dateTh:"เร็ว ๆ นี้",
+    dateEn:"Coming soon",
+    statusTh:"เร็ว ๆ นี้",
+    statusEn:"COMING SOON",
+    teeTh:"รับบท จ๋าย",
+    teeEn:"As Jai",
+    porTh:"รับบท ปิ๊ก",
+    porEn:"As Pik"
+  },
+
+  "duang-with-you-series.html": {
+    th:"ด้วงกับเธอ",
+    en:"Duang with You",
+    image:"../images/duang-with-you.jpg",
+    dateTh:"31 มกราคม 2026",
+    dateEn:"31 January 2026",
+    statusTh:"ออกอากาศแล้ว",
+    statusEn:"RELEASED",
+    teeTh:"รับบท ด้วง",
+    teeEn:"As Duang",
+    porTh:"รับบท ฉิน",
+    porEn:"As Qin"
+  },
+
+  "your-sky-of-us-series.html": {
+    th:"Your Sky of Us",
+    en:"Your Sky of Us",
+    image:"../images/your-sky-of-us.jpg",
+    dateTh:"29 มีนาคม 2025",
+    dateEn:"29 March 2025",
+    statusTh:"ออกอากาศแล้ว",
+    statusEn:"RELEASED",
+    teeTh:"รับบท ใกล้ใจ",
+    teeEn:"As Klaijai",
+    porTh:"รับบท พันลี้",
+    porEn:"As Phanlee"
+  },
+
+  "your-sky-series.html": {
+    th:"กี่หมื่นฟ้า",
+    en:"Your Sky",
+    image:"../images/your-sky.jpg",
+    dateTh:"17 พฤศจิกายน 2024",
+    dateEn:"17 November 2024",
+    statusTh:"ออกอากาศแล้ว",
+    statusEn:"RELEASED",
+    teeTh:"รับบท ใกล้ใจ",
+    teeEn:"As Klaijai",
+    porTh:"รับบท พันลี้",
+    porEn:"As Phanlee"
+  }
+};
+
+const filename = location.pathname.split("/").pop();
+const work = works[filename];
+
+if(work) {
+  document.getElementById("poster").src = work.image;
+  document.getElementById("poster").alt = work.en;
+  document.getElementById("titleTh").textContent = work.th;
+  document.getElementById("titleEn").textContent = work.en;
+  document.getElementById("status").textContent = work.statusTh;
+  document.getElementById("infoTitle").textContent = work.th + " | " + work.en;
+  document.getElementById("infoDate").textContent = work.dateTh;
+  document.getElementById("teeRole").textContent = "ตี๋ตี๋-วันพิชิต " + work.teeTh;
+  document.getElementById("porRole").textContent = "ป๋อ-ศุภการ " + work.porTh;
+
+  document.title = "TEETEEPOR HOUSE | " + work.en;
+}
+
+const languageBtn = document.getElementById("languageBtn");
+
+function setLanguage(language) {
+  const selected = language === "en" ? "en" : "th";
+  document.documentElement.lang = selected;
+
+  document.querySelectorAll("[data-th][data-en]").forEach(element => {
+    element.textContent = element.dataset[selected];
+  });
+
+  if(work) {
+    document.getElementById("status").textContent =
+      selected === "th" ? work.statusTh : work.statusEn;
+
+    document.getElementById("infoDate").textContent =
+      selected === "th" ? work.dateTh : work.dateEn;
+
+    document.getElementById("teeRole").textContent =
+      selected === "th"
+        ? "ตี๋ตี๋-วันพิชิต " + work.teeTh
+        : "TeeTee Wanpichit " + work.teeEn;
+
+    document.getElementById("porRole").textContent =
+      selected === "th"
+        ? "ป๋อ-ศุภการ " + work.porTh
+        : "Por Suppakarn " + work.porEn;
+
+    document.getElementById("infoTitle").textContent =
+      selected === "th"
+        ? work.th + " | " + work.en
+        : work.en;
+  }
+
+  languageBtn.textContent = selected === "th" ? "EN" : "TH";
+
+  try {
+    localStorage.setItem("teeteepor-language",selected);
+  } catch(error) {}
+}
+
+let savedLanguage = "th";
+
+try {
+  savedLanguage = localStorage.getItem("teeteepor-language") || "th";
+} catch(error) {}
+
+setLanguage(savedLanguage);
+
+languageBtn.addEventListener("click",() => {
+  setLanguage(document.documentElement.lang === "th" ? "en" : "th");
+});
+</script>
+
+</body>
+</html>
+
