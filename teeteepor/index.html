@@ -22,11 +22,9 @@
   --purple: #C9B8E8;
   --blue: #AFC4E8;
   --deep: #405987;
-
   --upcoming: #C98291;
   --upcoming-light: #D9A7AE;
   --upcoming-bg: #f7f5f9;
-
   --max: 1180px;
 }
 
@@ -446,9 +444,7 @@ img {
   font-size: 13px;
 }
 
-/* =================================
-   THEIR JOURNEY TIMELINE
-================================= */
+/* THEIR JOURNEY TIMELINE */
 
 .journey-section {
   background: #f7f5f9;
@@ -573,19 +569,15 @@ img {
   padding: 8px;
   text-align: left;
   cursor: pointer;
-
   border: 1px solid transparent;
   border-radius: 14px;
   background: transparent;
-
   transition:
     border-color .3s ease,
     box-shadow .3s ease,
     transform .3s ease,
     background .3s ease;
 }
-
-/* SAME LIGHT PURPLE HOVER FOR ALL SERIES */
 
 .journey-work:hover,
 .journey-work:focus-visible {
@@ -600,7 +592,7 @@ img {
 .journey-poster {
   display: block;
   width: 100%;
-  aspect-ratio: 3 / 4;
+  aspect-ratio: 2 / 3;
   overflow: hidden;
   background: #e9e4ee;
   border: 1px solid #e5e0e9;
@@ -612,11 +604,9 @@ img {
   display: block;
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain;
   object-position: center;
   background: #e9e4ee;
-
-  /* ซูมเล็กน้อย โดยยังรักษาสัดส่วนภาพ */
   transform: scale(1.025);
   transition: transform .3s ease;
 }
@@ -625,8 +615,6 @@ img {
 .journey-work:focus-visible .journey-poster {
   border-color: #d7c9ec;
 }
-
-/* SLIGHT POSTER ZOOM ON HOVER */
 
 .journey-work:hover .journey-poster img,
 .journey-work:focus-visible .journey-poster img {
@@ -659,14 +647,10 @@ img {
   transition: color .2s;
 }
 
-/* SAME TITLE HOVER FOR ALL SERIES */
-
 .journey-work:hover .journey-work-title,
 .journey-work:focus-visible .journey-work-title {
   color: #81729c;
 }
-
-/* All series titles use the same size and weight */
 
 .journey-work-title .english-title,
 .journey-work-title .thai-title {
@@ -700,9 +684,7 @@ img {
   display: block;
 }
 
-/* =================================
-   COMING SOON
-================================= */
+/* COMING SOON */
 
 .journey-year.is-upcoming .year-label {
   color: var(--upcoming);
@@ -716,13 +698,9 @@ img {
   border-color: #f7f5f9;
 }
 
-/* COMING SOON USES THE SAME CARD AS OTHER SERIES */
-
 .journey-year.is-upcoming .journey-work {
   width: min(100%,180px);
 }
-
-/* UPCOMING DATE - SAME COLOR AS OTHER DATES */
 
 .journey-year.is-upcoming .journey-air-date {
   color: #8d8497;
@@ -1174,8 +1152,6 @@ img {
     padding: 8px 5% 20px;
   }
 
-  /* เส้นยาวผ่านทั้ง 4 ปี ไปเกือบสุดขอบขวาของปี 2024 */
-
   .journey-archive::before {
     left: 5%;
     right: auto;
@@ -1205,17 +1181,15 @@ img {
     padding: 7px;
   }
 
-  /* กรอบโปสเตอร์มือถือปรับเป็น 3:4 เหมือนกันทุกเรื่อง */
-
   .journey-poster {
     width: 100%;
-    aspect-ratio: 3 / 4;
+    aspect-ratio: 2 / 3;
   }
 
   .journey-poster img {
     width: 100%;
     height: 100%;
-    object-fit: cover;
+    object-fit: contain;
     object-position: center;
     transform: scale(1.025);
     transition: transform .3s ease;
@@ -1382,8 +1356,6 @@ img {
     grid-auto-columns: 190px;
     gap: 18px;
   }
-
-  /* เส้นยาวไปเกือบสุดขอบขวาของปี 2024 บนจอเล็ก */
 
   .journey-archive::before {
     left: 5%;
@@ -1567,8 +1539,6 @@ a:focus-visible {
 
 <main>
 
-<!-- HERO -->
-
 <div class="intro-area">
 
   <div class="back-home-section">
@@ -1713,7 +1683,7 @@ a:focus-visible {
             <span data-th="“ตี๋ตี๋-วันพิชิต” รับบท “จ๋าย”"
               data-en="TeeTee Wanpichit as “Jai”">“ตี๋ตี๋-วันพิชิต” รับบท “จ๋าย”</span>
             <span data-th="“ป๋อ-ศุภการ” รับบท “ปิ๊ก”"
-              data-en="Por Suphakarn as “Pik”">“ป๋อ-ศุภการ” รับบท “ปิ๊ก”</span>
+              data-en="Por Suppakarn as “Pik”">“ป๋อ-ศุภการ” รับบท “ปิ๊ก”</span>
           </div>
 
         </a>
@@ -1753,7 +1723,7 @@ a:focus-visible {
             <span data-th="“ตี๋ตี๋-วันพิชิต” รับบท “ด้วง”"
               data-en="TeeTee Wanpichit as “Duang”">“ตี๋ตี๋-วันพิชิต” รับบท “ด้วง”</span>
             <span data-th="“ป๋อ-ศุภการ” รับบท “ฉิน”"
-              data-en="Por Suphakarn as “Qin”">“ป๋อ-ศุภการ” รับบท “ฉิน”</span>
+              data-en="Por Suppakarn as “Qin”">“ป๋อ-ศุภการ” รับบท “ฉิน”</span>
           </div>
 
         </a>
@@ -1791,7 +1761,7 @@ a:focus-visible {
             <span data-th="“ตี๋ตี๋-วันพิชิต” รับบท “ใกล้ใจ”"
               data-en="TeeTee Wanpichit as “Klaijai”">“ตี๋ตี๋-วันพิชิต” รับบท “ใกล้ใจ”</span>
             <span data-th="“ป๋อ-ศุภการ” รับบท “พันลี้”"
-              data-en="Por Suphakarn as “Phanlee”">“ป๋อ-ศุภการ” รับบท “พันลี้”</span>
+              data-en="Por Suppakarn as “Phanlee”">“ป๋อ-ศุภการ” รับบท “พันลี้”</span>
           </div>
 
         </a>
@@ -1831,7 +1801,7 @@ a:focus-visible {
             <span data-th="“ตี๋ตี๋-วันพิชิต” รับบท “ใกล้ใจ”"
               data-en="TeeTee Wanpichit as “Klaijai”">“ตี๋ตี๋-วันพิชิต” รับบท “ใกล้ใจ”</span>
             <span data-th="“ป๋อ-ศุภการ” รับบท “พันลี้”"
-              data-en="Por Suphakarn as “Phanlee”">“ป๋อ-ศุภการ” รับบท “พันลี้”</span>
+              data-en="Por Suppakarn as “Phanlee”">“ป๋อ-ศุภการ” รับบท “พันลี้”</span>
           </div>
 
         </a>
