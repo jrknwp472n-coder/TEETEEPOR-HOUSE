@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#faf9f7">
+<meta name="theme-color" content="#F7F5EF">
 <title>TEETEEPOR HOUSE | SERIES</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -173,9 +173,10 @@ a {
 
 .title-divider {
   width:90px;
-  height:1px;
+  height:3px;
   margin:22px 0;
   background:linear-gradient(90deg,var(--purple),var(--blue));
+  border-radius:5px;
 }
 
 .status {
@@ -303,6 +304,143 @@ a {
   margin-top:20px;
   color:#9993a0;
   font-size:10px;
+}
+
+/* ==================================
+   FRIEND BENEFIT COLOR THEME
+   ใช้เฉพาะหน้า Friend Benefit
+================================== */
+
+body.friend-benefit-page {
+  --paper:#F7F5EF;
+  --white:#FFFFFF;
+  --ink:#344638;
+  --muted:#78816F;
+  --line:#E5E4D9;
+  background:#F7F5EF;
+  color:#344638;
+}
+
+body.friend-benefit-page .site-header {
+  background:rgba(247,245,239,.97);
+  border-bottom-color:#DDE1D4;
+}
+
+body.friend-benefit-page .logo {
+  color:#292735;
+}
+
+body.friend-benefit-page .logo span,
+body.friend-benefit-page .footer-logo span {
+  color:#E6B91E;
+}
+
+body.friend-benefit-page .language-btn {
+  border-color:#D9DDCF;
+  background:#FFFFFF;
+  color:#344638;
+}
+
+body.friend-benefit-page .back-btn {
+  border-color:#BFCBB5;
+  background:#E5EBDD;
+  color:#40543B;
+}
+
+body.friend-benefit-page .back-btn:hover {
+  background:#D6E1CC;
+}
+
+body.friend-benefit-page .detail-hero {
+  background:
+    radial-gradient(ellipse at 12% 12%,rgba(120,132,90,.30),transparent 43%),
+    radial-gradient(ellipse at 88% 78%,rgba(82,104,121,.20),transparent 45%),
+    linear-gradient(135deg,#E7EBDD,#F7F5EF 48%,#E6EBDD);
+}
+
+body.friend-benefit-page .poster-wrap::after {
+  border:2px solid #78845A;
+}
+
+body.friend-benefit-page .poster {
+  background:#E9EDE2;
+  box-shadow:0 12px 35px rgba(52,70,56,.16);
+}
+
+body.friend-benefit-page .eyebrow {
+  color:#78845A;
+}
+
+body.friend-benefit-page .detail-title-th,
+body.friend-benefit-page .detail-title-en {
+  color:#344638;
+}
+
+body.friend-benefit-page .title-divider {
+  background:linear-gradient(90deg,#78845A,#E6B91E);
+}
+
+body.friend-benefit-page .status {
+  background:#F5E8B5;
+  color:#5B5123;
+}
+
+body.friend-benefit-page .detail-description {
+  color:#66735E;
+}
+
+body.friend-benefit-page .section-kicker {
+  color:#78845A;
+}
+
+body.friend-benefit-page .section-heading h2 {
+  color:#344638;
+}
+
+body.friend-benefit-page .info-card {
+  border-color:#DDE2D5;
+  background:#FFFFFF;
+}
+
+body.friend-benefit-page .info-row {
+  border-bottom-color:#ECECE3;
+}
+
+body.friend-benefit-page .info-label {
+  color:#78845A;
+}
+
+body.friend-benefit-page .info-value {
+  color:#344638;
+}
+
+body.friend-benefit-page .cast-card {
+  border-color:#DDE2D5;
+  background:#FFFFFF;
+}
+
+body.friend-benefit-page .cast-name {
+  color:#344638;
+}
+
+body.friend-benefit-page .cast-role {
+  color:#78816F;
+}
+
+body.friend-benefit-page .footer {
+  background:#344638;
+}
+
+body.friend-benefit-page .footer-logo {
+  color:#F7F5EF;
+}
+
+body.friend-benefit-page .footer-tagline {
+  color:#D9DFD0;
+}
+
+body.friend-benefit-page .copyright {
+  color:#C0CBB8;
 }
 
 @media(max-width:700px) {
@@ -537,8 +675,19 @@ const works = {
   }
 };
 
-const filename = location.pathname.split("/").pop();
-const work = works[filename];
+/* Robustly detect the page filename */
+const currentPath = decodeURIComponent(window.location.pathname).toLowerCase();
+
+const filename = Object.keys(works).find(key =>
+  currentPath.includes(key.toLowerCase())
+);
+
+const work = filename ? works[filename] : null;
+
+/* Apply the theme only to Friend Benefit */
+if(filename === "friend-benefit-series.html") {
+  document.body.classList.add("friend-benefit-page");
+}
 
 if(work) {
   document.getElementById("poster").src = work.image;
@@ -552,6 +701,8 @@ if(work) {
   document.getElementById("porRole").textContent = "ป๋อ-ศุภการ " + work.porTh;
 
   document.title = "TEETEEPOR HOUSE | " + work.en;
+} else {
+  console.error("Series page not found. Current URL:", window.location.href);
 }
 
 const languageBtn = document.getElementById("languageBtn");
@@ -609,4 +760,3 @@ languageBtn.addEventListener("click",() => {
 
 </body>
 </html>
-
