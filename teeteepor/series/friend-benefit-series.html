@@ -299,10 +299,16 @@ button {
   font-size:23px;
   font-weight:500;
 }
+/* RESPONSIVE SYNOPSIS */
 .synopsis-text {
   color:#4F574B;
-  font-size:14px;
+  font-size:clamp(13px,1.15vw,14px);
   line-height:2;
+  overflow-wrap:break-word;
+  word-break:normal;
+}
+.synopsis-text .no-break {
+  white-space:nowrap;
 }
 .work-information {
   margin-top:42px;
@@ -456,7 +462,8 @@ button {
     font-size:21px;
   }
   .synopsis-text {
-    font-size:13px;
+    font-size:clamp(13px,3.5vw,14px);
+    line-height:2;
   }
   .info-card {
     padding:15px 18px;
@@ -636,7 +643,7 @@ button {
         class="synopsis-text"
         data-th="จ๋ายและปิ๊ก สองเพื่อนสนิทที่อยู่เคียงข้างกันมาอย่างยาวนาน ความผูกพันทำให้ทั้งคู่กลายเป็นส่วนสำคัญในชีวิตของกันและกัน จ๋ายมักสร้างเรื่องวุ่นวาย โดยมีปิ๊กคอยอยู่ข้าง ๆ และช่วยจัดการให้เสมอ&#10;&#10;แต่เมื่อความใกล้ชิดค่อย ๆ เปลี่ยนไป ความรู้สึกที่ไม่เคยเอ่ยออกมาก็เริ่มชัดเจนขึ้น เมื่อคำว่า “เพื่อน” อาจไม่เพียงพออีกต่อไป ความสัมพันธ์ครั้งนี้จะลงเอยอย่างไร?"
         data-en="Jai and Pik have been close friends for a long time, becoming an important part of each other's lives. Jai often finds himself in trouble, while Pik is always there by his side, helping him through it.&#10;&#10;But as their closeness begins to change, feelings left unspoken slowly become clearer. When the word “friend” may no longer be enough, how will their story unfold?"
-      >จ๋ายและปิ๊ก สองเพื่อนสนิทที่อยู่เคียงข้างกันมาอย่างยาวนาน ความผูกพันทำให้ทั้งคู่กลายเป็นส่วนสำคัญในชีวิตของกันและกัน จ๋ายมักสร้างเรื่องวุ่นวาย โดยมีปิ๊กคอยอยู่ข้าง ๆ และช่วยจัดการให้เสมอ
+      ><span class="no-break">จ๋าย</span>และปิ๊ก สองเพื่อนสนิทที่อยู่เคียงข้างกันมาอย่างยาวนาน ความผูกพันทำให้ทั้งคู่กลายเป็นส่วนสำคัญในชีวิตของกันและกัน <span class="no-break">จ๋าย</span>มักสร้างเรื่องวุ่นวาย โดยมีปิ๊กคอยอยู่ข้าง ๆ และช่วยจัดการให้เสมอ
 แต่เมื่อความใกล้ชิดค่อย ๆ เปลี่ยนไป ความรู้สึกที่ไม่เคยเอ่ยออกมาก็เริ่มชัดเจนขึ้น เมื่อคำว่า “เพื่อน” อาจไม่เพียงพออีกต่อไป ความสัมพันธ์ครั้งนี้จะลงเอยอย่างไร?</p>
       <div class="work-information">
         <div class="section-kicker">WORK INFORMATION</div>
