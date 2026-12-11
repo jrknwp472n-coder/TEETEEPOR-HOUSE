@@ -386,7 +386,8 @@ button {
 
 .cast-list {
   display:grid;
-  grid-template-columns:repeat(2,minmax(0,225px));
+  grid-template-columns:repeat(3,minmax(0,225px));
+  justify-content:center;
   gap:16px;
 }
 
@@ -397,6 +398,11 @@ button {
   border-radius:15px;
   background:#FFFFFF;
   text-align:center;
+}
+
+/* Center the seventh card on desktop */
+.cast-card:nth-child(7) {
+  grid-column:2;
 }
 
 .cast-avatar {
@@ -547,11 +553,19 @@ button {
 
   .cast-list {
     grid-template-columns:repeat(2,minmax(0,1fr));
+    justify-content:center;
     gap:12px;
   }
 
   .cast-card {
     padding:18px 10px;
+  }
+
+  /* Center the seventh card on mobile */
+  .cast-card:nth-child(7) {
+    grid-column:1 / -1;
+    justify-self:center;
+    width:calc((100% - 12px)/2);
   }
 
   .cast-avatar {
@@ -600,6 +614,10 @@ button {
 
   .cast-card {
     padding:15px 7px;
+  }
+
+  .cast-card:nth-child(7) {
+    width:calc((100% - 8px)/2);
   }
 
   .cast-avatar {
@@ -886,7 +904,7 @@ From that day on, Duang gives it his all, ready to love Qin with his whole heart
             <div
               class="info-value"
               data-th="ตี๋ตี๋ วันพิชิต นิมิตภาคภูมิ และ ป๋อ ศุภการ จิรโชติกุล"
-              data-en="TeeTee Wanpichit Nimitparkpoom &amp; Por Suppakarn Jirachotikul"
+              data-en="TeeTee Wanpichit Nimitparkpoom and Por Suppakarn Jirachotikul"
             >ตี๋ตี๋ วันพิชิต นิมิตภาคภูมิ และ ป๋อ ศุภการ จิรโชติกุล</div>
           </div>
 
@@ -909,7 +927,7 @@ From that day on, Duang gives it his all, ready to love Qin with his whole heart
 
       <div class="cast-list">
 
-        <!-- TEETEE -->
+        <!-- 1. TEETEE -->
         <div class="cast-card">
           <div class="cast-avatar">TEETEE</div>
 
@@ -926,7 +944,7 @@ From that day on, Duang gives it his all, ready to love Qin with his whole heart
           >ตี๋ตี๋-วันพิชิต รับบท ด้วง</div>
         </div>
 
-        <!-- POR -->
+        <!-- 2. POR -->
         <div class="cast-card">
           <div class="cast-avatar">POR</div>
 
@@ -941,6 +959,91 @@ From that day on, Duang gives it his all, ready to love Qin with his whole heart
             data-th="ป๋อ-ศุภการ รับบท ฉิน"
             data-en="Por Suppakarn as Qin"
           >ป๋อ-ศุภการ รับบท ฉิน</div>
+        </div>
+
+        <!-- 3. NORTH -->
+        <div class="cast-card">
+          <div class="cast-avatar">NORTH</div>
+
+          <div
+            class="cast-name"
+            data-th="นอร์ท ชัชพล ประณตพงศ์"
+            data-en="North Chatchapon Pranotphong"
+          >นอร์ท ชัชพล ประณตพงศ์</div>
+
+          <div
+            class="cast-role"
+            data-th="นอร์ท-ชัชพล รับบท เจมี่"
+            data-en="North Chatchapon as Jamie"
+          >นอร์ท-ชัชพล รับบท เจมี่</div>
+        </div>
+
+        <!-- 4. WAVE -->
+        <div class="cast-card">
+          <div class="cast-avatar">WAVE</div>
+
+          <div
+            class="cast-name"
+            data-th="เวฟ ธนภัทร ตันสกุล"
+            data-en="Wave Thanaphat Tansakul"
+          >เวฟ ธนภัทร ตันสกุล</div>
+
+          <div
+            class="cast-role"
+            data-th="เวฟ-ธนภัทร รับบท แปะ"
+            data-en="Wave Thanaphat as Pae"
+          >เวฟ-ธนภัทร รับบท แปะ</div>
+        </div>
+
+        <!-- 5. THIRATI -->
+        <div class="cast-card">
+          <div class="cast-avatar">THIRATI</div>
+
+          <div
+            class="cast-name"
+            data-th="ธีร์ ธีรติ เอกเสถียร"
+            data-en="Thirati Eksathian"
+          >ธีร์ ธีรติ เอกเสถียร</div>
+
+          <div
+            class="cast-role"
+            data-th="ธีร์-ธีรติ รับบท โต้ง"
+            data-en="Thirati Eksathian as Tong"
+          >ธีร์-ธีรติ รับบท โต้ง</div>
+        </div>
+
+        <!-- 6. HUGH -->
+        <div class="cast-card">
+          <div class="cast-avatar">HUGH</div>
+
+          <div
+            class="cast-name"
+            data-th="ฮิวจ์ ภูวิชญ์ ชาน"
+            data-en="Hugh Phoovitch Chan"
+          >ฮิวจ์ ภูวิชญ์ ชาน</div>
+
+          <div
+            class="cast-role"
+            data-th="ฮิวจ์-ภูวิชญ์ รับบท คิม"
+            data-en="Hugh Phoovitch as Kim"
+          >ฮิวจ์-ภูวิชญ์ รับบท คิม</div>
+        </div>
+
+        <!-- 7. OTTO -->
+        <div class="cast-card">
+          <div class="cast-avatar">OTTO</div>
+
+          <div
+            class="cast-name"
+            data-th="อ๊อตโต้ สรนันท์ สุขสวัสดิ์"
+            data-en="Otto Sorranan Suksawat"
+          >อ๊อตโต้ สรนันท์ สุขสวัสดิ์</div>
+
+          <div
+            class="cast-role"
+            data-th="อ๊อตโต้-สรนันท์ รับบท มาร์วิส"
+            data-en="Otto Sorranan as Marvis"
+          >อ๊อตโต้-สรนันท์ รับบท มาร์วิส</div>
         </div>
 
       </div>
