@@ -285,6 +285,36 @@ button {
   max-width:760px;
 }
 
+/* TRAILER LINK */
+.trailer-area {
+  display:flex;
+  justify-content:flex-start;
+  align-items:center;
+  margin-top:22px;
+}
+
+.trailer-link {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:10px;
+  min-height:43px;
+  padding:10px 25px;
+  border:1px solid var(--gold);
+  border-radius:30px;
+  color:var(--gold);
+  font-size:11px;
+  font-weight:600;
+  letter-spacing:1.5px;
+  transition:.25s;
+}
+
+.trailer-link:hover {
+  background:var(--gold);
+  color:var(--forest);
+  transform:translateY(-2px);
+}
+
 /* NAVIGATION TABS */
 .content-tabs {
   position:sticky;
@@ -523,6 +553,10 @@ button {
     font-size:12px;
   }
 
+  .trailer-area {
+    margin-top:19px;
+  }
+
   .content-tabs {
     top:64px;
   }
@@ -742,6 +776,18 @@ button {
       data-th="เรื่องราวของสองเพื่อนสนิท ที่อาจมีความรู้สึกมากกว่าคำว่าเพื่อน"
       data-en="A story of two close friends whose feelings may be more than friendship."
     >เรื่องราวของสองเพื่อนสนิท ที่อาจมีความรู้สึกมากกว่าคำว่าเพื่อน</p>
+
+    <!-- TRAILER LINK -->
+    <div class="trailer-area">
+      <a
+        href="https://youtu.be/aJejhMHLKDk?si=U-zj-bczRUV2HtIg"
+        class="trailer-link"
+        target="_blank"
+        rel="noopener noreferrer"
+        data-th="รับชมตัวอย่างซีรีส์ ↗"
+        data-en="WATCH THE TRAILER ↗"
+      >รับชมตัวอย่างซีรีส์ ↗</a>
+    </div>
 
   </div>
 </section>
