@@ -205,9 +205,9 @@ button {
 .poster-banner img {
   display:block;
   width:100%;
-  height:clamp(180px,28vw,320px);
-  object-fit:cover;
-  object-position:center 35%;
+  height:auto;
+  object-fit:contain;
+  object-position:center;
 }
 
 /* SERIES INFORMATION */
@@ -501,11 +501,6 @@ button {
 
   .back-area {
     padding:16px 0 13px;
-  }
-
-  .poster-banner img {
-    height:clamp(165px,48vw,220px);
-    object-position:center 35%;
   }
 
   .series-info {
