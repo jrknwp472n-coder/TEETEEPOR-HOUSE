@@ -1,4 +1,5 @@
 
+
 <!DOCTYPE html>
 <html lang="th">
 <head>
@@ -30,6 +31,7 @@ body{
 a{text-decoration:none;color:inherit}
 button{font:inherit;cursor:pointer}
 
+/* HEADER */
 header{
   position:sticky;
   top:0;
@@ -39,61 +41,121 @@ header{
   border-bottom:1px solid var(--line);
 }
 .nav{
-  max-width:1250px;
+  max-width:1280px;
+  width:92%;
+  min-height:76px;
   margin:auto;
-  padding:15px 5%;
   display:flex;
   align-items:center;
   justify-content:space-between;
   gap:20px;
   position:relative;
 }
-.logo{font-weight:600;letter-spacing:2px;font-size:17px}
+.logo{
+  font-family:'Playfair Display',serif;
+  font-weight:600;
+  letter-spacing:2px;
+  font-size:17px;
+  white-space:nowrap;
+}
 .logo span{color:#9688b5}
-.nav-actions{display:flex;align-items:center;gap:10px}
-.menu-toggle{
-  display:inline-flex;
+
+.nav-actions{
+  display:flex;
   align-items:center;
-  justify-content:center;
-  width:44px;
-  height:42px;
-  border:1px solid #d9d3e2;
+  gap:10px;
+}
+
+/* LANGUAGE BUTTON */
+.lang{
+  min-width:48px;
+  padding:7px 13px;
+  border:1px solid #e9e6e9;
+  border-radius:30px;
   background:#fff;
   color:#625b76;
-  border-radius:3px;
-  font-size:22px;
+  font-family:'Kanit',sans-serif;
+  font-size:12px;
+  font-weight:400;
+  letter-spacing:1px;
+  line-height:1.5;
+  transition:.2s;
 }
-.lang{
-  border:1px solid #d9d3e2;
-  border-radius:30px;
-  background:white;
-  padding:9px 15px;
-  font-size:11px;
+.lang:hover{
+  background:#f3eff8;
+  border-color:#d9d0e5;
 }
+
+/* HAMBURGER BUTTON */
+.menu-toggle{
+  width:42px;
+  height:42px;
+  border:1px solid #e9e6e9;
+  border-radius:50%;
+  background:#fff;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:4px;
+  transition:.2s;
+}
+.menu-toggle:hover{
+  background:#f3eff8;
+  border-color:#d9d0e5;
+}
+.menu-toggle span{
+  display:block;
+  width:17px;
+  height:1.5px;
+  background:#292735;
+  border-radius:2px;
+  transition:transform .25s ease,opacity .2s ease;
+}
+.menu-toggle.open span:first-child{
+  transform:translateY(5.5px) rotate(45deg);
+}
+.menu-toggle.open span:nth-child(2){
+  opacity:0;
+}
+.menu-toggle.open span:last-child{
+  transform:translateY(-5.5px) rotate(-45deg);
+}
+
+/* DROPDOWN MENU */
 .navlinks{
   display:none;
   position:absolute;
-  right:5%;
-  top:calc(100% + 8px);
-  min-width:190px;
-  padding:12px;
+  top:calc(100% + 1px);
+  right:0;
+  width:min(320px,92vw);
+  max-height:calc(100vh - 100px);
+  overflow-y:auto;
+  padding:18px;
   background:#fff;
-  border:1px solid var(--line);
-  box-shadow:0 12px 30px #29273518;
+  border:1px solid #e9e6e9;
+  border-radius:14px;
+  box-shadow:0 15px 40px rgba(48,45,58,.12);
   flex-direction:column;
   align-items:stretch;
-  gap:0;
+  gap:3px;
 }
-.navlinks.open{display:flex}
+.navlinks.show{display:flex}
 .navlinks a{
+  display:block;
   padding:10px 12px;
-  border-bottom:1px solid #f0edf1;
+  border-radius:9px;
+  border-bottom:none;
   font-size:12px;
   color:#625f6a;
+  transition:.2s;
 }
-.navlinks a:last-child{border:0}
-.navlinks a:hover{color:#8877ac}
+.navlinks a:hover{
+  background:#f3eff8;
+  color:#8877ac;
+}
 
+/* HERO */
 .hero{
   min-height:590px;
   display:flex;
@@ -482,6 +544,9 @@ footer p{font-size:11px;color:#bcb7c6;margin-top:12px;line-height:2}
   .trend-guide-card{scroll-snap-align:start}
 }
 @media(max-width:600px){
+  .nav{min-height:65px}
+  .lang{min-width:44px}
+  .menu-toggle{width:38px;height:38px}
   .about-section{padding:75px 7% 80px}
   .about-head h2{font-size:27px;line-height:1.45}
   .about-intro{font-size:13px}
@@ -522,8 +587,13 @@ footer p{font-size:11px;color:#bcb7c6;margin-top:12px;line-height:2}
   </div>
 
   <div class="nav-actions">
-    <button class="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" onclick="toggleMenu()">☰</button>
-    <button class="lang" type="button" onclick="toggleLanguage()">TH / EN</button>
+    <button class="lang" type="button" onclick="toggleLanguage()" data-th="EN" data-en="TH" aria-label="Switch language">EN</button>
+
+    <button class="menu-toggle" type="button" aria-label="Toggle menu" aria-expanded="false" aria-controls="site-menu" onclick="toggleMenu()">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
   </div>
 </nav>
 </header>
@@ -841,11 +911,11 @@ supporting every step, and growing together along the way.">
 <script>
 let currentLanguage='th';
 
-function toggleLanguage(){
-  currentLanguage=currentLanguage==='th'?'en':'th';
+function applyLanguage(language){
+  currentLanguage=language;
   document.documentElement.lang=currentLanguage;
 
-  document.querySelectorAll('[data-th]').forEach(element=>{
+  document.querySelectorAll('[data-th][data-en]').forEach(element=>{
     const translated=element.dataset[currentLanguage];
     if(translated!==undefined){
       element.textContent=translated;
@@ -853,23 +923,38 @@ function toggleLanguage(){
   });
 }
 
+function toggleLanguage(){
+  const nextLanguage=currentLanguage==='th'?'en':'th';
+
+  try{
+    localStorage.setItem('teeteepor-language',nextLanguage);
+  }catch(error){}
+
+  applyLanguage(nextLanguage);
+}
+
 function closeMenu(){
   const menu=document.getElementById('site-menu');
   const button=document.querySelector('.menu-toggle');
-  if(menu) menu.classList.remove('open');
-  if(button) button.setAttribute('aria-expanded','false');
+
+  if(menu) menu.classList.remove('show');
+
+  if(button){
+    button.classList.remove('open');
+    button.setAttribute('aria-expanded','false');
+  }
 }
 
 function toggleMenu(){
   const menu=document.getElementById('site-menu');
   const button=document.querySelector('.menu-toggle');
-  if(!menu) return;
 
-  menu.classList.toggle('open');
-  button.setAttribute(
-    'aria-expanded',
-    menu.classList.contains('open')?'true':'false'
-  );
+  if(!menu || !button) return;
+
+  const isOpen=menu.classList.toggle('show');
+
+  button.classList.toggle('open',isOpen);
+  button.setAttribute('aria-expanded',isOpen?'true':'false');
 }
 
 function showProfile(profileId){
@@ -920,16 +1005,20 @@ function openProfileFromHash(){
 
   if(profileIds.includes(profileId)){
     const selected=document.getElementById(profileId);
+
     if(selected){
       document.body.classList.add('profile-open');
+
       document.querySelectorAll('.profile-page').forEach(page=>{
         page.classList.remove('active');
       });
+
       selected.classList.add('active');
       window.scrollTo(0,0);
     }
   }else{
     document.body.classList.remove('profile-open');
+
     document.querySelectorAll('.profile-page').forEach(page=>{
       page.classList.remove('active');
     });
@@ -949,6 +1038,17 @@ document.addEventListener('click',function(event){
 });
 
 document.addEventListener('DOMContentLoaded',function(){
+  let savedLanguage='th';
+
+  try{
+    savedLanguage=localStorage.getItem('teeteepor-language') || 'th';
+  }catch(error){}
+
+  if(savedLanguage!=='th' && savedLanguage!=='en'){
+    savedLanguage='th';
+  }
+
+  applyLanguage(savedLanguage);
   openProfileFromHash();
 });
 </script>
