@@ -304,31 +304,33 @@ button {
   transform:translateY(-3px);
 }
 
+/* ORIGINAL BRAND LOGOS - NO FRAME */
 .streaming-icon {
   width:48px;
   height:48px;
   flex:0 0 48px;
-  padding:4px;
-  border-radius:50%;
-  background:#FFFFFF;
+  padding:0;
+  border:0;
+  border-radius:0;
+  background:transparent;
   display:flex;
   align-items:center;
   justify-content:center;
-  overflow:hidden;
-  box-shadow:0 4px 12px rgba(0,0,0,.14);
-  transition:box-shadow .2s,transform .2s;
+  overflow:visible;
+  box-shadow:none;
+  transition:transform .2s;
 }
 
 .streaming-link:hover .streaming-icon {
-  box-shadow:0 7px 18px rgba(0,0,0,.2);
-  transform:scale(1.04);
+  box-shadow:none;
+  transform:scale(1.06);
 }
 
 .streaming-icon img {
   display:block;
   width:100%;
   height:100%;
-  border-radius:50%;
+  border-radius:0;
   object-fit:contain;
 }
 
@@ -697,7 +699,7 @@ button {
     width:44px;
     height:44px;
     flex-basis:44px;
-    padding:4px;
+    padding:0;
   }
 
   .content-tabs {
@@ -813,7 +815,7 @@ button {
     width:40px;
     height:40px;
     flex-basis:40px;
-    padding:3px;
+    padding:0;
   }
 
   .content-tabs {
@@ -986,7 +988,7 @@ button {
       >
         <span class="streaming-icon">
           <img
-            src="https://www.google.com/s2/favicons?domain=iq.com&sz=128"
+            src="https://cdn.simpleicons.org/iqiyi"
             alt="iQIYI"
             loading="lazy"
           >
@@ -1003,7 +1005,7 @@ button {
       >
         <span class="streaming-icon">
           <img
-            src="https://www.google.com/s2/favicons?domain=viu.com&sz=128"
+            src="https://cdn.simpleicons.org/viu"
             alt="Viu"
             loading="lazy"
           >
@@ -1020,7 +1022,7 @@ button {
       >
         <span class="streaming-icon">
           <img
-            src="https://www.google.com/s2/favicons?domain=netflix.com&sz=128"
+            src="https://cdn.simpleicons.org/netflix"
             alt="Netflix"
             loading="lazy"
           >
@@ -1037,7 +1039,7 @@ button {
       >
         <span class="streaming-icon">
           <img
-            src="https://www.google.com/s2/favicons?domain=disneyplus.com&sz=128"
+            src="https://cdn.simpleicons.org/disneyplus"
             alt="Disney+"
             loading="lazy"
           >
