@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="th">
 <head>
@@ -335,6 +336,16 @@ button {
   object-fit:cover;
 }
 
+/* NETFLIX ICON - FILL CIRCLE */
+.streaming-icon img.netflix-icon-image {
+  width:100%;
+  height:100%;
+  max-width:none;
+  max-height:none;
+  object-fit:cover;
+  transform:scale(1.16);
+}
+
 .streaming-name {
   white-space:nowrap;
   line-height:1.5;
@@ -579,7 +590,7 @@ button {
 
 .soundtrack-item {
   display:grid;
-  grid-template-columns:54px minmax(0,1fr) auto;
+  grid-template-columns:54px 54px minmax(0,1fr);
   align-items:center;
   gap:16px;
   min-height:91px;
@@ -607,13 +618,17 @@ button {
   width:54px;
   height:54px;
   flex:0 0 54px;
-  border-radius:10px;
+  overflow:hidden;
+  border-radius:9px;
   background:#E8F0EF;
-  color:var(--olive);
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  font-size:22px;
+}
+
+.track-artwork img {
+  display:block;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  object-position:center;
 }
 
 .track-information {
@@ -641,7 +656,8 @@ button {
   justify-content:center;
   gap:7px;
   min-width:105px;
-  padding:8px 13px;
+  margin-top:7px;
+  padding:6px 12px;
   border:1px solid #B8CECC;
   border-radius:30px;
   color:var(--forest);
@@ -868,8 +884,7 @@ button {
     width:46px;
     height:46px;
     flex-basis:46px;
-    border-radius:9px;
-    font-size:19px;
+    border-radius:8px;
   }
 
   .track-title {
@@ -881,20 +896,10 @@ button {
   }
 
   .track-link {
-    grid-column:3;
-    justify-self:start;
     min-width:0;
     margin-top:5px;
     padding:5px 10px;
     font-size:10px;
-  }
-
-  .soundtrack-item {
-    grid-template-rows:auto auto;
-  }
-
-  .track-information {
-    align-self:end;
   }
 
   .soundtrack-note {
@@ -995,7 +1000,6 @@ button {
     width:42px;
     height:42px;
     flex-basis:42px;
-    font-size:17px;
   }
 
   .track-title {
@@ -1167,6 +1171,7 @@ button {
       >
         <span class="streaming-icon">
           <img
+            class="netflix-icon-image"
             src="https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/32/c6/6a/32c66aca-fb60-4d0e-46fb-8e861d280d6a/AppIcon-0-0-1x_U007epad-0-1-0-sRGB-0-85-220.png/512x512bb.jpg"
             alt="Netflix"
             loading="lazy"
@@ -1416,154 +1421,182 @@ From that day on, Duang gives it his all, ready to love Qin with his whole heart
         <!-- TRACK 01 -->
         <div class="soundtrack-item">
           <div class="track-number">01</div>
-          <div class="track-artwork">♫</div>
+          <div class="track-artwork">
+            <img src="https://img.youtube.com/vi/hCRaPqvGWSk/hqdefault.jpg" alt="จีบไม่จบ MV cover" loading="lazy">
+          </div>
           <div class="track-information">
             <div class="track-title">จีบไม่จบ (Someday, Say Yes)</div>
             <div class="track-artist">PROXIE</div>
-            <a class="track-link" href="https://www.youtube.com/results?search_query=PROXIE+Someday+Say+Yes" target="_blank" rel="noopener noreferrer"><span>▶</span><span data-th="ค้นหาเพลง" data-en="Find song">ค้นหาเพลง</span></a>
+            <a class="track-link" href="https://youtu.be/hCRaPqvGWSk" target="_blank" rel="noopener noreferrer"><span>▶</span><span data-th="รับชม MV" data-en="Watch MV">รับชม MV</span></a>
           </div>
         </div>
 
         <!-- TRACK 02 -->
         <div class="soundtrack-item">
           <div class="track-number">02</div>
-          <div class="track-artwork">♫</div>
+          <div class="track-artwork">
+            <img src="https://img.youtube.com/vi/F1FBfE47Myk/hqdefault.jpg" alt="เวลา MV cover" loading="lazy">
+          </div>
           <div class="track-information">
             <div class="track-title">เวลา (Time)</div>
             <div class="track-artist">Por Suppakarn (Qin)</div>
-            <a class="track-link" href="https://www.youtube.com/results?search_query=Por+Suppakarn+Time+Duang+with+You" target="_blank" rel="noopener noreferrer"><span>▶</span><span data-th="ค้นหาเพลง" data-en="Find song">ค้นหาเพลง</span></a>
+            <a class="track-link" href="https://youtu.be/F1FBfE47Myk" target="_blank" rel="noopener noreferrer"><span>▶</span><span data-th="รับชม MV" data-en="Watch MV">รับชม MV</span></a>
           </div>
         </div>
 
         <!-- TRACK 03 -->
         <div class="soundtrack-item">
           <div class="track-number">03</div>
-          <div class="track-artwork">♫</div>
+          <div class="track-artwork">
+            <img src="https://img.youtube.com/vi/wG27OFU3cgk/hqdefault.jpg" alt="Take Our Time MV cover" loading="lazy">
+          </div>
           <div class="track-information">
             <div class="track-title">Take Our Time</div>
             <div class="track-artist">JINWOOK &amp; PHUTATCHAI OF BUS</div>
-            <a class="track-link" href="https://www.youtube.com/results?search_query=Take+Our+Time+JINWOOK+PHUTATCHAI" target="_blank" rel="noopener noreferrer"><span>▶</span><span data-th="ค้นหาเพลง" data-en="Find song">ค้นหาเพลง</span></a>
+            <a class="track-link" href="https://youtu.be/wG27OFU3cgk" target="_blank" rel="noopener noreferrer"><span>▶</span><span data-th="รับชม MV" data-en="Watch MV">รับชม MV</span></a>
           </div>
         </div>
 
         <!-- TRACK 04 -->
         <div class="soundtrack-item">
           <div class="track-number">04</div>
-          <div class="track-artwork">♫</div>
+          <div class="track-artwork">
+            <img src="https://img.youtube.com/vi/TKkSBWUVH2c/hqdefault.jpg" alt="Don't Give Up MV cover" loading="lazy">
+          </div>
           <div class="track-information">
             <div class="track-title">ไม่ชูสแต่ไม่ท้อ (Don't Give Up)</div>
             <div class="track-artist">TEETEE</div>
-            <a class="track-link" href="https://www.youtube.com/results?search_query=TEETEE+Don%27t+Give+Up+Duang+with+You" target="_blank" rel="noopener noreferrer"><span>▶</span><span data-th="ค้นหาเพลง" data-en="Find song">ค้นหาเพลง</span></a>
+            <a class="track-link" href="https://youtu.be/TKkSBWUVH2c" target="_blank" rel="noopener noreferrer"><span>▶</span><span data-th="รับชม MV" data-en="Watch MV">รับชม MV</span></a>
           </div>
         </div>
 
         <!-- TRACK 05 -->
         <div class="soundtrack-item">
           <div class="track-number">05</div>
-          <div class="track-artwork">♫</div>
+          <div class="track-artwork">
+            <img src="https://img.youtube.com/vi/A96US_eOzWw/hqdefault.jpg" alt="BOOM 1000% MV cover" loading="lazy">
+          </div>
           <div class="track-information">
             <div class="track-title">BOOM 1000%</div>
             <div class="track-artist">TEETEE, North Chatchapon &amp; Wave Thanaphat</div>
-            <a class="track-link" href="https://www.youtube.com/results?search_query=BOOM+1000%25+TEETEE+North+Wave" target="_blank" rel="noopener noreferrer"><span>▶</span><span data-th="ค้นหาเพลง" data-en="Find song">ค้นหาเพลง</span></a>
+            <a class="track-link" href="https://youtu.be/A96US_eOzWw" target="_blank" rel="noopener noreferrer"><span>▶</span><span data-th="รับชม MV" data-en="Watch MV">รับชม MV</span></a>
           </div>
         </div>
 
         <!-- TRACK 06 -->
         <div class="soundtrack-item">
           <div class="track-number">06</div>
-          <div class="track-artwork">♫</div>
+          <div class="track-artwork">
+            <img src="https://img.youtube.com/vi/k4KQWVIGF3Y/hqdefault.jpg" alt="จังหวะยอมรัก MV cover" loading="lazy">
+          </div>
           <div class="track-information">
             <div class="track-title">จังหวะยอมรัก (Heart's Timing)</div>
             <div class="track-artist">Por Suppakarn</div>
-            <a class="track-link" href="https://www.youtube.com/results?search_query=Por+Suppakarn+Heart%27s+Timing" target="_blank" rel="noopener noreferrer"><span>▶</span><span data-th="ค้นหาเพลง" data-en="Find song">ค้นหาเพลง</span></a>
+            <a class="track-link" href="https://youtu.be/k4KQWVIGF3Y" target="_blank" rel="noopener noreferrer"><span>▶</span><span data-th="รับชม MV" data-en="Watch MV">รับชม MV</span></a>
           </div>
         </div>
 
         <!-- TRACK 07 -->
         <div class="soundtrack-item">
           <div class="track-number">07</div>
-          <div class="track-artwork">♫</div>
+          <div class="track-artwork">
+            <img src="https://img.youtube.com/vi/G4N8-TGMGGY/hqdefault.jpg" alt="It Had To Be You MV cover" loading="lazy">
+          </div>
           <div class="track-information">
             <div class="track-title">It Had To Be You</div>
             <div class="track-artist">COPPER OF BUS</div>
-            <a class="track-link" href="https://www.youtube.com/results?search_query=COPPER+OF+BUS+It+Had+To+Be+You" target="_blank" rel="noopener noreferrer"><span>▶</span><span data-th="ค้นหาเพลง" data-en="Find song">ค้นหาเพลง</span></a>
+            <a class="track-link" href="https://youtu.be/G4N8-TGMGGY" target="_blank" rel="noopener noreferrer"><span>▶</span><span data-th="รับชม MV" data-en="Watch MV">รับชม MV</span></a>
           </div>
         </div>
 
         <!-- TRACK 08 -->
         <div class="soundtrack-item">
           <div class="track-number">08</div>
-          <div class="track-artwork">♫</div>
+          <div class="track-artwork">
+            <img src="https://img.youtube.com/vi/LfqCHB7cN1c/hqdefault.jpg" alt="สิ่งที่แสนดี MV cover" loading="lazy">
+          </div>
           <div class="track-information">
             <div class="track-title">สิ่งที่แสนดี</div>
             <div class="track-artist">TEETEE &amp; Por Suppakarn</div>
-            <a class="track-link" href="https://www.youtube.com/results?search_query=TEETEE+Por+Suppakarn+สิ่งที่แสนดี" target="_blank" rel="noopener noreferrer"><span>▶</span><span data-th="ค้นหาเพลง" data-en="Find song">ค้นหาเพลง</span></a>
+            <a class="track-link" href="https://youtu.be/LfqCHB7cN1c" target="_blank" rel="noopener noreferrer"><span>▶</span><span data-th="รับชม MV" data-en="Watch MV">รับชม MV</span></a>
           </div>
         </div>
 
         <!-- TRACK 09 -->
         <div class="soundtrack-item">
           <div class="track-number">09</div>
-          <div class="track-artwork">♫</div>
+          <div class="track-artwork">
+            <img src="https://img.youtube.com/vi/2Rv8nZ-YgZ4/hqdefault.jpg" alt="Not The Best But Still Good MV cover" loading="lazy">
+          </div>
           <div class="track-information">
             <div class="track-title">Not The Best But Still Good</div>
             <div class="track-artist">TEETEE &amp; Por Suppakarn</div>
-            <a class="track-link" href="https://www.youtube.com/results?search_query=Not+The+Best+But+Still+Good+TEETEE+Por" target="_blank" rel="noopener noreferrer"><span>▶</span><span data-th="ค้นหาเพลง" data-en="Find song">ค้นหาเพลง</span></a>
+            <a class="track-link" href="https://youtu.be/2Rv8nZ-YgZ4" target="_blank" rel="noopener noreferrer"><span>▶</span><span data-th="รับชม MV" data-en="Watch MV">รับชม MV</span></a>
           </div>
         </div>
 
         <!-- TRACK 10 -->
         <div class="soundtrack-item">
           <div class="track-number">10</div>
-          <div class="track-artwork">♫</div>
+          <div class="track-artwork">
+            <img src="https://img.youtube.com/vi/ysC2f831O7o/hqdefault.jpg" alt="NEXT STATUS MV cover" loading="lazy">
+          </div>
           <div class="track-information">
             <div class="track-title">รักได้แล้ว (NEXT STATUS)</div>
             <div class="track-artist">DEXX</div>
-            <a class="track-link" href="https://www.youtube.com/results?search_query=DEXX+NEXT+STATUS" target="_blank" rel="noopener noreferrer"><span>▶</span><span data-th="ค้นหาเพลง" data-en="Find song">ค้นหาเพลง</span></a>
+            <a class="track-link" href="https://youtu.be/ysC2f831O7o" target="_blank" rel="noopener noreferrer"><span>▶</span><span data-th="รับชม MV" data-en="Watch MV">รับชม MV</span></a>
           </div>
         </div>
 
         <!-- TRACK 11 -->
         <div class="soundtrack-item">
           <div class="track-number">11</div>
-          <div class="track-artwork">♫</div>
+          <div class="track-artwork">
+            <img src="https://img.youtube.com/vi/UKUraJsUkk0/hqdefault.jpg" alt="101% Love MV cover" loading="lazy">
+          </div>
           <div class="track-information">
             <div class="track-title">เตรียมใจไว้รักเธอ (101% Love)</div>
             <div class="track-artist">TEETEE</div>
-            <a class="track-link" href="https://www.youtube.com/results?search_query=TEETEE+101%25+Love" target="_blank" rel="noopener noreferrer"><span>▶</span><span data-th="ค้นหาเพลง" data-en="Find song">ค้นหาเพลง</span></a>
+            <a class="track-link" href="https://youtu.be/UKUraJsUkk0" target="_blank" rel="noopener noreferrer"><span>▶</span><span data-th="รับชม MV" data-en="Watch MV">รับชม MV</span></a>
           </div>
         </div>
 
         <!-- TRACK 12 -->
         <div class="soundtrack-item">
           <div class="track-number">12</div>
-          <div class="track-artwork">♫</div>
+          <div class="track-artwork">
+            <img src="https://img.youtube.com/vi/r7b5j6e8PFs/hqdefault.jpg" alt="After The Grey MV cover" loading="lazy">
+          </div>
           <div class="track-information">
             <div class="track-title">After The Grey</div>
             <div class="track-artist">Por Suppakarn (Qin)</div>
-            <a class="track-link" href="https://www.youtube.com/results?search_query=Por+Suppakarn+After+The+Grey" target="_blank" rel="noopener noreferrer"><span>▶</span><span data-th="ค้นหาเพลง" data-en="Find song">ค้นหาเพลง</span></a>
+            <a class="track-link" href="https://youtu.be/r7b5j6e8PFs" target="_blank" rel="noopener noreferrer"><span>▶</span><span data-th="รับชม MV" data-en="Watch MV">รับชม MV</span></a>
           </div>
         </div>
 
         <!-- TRACK 13 -->
         <div class="soundtrack-item">
           <div class="track-number">13</div>
-          <div class="track-artwork">♫</div>
+          <div class="track-artwork">
+            <img src="https://img.youtube.com/vi/8SRAlmWoWe8/hqdefault.jpg" alt="ขอ Only You MV cover" loading="lazy">
+          </div>
           <div class="track-information">
             <div class="track-title">ขอ (Only You)</div>
             <div class="track-artist">TEETEE</div>
-            <a class="track-link" href="https://www.youtube.com/results?search_query=TEETEE+Only+You+ขอ" target="_blank" rel="noopener noreferrer"><span>▶</span><span data-th="ค้นหาเพลง" data-en="Find song">ค้นหาเพลง</span></a>
+            <a class="track-link" href="https://youtu.be/8SRAlmWoWe8" target="_blank" rel="noopener noreferrer"><span>▶</span><span data-th="รับชม MV" data-en="Watch MV">รับชม MV</span></a>
           </div>
         </div>
 
         <!-- TRACK 14 -->
         <div class="soundtrack-item">
           <div class="track-number">14</div>
-          <div class="track-artwork">♫</div>
+          <div class="track-artwork">
+            <img src="https://img.youtube.com/vi/AM_Evqbua10/hqdefault.jpg" alt="บทเพลงที่ตามหา Found MV cover" loading="lazy">
+          </div>
           <div class="track-information">
             <div class="track-title">บทเพลงที่ตามหา (Found)</div>
             <div class="track-artist">Por Suppakarn</div>
-            <a class="track-link" href="https://www.youtube.com/results?search_query=Por+Suppakarn+Found+บทเพลงที่ตามหา" target="_blank" rel="noopener noreferrer"><span>▶</span><span data-th="ค้นหาเพลง" data-en="Find song">ค้นหาเพลง</span></a>
+            <a class="track-link" href="https://youtu.be/AM_Evqbua10" target="_blank" rel="noopener noreferrer"><span>▶</span><span data-th="รับชม MV" data-en="Watch MV">รับชม MV</span></a>
           </div>
         </div>
 
@@ -1571,9 +1604,9 @@ From that day on, Duang gives it his all, ready to love Qin with his whole heart
 
       <p
         class="soundtrack-note"
-        data-th="หมายเหตุ: รายการนี้รวบรวมเพลงประกอบและเพลงที่เกี่ยวข้องกับซีรีส์จากเพลย์ลิสต์ที่รวบรวมไว้ ลิงก์จะนำไปยังผลการค้นหาเพลงบน YouTube"
-        data-en="Note: This collection includes soundtrack songs and other songs associated with the series. Links lead to YouTube search results."
-      >หมายเหตุ: รายการนี้รวบรวมเพลงประกอบและเพลงที่เกี่ยวข้องกับซีรีส์จากเพลย์ลิสต์ที่รวบรวมไว้ ลิงก์จะนำไปยังผลการค้นหาเพลงบน YouTube</p>
+        data-th="หมายเหตุ: รายการนี้รวบรวมเพลงประกอบและเพลงที่เกี่ยวข้องกับซีรีส์ โดยภาพปกและลิงก์รับชมเชื่อมโยงกับคลิป MV บน YouTube"
+        data-en="Note: This collection includes soundtrack songs and related songs. Artwork and watch links are connected to YouTube music videos."
+      >หมายเหตุ: รายการนี้รวบรวมเพลงประกอบและเพลงที่เกี่ยวข้องกับซีรีส์ โดยภาพปกและลิงก์รับชมเชื่อมโยงกับคลิป MV บน YouTube</p>
 
     </div>
 
