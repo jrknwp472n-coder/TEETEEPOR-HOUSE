@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="th">
 <head>
@@ -721,6 +720,105 @@ button { font-family:inherit; }
   font-size:10px;
 }
 
+/* RELATED VIDEO */
+.related-video-grid {
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:22px 16px;
+}
+
+.related-video {
+  width:100%;
+  min-width:0;
+}
+
+.related-video-frame {
+  position:relative;
+  width:100%;
+  aspect-ratio:16 / 9;
+  overflow:hidden;
+  border-radius:9px;
+  background:#E4EFF6;
+}
+
+.related-video-thumbnail {
+  position:relative;
+  display:block;
+  width:100%;
+  height:100%;
+  padding:0;
+  overflow:hidden;
+  border:0;
+  background:#E4EFF6;
+  cursor:pointer;
+}
+
+.related-video-thumbnail img {
+  display:block;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  object-position:center;
+  transition:transform .35s ease;
+}
+
+.related-video-thumbnail:hover img {
+  transform:scale(1.045);
+}
+
+.related-video-play {
+  position:absolute;
+  top:50%;
+  left:50%;
+  width:48px;
+  height:48px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  border-radius:50%;
+  background:rgba(0,0,0,.78);
+  transform:translate(-50%,-50%);
+  transition:background .2s,transform .2s;
+}
+
+.related-video-play::after {
+  content:"";
+  display:block;
+  width:0;
+  height:0;
+  margin-left:4px;
+  border-top:8px solid transparent;
+  border-bottom:8px solid transparent;
+  border-left:12px solid #FFFFFF;
+}
+
+.related-video-thumbnail:hover .related-video-play {
+  background:#426E91;
+  transform:translate(-50%,-50%) scale(1.08);
+}
+
+.related-video-frame iframe {
+  display:block;
+  width:100%;
+  height:100%;
+  border:0;
+}
+
+.related-video-title {
+  margin-top:10px;
+  color:var(--forest);
+  font-size:13px;
+  font-weight:600;
+  line-height:1.7;
+  overflow-wrap:anywhere;
+}
+
+.related-video-source {
+  margin-top:4px;
+  color:var(--muted);
+  font-size:10px;
+}
+
 /* RELATED FILTERS */
 .related-filters {
   display:flex;
@@ -825,6 +923,11 @@ button { font-family:inherit; }
   }
 
   .soundtrack-list {
+    grid-template-columns:repeat(3,minmax(0,1fr));
+    gap:21px 14px;
+  }
+
+  .related-video-grid {
     grid-template-columns:repeat(3,minmax(0,1fr));
     gap:21px 14px;
   }
@@ -969,6 +1072,23 @@ button { font-family:inherit; }
 
   .track-artist { font-size:9px; }
 
+  .related-video-grid {
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:18px 12px;
+  }
+
+  .related-video-frame { border-radius:8px; }
+
+  .related-video-play {
+    width:40px;
+    height:40px;
+  }
+
+  .related-video-title {
+    margin-top:8px;
+    font-size:11px;
+  }
+
   .related-filters {
     gap:7px;
     margin-right:-5%;
@@ -1048,6 +1168,9 @@ button { font-family:inherit; }
   .cast-role { font-size:10px; }
 
   .soundtrack-list { gap:16px 9px; }
+
+  .related-video-grid { gap:16px 9px; }
+
   .track-title { font-size:10px; }
   .track-artist { font-size:9px; }
 }
@@ -1309,7 +1432,39 @@ button { font-family:inherit; }
     <p class="related-intro" data-th="รวมตัวอย่าง เบื้องหลัง และคอนเทนต์พิเศษจาก Your Sky of Us" data-en="Trailers, behind-the-scenes clips and special content from Your Sky of Us.">รวมตัวอย่าง เบื้องหลัง และคอนเทนต์พิเศษจาก Your Sky of Us</p>
   </div>
 
-  <div class="related-empty show" data-th="ยังไม่มีข้อมูลวิดีโอที่เกี่ยวข้อง" data-en="No related videos available yet.">ยังไม่มีข้อมูลวิดีโอที่เกี่ยวข้อง</div>
+  <div class="related-video-grid">
+
+    <div class="related-video">
+
+      <div class="related-video-frame">
+
+        <button
+          class="related-video-thumbnail"
+          type="button"
+          aria-label="Play Official Trailer | กี่หมื่นฟ้า Special Season : Your Sky of Us"
+          data-video-id="1xkMGvCHCpo"
+        >
+          <img
+            src="https://img.youtube.com/vi/1xkMGvCHCpo/hqdefault.jpg"
+            alt="Official Trailer | กี่หมื่นฟ้า Special Season : Your Sky of Us"
+            loading="lazy"
+          >
+          <span class="related-video-play" aria-hidden="true"></span>
+        </button>
+
+      </div>
+
+      <div
+        class="related-video-title"
+        data-th="OFFICIAL TRAILER | กี่หมื่นฟ้า Special Season : Your Sky of Us"
+        data-en="OFFICIAL TRAILER | Your Sky of Us"
+      >OFFICIAL TRAILER | กี่หมื่นฟ้า Special Season : Your Sky of Us</div>
+
+      <div class="related-video-source">Mandee Channel</div>
+
+    </div>
+
+  </div>
 
 </div>
 
@@ -1418,7 +1573,26 @@ Object.keys(tabs).forEach(tab => {
   tabs[tab].addEventListener("click",() => showTab(tab));
 });
 
-/* Related video content will be added when verified links are available. */
+/* RELATED VIDEO THUMBNAIL */
+document.querySelectorAll(".related-video-thumbnail").forEach(button => {
+  button.addEventListener("click",() => {
+    const videoId = button.dataset.videoId;
+    const frame = button.closest(".related-video-frame");
+
+    if (!videoId || !frame) return;
+
+    const iframe = document.createElement("iframe");
+
+    iframe.src = `https://www.youtube.com/embed/${videoId}?autoplay=1&rel=0`;
+    iframe.title = button.getAttribute("aria-label") || "YouTube video";
+    iframe.loading = "lazy";
+    iframe.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
+    iframe.referrerPolicy = "strict-origin-when-cross-origin";
+    iframe.allowFullscreen = true;
+
+    frame.replaceChildren(iframe);
+  });
+});
 </script>
 
 </body>
