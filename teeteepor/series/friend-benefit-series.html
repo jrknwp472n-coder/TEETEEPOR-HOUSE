@@ -422,6 +422,51 @@ button {
   font-size:13px;
 }
 
+/* OFFICIAL X ACCOUNT */
+.social-section {
+  margin-top:25px;
+  padding:22px 28px;
+  border:1px solid #E5E4D9;
+  border-radius:14px;
+  background:#FFFFFF;
+}
+
+.social-title {
+  color:var(--forest);
+  font-size:15px;
+  font-weight:500;
+  margin-bottom:12px;
+}
+
+.social-link {
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+  color:var(--forest);
+  font-size:13px;
+  font-weight:600;
+  transition:color .2s;
+}
+
+.social-link:hover {
+  color:var(--olive);
+}
+
+.x-logo {
+  width:19px;
+  height:19px;
+  display:block;
+  flex:0 0 19px;
+  fill:currentColor;
+}
+
+.social-description {
+  margin-top:8px;
+  color:#78816F;
+  font-size:12px;
+  line-height:1.8;
+}
+
 /* CAST - HORIZONTAL SCROLL */
 .cast-heading {
   margin-bottom:24px;
@@ -628,6 +673,19 @@ button {
     grid-template-columns:1fr;
     gap:3px;
     padding:12px 0;
+  }
+
+  .social-section {
+    margin-top:18px;
+    padding:18px;
+  }
+
+  .social-title {
+    font-size:14px;
+  }
+
+  .social-description {
+    font-size:11px;
   }
 
   /* COMPACT HORIZONTAL CAST CARDS */
@@ -953,6 +1011,37 @@ button {
           </div>
 
         </div>
+
+        <!-- OFFICIAL X ACCOUNT -->
+        <div class="social-section">
+
+          <h3
+            class="social-title"
+            data-th="ติดตามข่าวสาร FRIEND BENEFIT"
+            data-en="FOLLOW FRIEND BENEFIT"
+          >ติดตามข่าวสาร FRIEND BENEFIT</h3>
+
+          <a
+            href="https://x.com/friendbenefitth?s=11"
+            class="social-link"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Official X account of Friend Benefit"
+          >
+            <svg class="x-logo" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M18.9 2H22l-6.78 7.75L23.2 22h-6.25l-4.9-7.56L5.43 22H2.3l7.25-8.29L1.8 2h6.4l4.43 6.97L18.9 2Zm-1.1 17.9h1.73L7.27 3.99H5.41L17.8 19.9Z"/>
+            </svg>
+            <span>@friendbenefitth</span>
+          </a>
+
+          <p
+            class="social-description"
+            data-th="ติดตามข่าวสารและความเคลื่อนไหวของซีรีส์ได้ที่บัญชี X อย่างเป็นทางการ"
+            data-en="Follow the official X account for series updates and news."
+          >ติดตามข่าวสารและความเคลื่อนไหวของซีรีส์ได้ที่บัญชี X อย่างเป็นทางการ</p>
+
+        </div>
+
       </div>
     </div>
 
