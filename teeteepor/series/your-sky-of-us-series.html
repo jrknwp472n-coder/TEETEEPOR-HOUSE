@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="th">
 <head>
@@ -722,6 +721,46 @@ button { font-family:inherit; }
   font-size:10px;
 }
 
+/* RELATED VIDEO FILTERS */
+.related-filters {
+  display:flex;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:10px;
+  margin:0 0 30px;
+}
+
+.related-filter {
+  min-width:88px;
+  padding:9px 20px;
+  border:1px solid #B8D0E1;
+  border-radius:30px;
+  background:#FFFFFF;
+  color:var(--forest);
+  font-size:10px;
+  font-weight:600;
+  letter-spacing:1.2px;
+  cursor:pointer;
+  transition:background .2s,color .2s,border-color .2s,transform .2s;
+}
+
+.related-filter:hover {
+  border-color:var(--forest);
+  background:#EDF4F8;
+  transform:translateY(-1px);
+}
+
+.related-filter.active {
+  border-color:var(--forest);
+  background:var(--forest);
+  color:#FFFFFF;
+}
+
+.related-filter:focus-visible {
+  outline:2px solid var(--olive);
+  outline-offset:3px;
+}
+
 /* RELATED VIDEO */
 .related-video-grid {
   display:grid;
@@ -838,21 +877,8 @@ button { font-family:inherit; }
   margin-top:0;
 }
 
-.related-episode {
-  margin-top:25px;
-}
-
-.related-episode .gallery-heading {
-  margin:0 0 16px;
-}
-
-.related-empty {
-  padding:22px;
-  border:1px dashed #B8D0E1;
-  border-radius:12px;
-  color:#75899A;
-  font-size:12px;
-  line-height:1.8;
+.related-group[hidden] {
+  display:none;
 }
 
 /* FOOTER */
@@ -1044,6 +1070,17 @@ button { font-family:inherit; }
 
   .track-artist { font-size:9px; }
 
+  .related-filters {
+    gap:8px;
+    margin-bottom:25px;
+  }
+
+  .related-filter {
+    min-width:0;
+    padding:8px 17px;
+    font-size:9px;
+  }
+
   .related-video-grid {
     grid-template-columns:repeat(2,minmax(0,1fr));
     gap:18px 12px;
@@ -1063,10 +1100,6 @@ button { font-family:inherit; }
 
   .related-group .gallery-heading {
     margin-top:25px;
-  }
-
-  .related-episode .gallery-heading {
-    margin-top:0;
   }
 
   .gallery-count { font-size:10px; }
@@ -1138,6 +1171,13 @@ button { font-family:inherit; }
   .cast-role { font-size:10px; }
 
   .soundtrack-list { gap:16px 9px; }
+
+  .related-filters { gap:6px; }
+
+  .related-filter {
+    padding:8px 13px;
+    font-size:8px;
+  }
 
   .related-video-grid { gap:16px 9px; }
 
@@ -1405,17 +1445,44 @@ button { font-family:inherit; }
        data-en="Official trailer and highlight clips from all three episodes of Your Sky of Us.">รวมตัวอย่างและคลิปไฮไลท์จาก Your Sky of Us ทั้ง 3 ตอน</p>
   </div>
 
-  <!-- HIGHLIGHTS -->
-  <div class="related-group">
+  <!-- RELATED FILTERS -->
+  <div class="related-filters" role="group" aria-label="Filter related videos">
+
+    <button
+      class="related-filter active"
+      type="button"
+      data-filter="all"
+      data-th="ทั้งหมด"
+      data-en="ALL"
+      aria-pressed="true"
+    >ทั้งหมด</button>
+
+    <button
+      class="related-filter"
+      type="button"
+      data-filter="teaser"
+      aria-pressed="false"
+    >TEASER</button>
+
+    <button
+      class="related-filter"
+      type="button"
+      data-filter="highlights"
+      aria-pressed="false"
+    >HIGHLIGHTS</button>
+
+  </div>
+
+  <!-- TEASER -->
+  <div class="related-group" data-related-category="teaser">
 
     <div class="gallery-heading">
-      <h3>HIGHLIGHTS</h3>
-      <span class="gallery-count">7 VIDEOS</span>
+      <h3>TEASER</h3>
+      <span class="gallery-count">1 VIDEO</span>
     </div>
 
     <div class="related-video-grid">
 
-      <!-- OFFICIAL TRAILER -->
       <div class="related-video">
         <div class="related-video-frame">
           <button
@@ -1442,163 +1509,206 @@ button { font-family:inherit; }
         <div class="related-video-source">Mandee Channel</div>
       </div>
 
-      <!-- EPISODE 1 - HIGHLIGHT 1 -->
-      <div class="related-video">
-        <div class="related-video-frame">
-          <button
-            class="related-video-thumbnail"
-            type="button"
-            aria-label="Play Highlight EP.1 | พวกพี่เค้าแปลกๆ ป่ะ?"
-            data-video-id="0i2VYPN9JGg"
-          >
-            <img
-              src="https://img.youtube.com/vi/0i2VYPN9JGg/hqdefault.jpg"
-              alt="Highlight EP.1 | พวกพี่เค้าแปลกๆ ป่ะ?"
-              loading="lazy"
-            >
-            <span class="related-video-play" aria-hidden="true"></span>
-          </button>
-        </div>
-
-        <div class="related-video-title"
-             data-th="พวกพี่เค้าแปลกๆ ป่ะ?"
-             data-en="Why Are These Guys So Weird?">
-          พวกพี่เค้าแปลกๆ ป่ะ?
-        </div>
-        <div class="related-video-source">Mandee Channel</div>
-      </div>
-
-      <!-- EPISODE 1 - HIGHLIGHT 2 -->
-      <div class="related-video">
-        <div class="related-video-frame">
-          <button
-            class="related-video-thumbnail"
-            type="button"
-            aria-label="Play Highlight EP.1 | อย่านะครับพี่ฟ้า เดี๋ยวมันจะไอ้นั่น!"
-            data-video-id="tHuKLwe27jU"
-          >
-            <img
-              src="https://img.youtube.com/vi/tHuKLwe27jU/hqdefault.jpg"
-              alt="Highlight EP.1 | อย่านะครับพี่ฟ้า เดี๋ยวมันจะไอ้นั่น!"
-              loading="lazy"
-            >
-            <span class="related-video-play" aria-hidden="true"></span>
-          </button>
-        </div>
-
-        <div class="related-video-title"
-             data-th="อย่านะครับพี่ฟ้า เดี๋ยวมันจะไอ้นั่น!"
-             data-en="Wait, P'Fah! Don't Do That!">
-          อย่านะครับพี่ฟ้า เดี๋ยวมันจะไอ้นั่น!
-        </div>
-        <div class="related-video-source">Mandee Channel</div>
-      </div>
-
-      <!-- EPISODE 2 - HIGHLIGHT 1 -->
-      <div class="related-video">
-        <div class="related-video-frame">
-          <button
-            class="related-video-thumbnail"
-            type="button"
-            aria-label="Play Highlight EP.2 | ให้กินก๋วยเตี๋ยว ไม่ใช่ปากกู!"
-            data-video-id="yQmW0_eWdUA"
-          >
-            <img
-              src="https://img.youtube.com/vi/yQmW0_eWdUA/hqdefault.jpg"
-              alt="Highlight EP.2 | ให้กินก๋วยเตี๋ยว ไม่ใช่ปากกู!"
-              loading="lazy"
-            >
-            <span class="related-video-play" aria-hidden="true"></span>
-          </button>
-        </div>
-
-        <div class="related-video-title"
-             data-th="ให้กินก๋วยเตี๋ยว ไม่ใช่ปากกู!"
-             data-en="Eat the Noodles, Not My Mouth!">
-          ให้กินก๋วยเตี๋ยว ไม่ใช่ปากกู!
-        </div>
-        <div class="related-video-source">Mandee Channel</div>
-      </div>
-
-      <!-- EPISODE 2 - HIGHLIGHT 2 -->
-      <div class="related-video">
-        <div class="related-video-frame">
-          <button
-            class="related-video-thumbnail"
-            type="button"
-            aria-label="Play Highlight EP.2 | เราเป็นแฟนกันจริงๆครับ"
-            data-video-id="5RUXLTiUjHE"
-          >
-            <img
-              src="https://img.youtube.com/vi/5RUXLTiUjHE/hqdefault.jpg"
-              alt="Highlight EP.2 | เราเป็นแฟนกันจริงๆครับ"
-              loading="lazy"
-            >
-            <span class="related-video-play" aria-hidden="true"></span>
-          </button>
-        </div>
-
-        <div class="related-video-title"
-             data-th="เราเป็นแฟนกันจริงๆครับ"
-             data-en="We're Really Together">
-          เราเป็นแฟนกันจริงๆครับ
-        </div>
-        <div class="related-video-source">Mandee Channel</div>
-      </div>
-
-      <!-- EPISODE 3 - HIGHLIGHT 1 -->
-      <div class="related-video">
-        <div class="related-video-frame">
-          <button
-            class="related-video-thumbnail"
-            type="button"
-            aria-label="Play Highlight EP.3 | พี่อยากมีที่รักในชีวิตตลอดไป"
-            data-video-id="hOr34sjPBkg"
-          >
-            <img
-              src="https://img.youtube.com/vi/hOr34sjPBkg/hqdefault.jpg"
-              alt="Highlight EP.3 | พี่อยากมีที่รักในชีวิตตลอดไป"
-              loading="lazy"
-            >
-            <span class="related-video-play" aria-hidden="true"></span>
-          </button>
-        </div>
-
-        <div class="related-video-title"
-             data-th="พี่อยากมีที่รักในชีวิตตลอดไป"
-             data-en="I Want You in My Life Forever">
-          พี่อยากมีที่รักในชีวิตตลอดไป
-        </div>
-        <div class="related-video-source">Mandee Channel</div>
-      </div>
-
-      <!-- EPISODE 3 - HIGHLIGHT 2 -->
-      <div class="related-video">
-        <div class="related-video-frame">
-          <button
-            class="related-video-thumbnail"
-            type="button"
-            aria-label="Play Highlight EP.3 | ของขวัญรับปริญญาครับ"
-            data-video-id="4VlEo9mW0lo"
-          >
-            <img
-              src="https://img.youtube.com/vi/4VlEo9mW0lo/hqdefault.jpg"
-              alt="Highlight EP.3 | ของขวัญรับปริญญาครับ"
-              loading="lazy"
-            >
-            <span class="related-video-play" aria-hidden="true"></span>
-          </button>
-        </div>
-
-        <div class="related-video-title"
-             data-th="ของขวัญรับปริญญาครับ"
-             data-en="A Graduation Gift">
-          ของขวัญรับปริญญาครับ
-        </div>
-        <div class="related-video-source">Mandee Channel</div>
-      </div>
-
     </div>
+  </div>
+
+  <!-- HIGHLIGHTS -->
+  <div class="related-group" data-related-category="highlights">
+
+    <div class="gallery-heading">
+      <h3>HIGHLIGHTS</h3>
+      <span class="gallery-count">6 VIDEOS</span>
+    </div>
+
+    <!-- EPISODE 1 -->
+    <div class="related-episode">
+
+      <div class="gallery-heading">
+        <h3>EP.1</h3>
+        <span class="gallery-count">2 VIDEOS</span>
+      </div>
+
+      <div class="related-video-grid">
+
+        <div class="related-video">
+          <div class="related-video-frame">
+            <button
+              class="related-video-thumbnail"
+              type="button"
+              aria-label="Play Highlight EP.1 | พวกพี่เค้าแปลกๆ ป่ะ?"
+              data-video-id="0i2VYPN9JGg"
+            >
+              <img
+                src="https://img.youtube.com/vi/0i2VYPN9JGg/hqdefault.jpg"
+                alt="Highlight EP.1 | พวกพี่เค้าแปลกๆ ป่ะ?"
+                loading="lazy"
+              >
+              <span class="related-video-play" aria-hidden="true"></span>
+            </button>
+          </div>
+
+          <div class="related-video-title"
+               data-th="พวกพี่เค้าแปลกๆ ป่ะ?"
+               data-en="Why Are These Guys So Weird?">
+            พวกพี่เค้าแปลกๆ ป่ะ?
+          </div>
+          <div class="related-video-source">Mandee Channel</div>
+        </div>
+
+        <div class="related-video">
+          <div class="related-video-frame">
+            <button
+              class="related-video-thumbnail"
+              type="button"
+              aria-label="Play Highlight EP.1 | อย่านะครับพี่ฟ้า เดี๋ยวมันจะไอ้นั่น!"
+              data-video-id="tHuKLwe27jU"
+            >
+              <img
+                src="https://img.youtube.com/vi/tHuKLwe27jU/hqdefault.jpg"
+                alt="Highlight EP.1 | อย่านะครับพี่ฟ้า เดี๋ยวมันจะไอ้นั่น!"
+                loading="lazy"
+              >
+              <span class="related-video-play" aria-hidden="true"></span>
+            </button>
+          </div>
+
+          <div class="related-video-title"
+               data-th="อย่านะครับพี่ฟ้า เดี๋ยวมันจะไอ้นั่น!"
+               data-en="Wait, P'Fah! Don't Do That!">
+            อย่านะครับพี่ฟ้า เดี๋ยวมันจะไอ้นั่น!
+          </div>
+          <div class="related-video-source">Mandee Channel</div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- EPISODE 2 -->
+    <div class="related-episode">
+
+      <div class="gallery-heading">
+        <h3>EP.2</h3>
+        <span class="gallery-count">2 VIDEOS</span>
+      </div>
+
+      <div class="related-video-grid">
+
+        <div class="related-video">
+          <div class="related-video-frame">
+            <button
+              class="related-video-thumbnail"
+              type="button"
+              aria-label="Play Highlight EP.2 | ให้กินก๋วยเตี๋ยว ไม่ใช่ปากกู!"
+              data-video-id="yQmW0_eWdUA"
+            >
+              <img
+                src="https://img.youtube.com/vi/yQmW0_eWdUA/hqdefault.jpg"
+                alt="Highlight EP.2 | ให้กินก๋วยเตี๋ยว ไม่ใช่ปากกู!"
+                loading="lazy"
+              >
+              <span class="related-video-play" aria-hidden="true"></span>
+            </button>
+          </div>
+
+          <div class="related-video-title"
+               data-th="ให้กินก๋วยเตี๋ยว ไม่ใช่ปากกู!"
+               data-en="Eat the Noodles, Not My Mouth!">
+            ให้กินก๋วยเตี๋ยว ไม่ใช่ปากกู!
+          </div>
+          <div class="related-video-source">Mandee Channel</div>
+        </div>
+
+        <div class="related-video">
+          <div class="related-video-frame">
+            <button
+              class="related-video-thumbnail"
+              type="button"
+              aria-label="Play Highlight EP.2 | เราเป็นแฟนกันจริงๆครับ"
+              data-video-id="5RUXLTiUjHE"
+            >
+              <img
+                src="https://img.youtube.com/vi/5RUXLTiUjHE/hqdefault.jpg"
+                alt="Highlight EP.2 | เราเป็นแฟนกันจริงๆครับ"
+                loading="lazy"
+              >
+              <span class="related-video-play" aria-hidden="true"></span>
+            </button>
+          </div>
+
+          <div class="related-video-title"
+               data-th="เราเป็นแฟนกันจริงๆครับ"
+               data-en="We're Really Together">
+            เราเป็นแฟนกันจริงๆครับ
+          </div>
+          <div class="related-video-source">Mandee Channel</div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- EPISODE 3 -->
+    <div class="related-episode">
+
+      <div class="gallery-heading">
+        <h3>EP.3</h3>
+        <span class="gallery-count">2 VIDEOS</span>
+      </div>
+
+      <div class="related-video-grid">
+
+        <div class="related-video">
+          <div class="related-video-frame">
+            <button
+              class="related-video-thumbnail"
+              type="button"
+              aria-label="Play Highlight EP.3 | พี่อยากมีที่รักในชีวิตตลอดไป"
+              data-video-id="hOr34sjPBkg"
+            >
+              <img
+                src="https://img.youtube.com/vi/hOr34sjPBkg/hqdefault.jpg"
+                alt="Highlight EP.3 | พี่อยากมีที่รักในชีวิตตลอดไป"
+                loading="lazy"
+              >
+              <span class="related-video-play" aria-hidden="true"></span>
+            </button>
+          </div>
+
+          <div class="related-video-title"
+               data-th="พี่อยากมีที่รักในชีวิตตลอดไป"
+               data-en="I Want You in My Life Forever">
+            พี่อยากมีที่รักในชีวิตตลอดไป
+          </div>
+          <div class="related-video-source">Mandee Channel</div>
+        </div>
+
+        <div class="related-video">
+          <div class="related-video-frame">
+            <button
+              class="related-video-thumbnail"
+              type="button"
+              aria-label="Play Highlight EP.3 | ของขวัญรับปริญญาครับ"
+              data-video-id="4VlEo9mW0lo"
+            >
+              <img
+                src="https://img.youtube.com/vi/4VlEo9mW0lo/hqdefault.jpg"
+                alt="Highlight EP.3 | ของขวัญรับปริญญาครับ"
+                loading="lazy"
+              >
+              <span class="related-video-play" aria-hidden="true"></span>
+            </button>
+          </div>
+
+          <div class="related-video-title"
+               data-th="ของขวัญรับปริญญาครับ"
+               data-en="A Graduation Gift">
+            ของขวัญรับปริญญาครับ
+          </div>
+          <div class="related-video-source">Mandee Channel</div>
+        </div>
+
+      </div>
+    </div>
+
   </div>
 </div>
 
@@ -1705,6 +1815,32 @@ function showTab(selectedTab) {
 
 Object.keys(tabs).forEach(tab => {
   tabs[tab].addEventListener("click",() => showTab(tab));
+});
+
+/* RELATED VIDEO FILTERS */
+const relatedFilters = document.querySelectorAll(".related-filter");
+const relatedGroups = document.querySelectorAll(".related-group");
+
+relatedFilters.forEach(button => {
+  button.addEventListener("click",() => {
+    const selectedFilter = button.dataset.filter;
+
+    relatedFilters.forEach(filterButton => {
+      const isActive = filterButton === button;
+
+      filterButton.classList.toggle("active",isActive);
+      filterButton.setAttribute("aria-pressed",String(isActive));
+    });
+
+    relatedGroups.forEach(group => {
+      const category = group.dataset.relatedCategory;
+
+      group.hidden = (
+        selectedFilter !== "all" &&
+        category !== selectedFilter
+      );
+    });
+  });
 });
 
 /* RELATED VIDEO THUMBNAIL */
