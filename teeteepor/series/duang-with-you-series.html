@@ -644,15 +644,86 @@ button { font-family:inherit; }
   overflow-wrap:anywhere;
 }
 
-/* SPECIAL CLIP THUMBNAIL */
+.media-date {
+  display:block;
+  margin-top:4px;
+  color:#718A88;
+  font-size:10px;
+}
+
+/* RELATED FILTERS */
+.related-filters {
+  display:flex;
+  align-items:center;
+  gap:9px;
+  overflow-x:auto;
+  padding:3px 1px 12px;
+  margin:0 0 25px;
+  scrollbar-width:thin;
+  scrollbar-color:#B8CECC transparent;
+  -webkit-overflow-scrolling:touch;
+}
+
+.related-filters::-webkit-scrollbar { height:4px; }
+.related-filters::-webkit-scrollbar-track { background:transparent; }
+
+.related-filters::-webkit-scrollbar-thumb {
+  background:#B8CECC;
+  border-radius:10px;
+}
+
+.related-filter {
+  flex:0 0 auto;
+  min-height:36px;
+  padding:8px 15px;
+  border:1px solid #C9DAD7;
+  border-radius:30px;
+  background:#FFFFFF;
+  color:#648987;
+  font-size:11px;
+  font-weight:500;
+  white-space:nowrap;
+  cursor:pointer;
+  transition:background .2s,color .2s,border-color .2s;
+}
+
+.related-filter:hover {
+  border-color:#648987;
+  background:#E8F0EF;
+  color:#315E60;
+}
+
+.related-filter.active {
+  border-color:#315E60;
+  background:#315E60;
+  color:#FFFFFF;
+}
+
+.related-video-grid .soundtrack-item[hidden] {
+  display:none;
+}
+
+.related-empty {
+  display:none;
+  padding:30px 15px;
+  border:1px dashed #B8CECC;
+  border-radius:12px;
+  color:#718A88;
+  font-size:13px;
+  text-align:center;
+}
+
+.related-empty.show { display:block; }
+
+/* SPECIAL CLIP TEXT THUMBNAIL */
 .special-artwork {
   display:flex;
   flex-direction:column;
   align-items:center;
   justify-content:center;
   gap:5px;
-  background:linear-gradient(135deg,#315E60,#648987);
-  color:#FFFFFF;
+  background:#E5EEEC;
+  color:#315E60;
   text-align:center;
 }
 
@@ -674,13 +745,6 @@ button { font-family:inherit; }
   font-size:10px;
   letter-spacing:2px;
   opacity:.85;
-}
-
-.media-date {
-  display:block;
-  margin-top:4px;
-  color:#718A88;
-  font-size:10px;
 }
 
 /* FOOTER */
@@ -860,6 +924,18 @@ button { font-family:inherit; }
   }
 
   .track-artist { font-size:9px; }
+
+  .related-filters {
+    gap:7px;
+    margin-right:-5%;
+    padding-right:5%;
+  }
+
+  .related-filter {
+    min-height:34px;
+    padding:7px 12px;
+    font-size:10px;
+  }
 }
 
 /* SMALL MOBILE */
@@ -1397,18 +1473,133 @@ From that day on, Duang gives it his all, ready to love Qin with his whole heart
     <p class="related-intro" data-th="รวมวิดีโอและคอนเทนต์พิเศษจากซีรีส์ด้วงกับเธอ" data-en="A collection of videos and special content related to Duang with You.">รวมวิดีโอและคอนเทนต์พิเศษจากซีรีส์ด้วงกับเธอ</p>
   </div>
 
-  <!-- REACTION -->
-  <div class="gallery-heading">
-    <div>
-      <div class="section-kicker">REACTION</div>
-      <h3>MANDEE CHANNEL</h3>
-    </div>
-    <span class="gallery-count" data-th="คลิปที่ตรวจสอบลิงก์แล้ว" data-en="VERIFIED VIDEOS">คลิปที่ตรวจสอบลิงก์แล้ว</span>
+  <!-- RELATED FILTERS -->
+  <div class="related-filters" role="group" aria-label="Filter related videos">
+
+    <button class="related-filter active" type="button" data-filter="all" aria-pressed="true" data-th="ทั้งหมด" data-en="ALL">ทั้งหมด</button>
+
+    <button class="related-filter" type="button" data-filter="pilot" aria-pressed="false">Pilot &amp; Trailer</button>
+
+    <button class="related-filter" type="button" data-filter="documentary" aria-pressed="false">Documentary</button>
+
+    <button class="related-filter" type="button" data-filter="behind" aria-pressed="false">Behind the Scenes</button>
+
+    <button class="related-filter" type="button" data-filter="reaction" aria-pressed="false">Reaction</button>
+
+    <button class="related-filter" type="button" data-filter="special" aria-pressed="false">Special Clip</button>
+
+    <button class="related-filter" type="button" data-filter="event" aria-pressed="false">Event &amp; Live</button>
+
   </div>
 
-  <div class="soundtrack-list">
+  <div class="soundtrack-list related-video-grid" id="relatedVideoGrid">
 
-    <article class="soundtrack-item">
+    <!-- PILOT & TRAILER -->
+    <article class="soundtrack-item" data-category="pilot">
+      <a class="track-card-link" href="https://www.youtube.com/watch?v=G7ExYljjGoo" target="_blank" rel="noopener noreferrer" aria-label="Watch Official Pilot Duang With You">
+        <div class="track-artwork">
+          <img src="https://img.youtube.com/vi/G7ExYljjGoo/hqdefault.jpg" alt="Official Pilot Duang With You thumbnail" loading="lazy">
+          <span class="track-play" aria-hidden="true">▶</span>
+        </div>
+        <div class="track-information">
+          <span class="track-category">PILOT</span>
+          <div class="track-title">OFFICIAL PILOT | ด้วงกับเธอ</div>
+          <div class="track-artist">Mandee Channel</div>
+        </div>
+      </a>
+    </article>
+
+    <article class="soundtrack-item" data-category="pilot">
+      <a class="track-card-link" href="https://www.youtube.com/watch?v=oyzFXVWqotQ" target="_blank" rel="noopener noreferrer" aria-label="Watch Official Trailer Duang With You">
+        <div class="track-artwork">
+          <img src="https://img.youtube.com/vi/oyzFXVWqotQ/hqdefault.jpg" alt="Official Trailer Duang With You thumbnail" loading="lazy">
+          <span class="track-play" aria-hidden="true">▶</span>
+        </div>
+        <div class="track-information">
+          <span class="track-category">OFFICIAL TRAILER</span>
+          <div class="track-title">Official Trailer | ด้วงกับเธอ</div>
+          <div class="track-artist">Mandee Channel</div>
+        </div>
+      </a>
+    </article>
+
+    <!-- DOCUMENTARY -->
+    <article class="soundtrack-item" data-category="documentary">
+      <a class="track-card-link" href="https://www.youtube.com/watch?v=Ovs7T1m_IQo" target="_blank" rel="noopener noreferrer" aria-label="Watch Documentary Diary Duang With You">
+        <div class="track-artwork">
+          <img src="https://img.youtube.com/vi/Ovs7T1m_IQo/hqdefault.jpg" alt="Documentary Diary Duang With You thumbnail" loading="lazy">
+          <span class="track-play" aria-hidden="true">▶</span>
+        </div>
+        <div class="track-information">
+          <span class="track-category">DOCUMENTARY</span>
+          <div class="track-title">Documentary : Diary ของด้วงกับเธอ</div>
+          <div class="track-artist">Mandee Channel</div>
+        </div>
+      </a>
+    </article>
+
+    <!-- BEHIND THE SCENES -->
+    <article class="soundtrack-item" data-category="behind">
+      <a class="track-card-link" href="https://www.youtube.com/watch?v=UcB4FmWnS80" target="_blank" rel="noopener noreferrer" aria-label="Watch Duang With You When We Met EP.1 Behind the Scenes">
+        <div class="track-artwork">
+          <img src="https://img.youtube.com/vi/UcB4FmWnS80/hqdefault.jpg" alt="Duang With You When We Met EP.1 Behind the Scenes thumbnail" loading="lazy">
+          <span class="track-play" aria-hidden="true">▶</span>
+        </div>
+        <div class="track-information">
+          <span class="track-category">BEHIND THE SCENES</span>
+          <div class="track-title">When We Met EP.1</div>
+          <div class="track-artist">Duang With You</div>
+        </div>
+      </a>
+    </article>
+
+    <article class="soundtrack-item" data-category="behind">
+      <a class="track-card-link" href="https://www.youtube.com/watch?v=qaSbUNdki54" target="_blank" rel="noopener noreferrer" aria-label="Watch Duang With You Busking Behind the Scenes">
+        <div class="track-artwork">
+          <img src="https://img.youtube.com/vi/qaSbUNdki54/hqdefault.jpg" alt="Duang With You Busking Behind the Scenes thumbnail" loading="lazy">
+          <span class="track-play" aria-hidden="true">▶</span>
+        </div>
+        <div class="track-information">
+          <span class="track-category">BEHIND THE SCENES</span>
+          <div class="track-title">Duang With You Series Busking</div>
+          <div class="track-artist">Behind The Scenes</div>
+        </div>
+      </a>
+    </article>
+
+    <article class="soundtrack-item" data-category="behind">
+      <a class="track-card-link" href="https://x.com/duangwithyou?s=21" target="_blank" rel="noopener noreferrer" aria-label="View official Duang With You Behind the Scenes on X">
+        <div class="track-artwork special-artwork">
+          <small>DUANG WITH YOU</small>
+          <strong>BEHIND THE SCENES</strong>
+          <span class="special-number">EP.1 – EP.12</span>
+          <span class="track-play" aria-hidden="true">↗</span>
+        </div>
+        <div class="track-information">
+          <span class="track-category">OFFICIAL X</span>
+          <div class="track-title">Behind the Scenes EP.1–EP.12</div>
+          <div class="track-artist">Official Duang With You account</div>
+        </div>
+      </a>
+    </article>
+
+    <!-- REACTION TRAILER -->
+    <article class="soundtrack-item" data-category="reaction">
+      <a class="track-card-link" href="https://www.youtube.com/watch?v=zDZCOwtR02c" target="_blank" rel="noopener noreferrer" aria-label="Watch Reaction Trailer Duang With You">
+        <div class="track-artwork">
+          <img src="https://img.youtube.com/vi/zDZCOwtR02c/hqdefault.jpg" alt="Reaction Trailer Duang With You thumbnail" loading="lazy">
+          <span class="track-play" aria-hidden="true">▶</span>
+        </div>
+        <div class="track-information">
+          <span class="track-category">REACTION TRAILER</span>
+          <div class="track-title">Reaction Trailer | ด้วงกับเธอ</div>
+          <div class="track-artist">Mandee Channel</div>
+        </div>
+      </a>
+    </article>
+
+    <!-- REACTION EP.1 -->
+    <article class="soundtrack-item" data-category="reaction">
       <a class="track-card-link" href="https://www.youtube.com/watch?v=0AmlykXVRlU" target="_blank" rel="noopener noreferrer" aria-label="Watch Duang With You Reaction EP.1">
         <div class="track-artwork">
           <img src="https://img.youtube.com/vi/0AmlykXVRlU/hqdefault.jpg" alt="Duang With You Reaction EP.1 thumbnail" loading="lazy">
@@ -1423,7 +1614,8 @@ From that day on, Duang gives it his all, ready to love Qin with his whole heart
       </a>
     </article>
 
-    <article class="soundtrack-item">
+    <!-- REACTION EP.2 -->
+    <article class="soundtrack-item" data-category="reaction">
       <a class="track-card-link" href="https://www.youtube.com/watch?v=hRlLOJ44UL0" target="_blank" rel="noopener noreferrer" aria-label="Watch Duang With You Reaction EP.2">
         <div class="track-artwork">
           <img src="https://img.youtube.com/vi/hRlLOJ44UL0/hqdefault.jpg" alt="Duang With You Reaction EP.2 thumbnail" loading="lazy">
@@ -1438,7 +1630,8 @@ From that day on, Duang gives it his all, ready to love Qin with his whole heart
       </a>
     </article>
 
-    <article class="soundtrack-item">
+    <!-- REACTION EP.3 -->
+    <article class="soundtrack-item" data-category="reaction">
       <a class="track-card-link" href="https://www.youtube.com/watch?v=aXMCp6ujRSs" target="_blank" rel="noopener noreferrer" aria-label="Watch Duang With You Reaction EP.3">
         <div class="track-artwork">
           <img src="https://img.youtube.com/vi/aXMCp6ujRSs/hqdefault.jpg" alt="Duang With You Reaction EP.3 thumbnail" loading="lazy">
@@ -1452,7 +1645,23 @@ From that day on, Duang gives it his all, ready to love Qin with his whole heart
       </a>
     </article>
 
-    <article class="soundtrack-item">
+    <!-- REACTION EP.4 -->
+    <article class="soundtrack-item" data-category="reaction">
+      <a class="track-card-link" href="https://www.youtube.com/watch?v=8qVdeV0v-o0" target="_blank" rel="noopener noreferrer" aria-label="Watch Duang With You Reaction EP.4">
+        <div class="track-artwork">
+          <img src="https://img.youtube.com/vi/8qVdeV0v-o0/hqdefault.jpg" alt="Duang With You Reaction EP.4 thumbnail" loading="lazy">
+          <span class="track-play" aria-hidden="true">▶</span>
+        </div>
+        <div class="track-information">
+          <span class="track-category">REACTION</span>
+          <div class="track-title">Duang With You Series EP.4</div>
+          <div class="track-artist">Mandee Channel</div>
+        </div>
+      </a>
+    </article>
+
+    <!-- REACTION EP.5 -->
+    <article class="soundtrack-item" data-category="reaction">
       <a class="track-card-link" href="https://www.youtube.com/watch?v=EguDTYNQVKY" target="_blank" rel="noopener noreferrer" aria-label="Watch Duang With You Reaction EP.5">
         <div class="track-artwork">
           <img src="https://img.youtube.com/vi/EguDTYNQVKY/hqdefault.jpg" alt="Duang With You Reaction EP.5 thumbnail" loading="lazy">
@@ -1467,7 +1676,8 @@ From that day on, Duang gives it his all, ready to love Qin with his whole heart
       </a>
     </article>
 
-    <article class="soundtrack-item">
+    <!-- REACTION EP.6 -->
+    <article class="soundtrack-item" data-category="reaction">
       <a class="track-card-link" href="https://www.youtube.com/watch?v=SUo9RAkzNQo" target="_blank" rel="noopener noreferrer" aria-label="Watch Duang With You Reaction EP.6">
         <div class="track-artwork">
           <img src="https://img.youtube.com/vi/SUo9RAkzNQo/hqdefault.jpg" alt="Duang With You Reaction EP.6 thumbnail" loading="lazy">
@@ -1482,7 +1692,38 @@ From that day on, Duang gives it his all, ready to love Qin with his whole heart
       </a>
     </article>
 
-    <article class="soundtrack-item">
+    <!-- REACTION EP.7 -->
+    <article class="soundtrack-item" data-category="reaction">
+      <a class="track-card-link" href="https://www.youtube.com/watch?v=RBG4eHEyLGE" target="_blank" rel="noopener noreferrer" aria-label="Watch Duang With You Reaction EP.7">
+        <div class="track-artwork">
+          <img src="https://img.youtube.com/vi/RBG4eHEyLGE/hqdefault.jpg" alt="Duang With You Reaction EP.7 thumbnail" loading="lazy">
+          <span class="track-play" aria-hidden="true">▶</span>
+        </div>
+        <div class="track-information">
+          <span class="track-category">REACTION</span>
+          <div class="track-title">Duang With You Series EP.7</div>
+          <div class="track-artist">Mandee Channel</div>
+        </div>
+      </a>
+    </article>
+
+    <!-- REACTION EP.8 -->
+    <article class="soundtrack-item" data-category="reaction">
+      <a class="track-card-link" href="https://www.youtube.com/watch?v=L0xbiJZByJs" target="_blank" rel="noopener noreferrer" aria-label="Watch Duang With You Reaction EP.8">
+        <div class="track-artwork">
+          <img src="https://img.youtube.com/vi/L0xbiJZByJs/hqdefault.jpg" alt="Duang With You Reaction EP.8 thumbnail" loading="lazy">
+          <span class="track-play" aria-hidden="true">▶</span>
+        </div>
+        <div class="track-information">
+          <span class="track-category">REACTION</span>
+          <div class="track-title">Duang With You Series EP.8</div>
+          <div class="track-artist">Mandee Channel</div>
+        </div>
+      </a>
+    </article>
+
+    <!-- REACTION EP.9 -->
+    <article class="soundtrack-item" data-category="reaction">
       <a class="track-card-link" href="https://www.youtube.com/watch?v=UZ3ZORK2p9c" target="_blank" rel="noopener noreferrer" aria-label="Watch Duang With You Reaction EP.9">
         <div class="track-artwork">
           <img src="https://img.youtube.com/vi/UZ3ZORK2p9c/hqdefault.jpg" alt="Duang With You Reaction EP.9 thumbnail" loading="lazy">
@@ -1497,7 +1738,8 @@ From that day on, Duang gives it his all, ready to love Qin with his whole heart
       </a>
     </article>
 
-    <article class="soundtrack-item">
+    <!-- REACTION EP.10 -->
+    <article class="soundtrack-item" data-category="reaction">
       <a class="track-card-link" href="https://www.youtube.com/watch?v=w3h2GsZ_8wE" target="_blank" rel="noopener noreferrer" aria-label="Watch Duang With You Reaction EP.10">
         <div class="track-artwork">
           <img src="https://img.youtube.com/vi/w3h2GsZ_8wE/hqdefault.jpg" alt="Duang With You Reaction EP.10 thumbnail" loading="lazy">
@@ -1512,7 +1754,8 @@ From that day on, Duang gives it his all, ready to love Qin with his whole heart
       </a>
     </article>
 
-    <article class="soundtrack-item">
+    <!-- REACTION EP.11 -->
+    <article class="soundtrack-item" data-category="reaction">
       <a class="track-card-link" href="https://www.youtube.com/watch?v=8gfjh0ts07s" target="_blank" rel="noopener noreferrer" aria-label="Watch Duang With You Reaction EP.11">
         <div class="track-artwork">
           <img src="https://img.youtube.com/vi/8gfjh0ts07s/hqdefault.jpg" alt="Duang With You Reaction EP.11 thumbnail" loading="lazy">
@@ -1527,7 +1770,8 @@ From that day on, Duang gives it his all, ready to love Qin with his whole heart
       </a>
     </article>
 
-    <article class="soundtrack-item">
+    <!-- REACTION EP.12 -->
+    <article class="soundtrack-item" data-category="reaction">
       <a class="track-card-link" href="https://www.youtube.com/watch?v=ln_5EqI2Ors" target="_blank" rel="noopener noreferrer" aria-label="Watch Duang With You Reaction EP.12">
         <div class="track-artwork">
           <img src="https://img.youtube.com/vi/ln_5EqI2Ors/hqdefault.jpg" alt="Duang With You Reaction EP.12 thumbnail" loading="lazy">
@@ -1542,20 +1786,8 @@ From that day on, Duang gives it his all, ready to love Qin with his whole heart
       </a>
     </article>
 
-  </div>
-
-  <!-- SPECIAL CLIPS -->
-  <div class="gallery-heading">
-    <div>
-      <div class="section-kicker">SPECIAL CLIPS</div>
-      <h3>DUANG WITH YOU</h3>
-    </div>
-    <span class="gallery-count" data-th="12 คลิป" data-en="12 CLIPS">12 คลิป</span>
-  </div>
-
-  <div class="soundtrack-list">
-
-    <article class="soundtrack-item">
+    <!-- SPECIAL CLIPS -->
+    <article class="soundtrack-item" data-category="special">
       <a class="track-card-link" href="https://www.iq.com/play/duang-with-you-uncut-29biquavcn4?lang=en_us" target="_blank" rel="noopener noreferrer" aria-label="Watch Special Clip 1 on iQIYI">
         <div class="track-artwork special-artwork">
           <small>DUANG WITH YOU</small><strong>SPECIAL CLIP</strong><span class="special-number">01</span>
@@ -1569,7 +1801,7 @@ From that day on, Duang gives it his all, ready to love Qin with his whole heart
       </a>
     </article>
 
-    <article class="soundtrack-item">
+    <article class="soundtrack-item" data-category="special">
       <a class="track-card-link" href="https://www.iq.com/short/duang-with-you-uncut-xq12pg5iv4?lang=en_us" target="_blank" rel="noopener noreferrer" aria-label="Watch Special Clip 2 on iQIYI">
         <div class="track-artwork special-artwork">
           <small>DUANG WITH YOU</small><strong>SPECIAL CLIP</strong><span class="special-number">02</span>
@@ -1583,7 +1815,7 @@ From that day on, Duang gives it his all, ready to love Qin with his whole heart
       </a>
     </article>
 
-    <article class="soundtrack-item">
+    <article class="soundtrack-item" data-category="special">
       <a class="track-card-link" href="https://www.iq.com/play/duang-with-you-uncut-zehwzsrv50?lang=en_us" target="_blank" rel="noopener noreferrer" aria-label="Watch Special Clip 3 on iQIYI">
         <div class="track-artwork special-artwork">
           <small>DUANG WITH YOU</small><strong>SPECIAL CLIP</strong><span class="special-number">03</span>
@@ -1597,7 +1829,7 @@ From that day on, Duang gives it his all, ready to love Qin with his whole heart
       </a>
     </article>
 
-    <article class="soundtrack-item">
+    <article class="soundtrack-item" data-category="special">
       <a class="track-card-link" href="https://www.iq.com/short/1apewfn0aac?lang=th_th" target="_blank" rel="noopener noreferrer" aria-label="Watch Special Clip 4 on iQIYI">
         <div class="track-artwork special-artwork">
           <small>DUANG WITH YOU</small><strong>SPECIAL CLIP</strong><span class="special-number">04</span>
@@ -1611,7 +1843,7 @@ From that day on, Duang gives it his all, ready to love Qin with his whole heart
       </a>
     </article>
 
-    <article class="soundtrack-item">
+    <article class="soundtrack-item" data-category="special">
       <a class="track-card-link" href="https://www.iq.com/short/ด้วงกับเธอ-uto6tcd04w?lang=th_th" target="_blank" rel="noopener noreferrer" aria-label="Watch Special Clip 5 on iQIYI">
         <div class="track-artwork special-artwork">
           <small>DUANG WITH YOU</small><strong>SPECIAL CLIP</strong><span class="special-number">05</span>
@@ -1625,7 +1857,7 @@ From that day on, Duang gives it his all, ready to love Qin with his whole heart
       </a>
     </article>
 
-    <article class="soundtrack-item">
+    <article class="soundtrack-item" data-category="special">
       <a class="track-card-link" href="https://www.iq.com/play/duang-with-you-uncut-2g7155ltyds?lang=en_us" target="_blank" rel="noopener noreferrer" aria-label="Watch Special Clip 6 on iQIYI">
         <div class="track-artwork special-artwork">
           <small>DUANG WITH YOU</small><strong>SPECIAL CLIP</strong><span class="special-number">06</span>
@@ -1639,7 +1871,7 @@ From that day on, Duang gives it his all, ready to love Qin with his whole heart
       </a>
     </article>
 
-    <article class="soundtrack-item">
+    <article class="soundtrack-item" data-category="special">
       <a class="track-card-link" href="https://www.iq.com/play/duang-with-you-uncut-2bnly36058o?lang=en_us" target="_blank" rel="noopener noreferrer" aria-label="Watch Special Clip 7 on iQIYI">
         <div class="track-artwork special-artwork">
           <small>DUANG WITH YOU</small><strong>SPECIAL CLIP</strong><span class="special-number">07</span>
@@ -1653,7 +1885,7 @@ From that day on, Duang gives it his all, ready to love Qin with his whole heart
       </a>
     </article>
 
-    <article class="soundtrack-item">
+    <article class="soundtrack-item" data-category="special">
       <a class="track-card-link" href="https://www.iq.com/play/duang-with-you-uncut-l7aamq8o94?lang=en_us" target="_blank" rel="noopener noreferrer" aria-label="Watch Special Clip 8 on iQIYI">
         <div class="track-artwork special-artwork">
           <small>DUANG WITH YOU</small><strong>SPECIAL CLIP</strong><span class="special-number">08</span>
@@ -1667,7 +1899,7 @@ From that day on, Duang gives it his all, ready to love Qin with his whole heart
       </a>
     </article>
 
-    <article class="soundtrack-item">
+    <article class="soundtrack-item" data-category="special">
       <a class="track-card-link" href="https://www.iq.com/play/duang-with-you-uncut-boa1qa63i0?lang=en_us" target="_blank" rel="noopener noreferrer" aria-label="Watch Special Clip 9 on iQIYI">
         <div class="track-artwork special-artwork">
           <small>DUANG WITH YOU</small><strong>SPECIAL CLIP</strong><span class="special-number">09</span>
@@ -1681,7 +1913,7 @@ From that day on, Duang gives it his all, ready to love Qin with his whole heart
       </a>
     </article>
 
-    <article class="soundtrack-item">
+    <article class="soundtrack-item" data-category="special">
       <a class="track-card-link" href="https://www.iq.com/play/duang-with-you-uncut-1l3xhdhjrww?lang=en_us" target="_blank" rel="noopener noreferrer" aria-label="Watch Special Clip 10 on iQIYI">
         <div class="track-artwork special-artwork">
           <small>DUANG WITH YOU</small><strong>SPECIAL CLIP</strong><span class="special-number">10</span>
@@ -1695,7 +1927,7 @@ From that day on, Duang gives it his all, ready to love Qin with his whole heart
       </a>
     </article>
 
-    <article class="soundtrack-item">
+    <article class="soundtrack-item" data-category="special">
       <a class="track-card-link" href="https://www.iq.com/play/duang-with-you-uncut-yuasngybl4?lang=en_us" target="_blank" rel="noopener noreferrer" aria-label="Watch Special Clip 11 on iQIYI">
         <div class="track-artwork special-artwork">
           <small>DUANG WITH YOU</small><strong>SPECIAL CLIP</strong><span class="special-number">11</span>
@@ -1709,7 +1941,7 @@ From that day on, Duang gives it his all, ready to love Qin with his whole heart
       </a>
     </article>
 
-    <article class="soundtrack-item">
+    <article class="soundtrack-item" data-category="special">
       <a class="track-card-link" href="https://www.iq.com/play/duang-with-you-uncut-1rshytluhj8?lang=en_us" target="_blank" rel="noopener noreferrer" aria-label="Watch Special Clip 12 on iQIYI">
         <div class="track-artwork special-artwork">
           <small>DUANG WITH YOU</small><strong>SPECIAL CLIP</strong><span class="special-number">12</span>
@@ -1723,7 +1955,24 @@ From that day on, Duang gives it his all, ready to love Qin with his whole heart
       </a>
     </article>
 
+    <!-- EVENT & LIVE -->
+    <article class="soundtrack-item" data-category="event">
+      <a class="track-card-link" href="https://www.youtube.com/watch?v=2hiqV65Oad0" target="_blank" rel="noopener noreferrer" aria-label="Watch Duang With You When We Met Press Conference">
+        <div class="track-artwork">
+          <img src="https://img.youtube.com/vi/2hiqV65Oad0/hqdefault.jpg" alt="Duang With You When We Met Press Conference thumbnail" loading="lazy">
+          <span class="track-play" aria-hidden="true">▶</span>
+        </div>
+        <div class="track-information">
+          <span class="track-category">EVENT &amp; LIVE</span>
+          <div class="track-title">LIVE! Duang With You - When WE Met Press Conference</div>
+          <div class="track-artist">Mandee Channel</div>
+        </div>
+      </a>
+    </article>
+
   </div>
+
+  <p class="related-empty" id="relatedEmpty" data-th="ยังไม่มีวิดีโอในหมวดนี้" data-en="No videos in this category yet.">ยังไม่มีวิดีโอในหมวดนี้</p>
 
 </div>
 
@@ -1831,6 +2080,37 @@ function showTab(selectedTab) {
 
 Object.keys(tabs).forEach(tab => {
   tabs[tab].addEventListener("click",() => showTab(tab));
+});
+
+/* RELATED VIDEO FILTERS */
+const relatedFilters = document.querySelectorAll(".related-filter");
+const relatedVideos = document.querySelectorAll("#relatedVideoGrid .soundtrack-item");
+const relatedEmpty = document.getElementById("relatedEmpty");
+
+relatedFilters.forEach(button => {
+  button.addEventListener("click",() => {
+    const selectedCategory = button.dataset.filter;
+    let visibleCount = 0;
+
+    relatedFilters.forEach(filterButton => {
+      const isActive = filterButton === button;
+
+      filterButton.classList.toggle("active",isActive);
+      filterButton.setAttribute("aria-pressed",String(isActive));
+    });
+
+    relatedVideos.forEach(video => {
+      const shouldShow =
+        selectedCategory === "all" ||
+        video.dataset.category === selectedCategory;
+
+      video.hidden = !shouldShow;
+
+      if (shouldShow) visibleCount++;
+    });
+
+    relatedEmpty.classList.toggle("show",visibleCount === 0);
+  });
 });
 </script>
 
