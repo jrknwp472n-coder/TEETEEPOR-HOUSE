@@ -424,7 +424,7 @@ button { font-family:inherit; }
   top:76px;
   z-index:50;
   display:grid;
-  grid-template-columns:repeat(4,minmax(0,1fr));
+  grid-template-columns:repeat(3,minmax(0,1fr));
   background:#FFFFFF;
   border-bottom:1px solid #DCE8F0;
 }
@@ -1153,8 +1153,6 @@ button { font-family:inherit; }
 
   <button class="tab-button" id="castTab" type="button" aria-selected="false" aria-controls="castPanel" data-th="นักแสดง" data-en="Cast">นักแสดง</button>
 
-  <button class="tab-button" id="soundtrackTab" type="button" aria-selected="false" aria-controls="soundtrackPanel" data-th="เพลงประกอบ" data-en="Soundtrack">เพลงประกอบ</button>
-
   <button class="tab-button" id="relatedTab" type="button" aria-selected="false" aria-controls="relatedPanel" data-th="ที่เกี่ยวข้อง" data-en="Related">ที่เกี่ยวข้อง</button>
 
 </nav>
@@ -1302,19 +1300,6 @@ button { font-family:inherit; }
   </div>
 </div>
 
-<!-- SOUNDTRACK -->
-<div class="content-panel" id="soundtrackPanel" hidden>
-
-  <div class="related-heading">
-    <div class="section-kicker">SOUNDTRACK</div>
-    <h2 class="section-title" data-th="เพลงประกอบซีรีส์" data-en="Series Soundtrack">เพลงประกอบซีรีส์</h2>
-    <p class="related-intro" data-th="รวมเพลงประกอบและบทเพลงจาก Your Sky of Us" data-en="Songs and soundtrack from Your Sky of Us.">รวมเพลงประกอบและบทเพลงจาก Your Sky of Us</p>
-  </div>
-
-  <div class="related-empty show" data-th="ยังไม่มีข้อมูลเพลงประกอบ" data-en="No soundtrack information available yet.">ยังไม่มีข้อมูลเพลงประกอบ</div>
-
-</div>
-
 <!-- RELATED -->
 <div class="content-panel" id="relatedPanel" hidden>
 
@@ -1348,14 +1333,12 @@ const menuPanel = document.getElementById("menuPanel");
 const tabs = {
   overview:document.getElementById("overviewTab"),
   cast:document.getElementById("castTab"),
-  soundtrack:document.getElementById("soundtrackTab"),
   related:document.getElementById("relatedTab")
 };
 
 const panels = {
   overview:document.getElementById("overviewPanel"),
   cast:document.getElementById("castPanel"),
-  soundtrack:document.getElementById("soundtrackPanel"),
   related:document.getElementById("relatedPanel")
 };
 
