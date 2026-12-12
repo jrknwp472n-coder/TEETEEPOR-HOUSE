@@ -1,25 +1,27 @@
-
 <!DOCTYPE html>
 <html lang="th">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#faf9f7">
-<title>TEETEEPOR HOUSE | SERIES</title>
-
+<meta name="theme-color" content="#DCEAF3">
+<meta name="description" content="เรื่องราวต่อเนื่องจากกี่หมื่นฟ้า เมื่อหมื่นฟ้าตั้งใจจะเซอร์ไพรส์วันเกิดที่รัก แต่เรื่องราวไม่คาดคิดก็เกิดขึ้น">
+<meta property="og:description" content="เรื่องราวต่อเนื่องจากกี่หมื่นฟ้า เมื่อหมื่นฟ้าตั้งใจจะเซอร์ไพรส์วันเกิดที่รัก แต่เรื่องราวไม่คาดคิดก็เกิดขึ้น">
+<title>TEETEEPOR HOUSE | Your Sky of Us</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
 
 <style>
 :root {
-  --paper:#faf9f7;
-  --white:#fff;
-  --ink:#292735;
-  --muted:#777482;
-  --line:#e9e6e9;
-  --purple:#C9B8E8;
-  --blue:#AFC4E8;
+  --paper:#F4F8FB;
+  --white:#FFFFFF;
+  --ink:#426E91;
+  --muted:#75899A;
+  --line:#DCE8F0;
+  --forest:#426E91;
+  --olive:#6F9FC2;
+  --gold:#E8DDBB;
+  --denim:#527B9B;
 }
 
 * {
@@ -28,6 +30,8 @@
   padding:0;
 }
 
+html { scroll-behavior:smooth; }
+
 body {
   font-family:'IBM Plex Sans Thai',sans-serif;
   color:var(--ink);
@@ -35,23 +39,22 @@ body {
   line-height:1.7;
 }
 
-a {
-  color:inherit;
-  text-decoration:none;
-}
+a { color:inherit; text-decoration:none; }
+button { font-family:inherit; }
 
+/* HEADER */
 .site-header {
   position:sticky;
   top:0;
-  z-index:10;
-  background:rgba(250,249,247,.97);
+  z-index:100;
+  background:#FAF9F7;
   backdrop-filter:blur(14px);
-  border-bottom:1px solid var(--line);
+  border-bottom:1px solid #DCE8F0;
 }
 
 .header-inner {
-  width:min(1180px,90%);
-  min-height:72px;
+  width:min(1280px,92%);
+  min-height:76px;
   margin:auto;
   display:flex;
   align-items:center;
@@ -62,222 +65,729 @@ a {
   font-size:17px;
   font-weight:600;
   letter-spacing:2px;
+  color:#292735;
+  white-space:nowrap;
 }
 
-.logo span {
-  color:#9688b5;
+.logo span { color:#9688b5; }
+
+.header-actions {
+  display:flex;
+  align-items:center;
+  gap:10px;
 }
 
 .language-btn {
-  min-width:45px;
-  min-height:39px;
-  padding:6px 13px;
-  border:1px solid var(--line);
+  min-width:42px;
+  height:42px;
+  padding:0 12px;
+  border:1px solid #C8DCEB;
   border-radius:30px;
   background:#fff;
-  color:var(--ink);
+  color:var(--forest);
+  font-size:12px;
   cursor:pointer;
 }
 
+.menu-toggle {
+  width:42px;
+  height:42px;
+  border:1px solid #C8DCEB;
+  border-radius:50%;
+  background:#fff;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  gap:5px;
+  cursor:pointer;
+}
+
+.menu-toggle span {
+  display:block;
+  width:17px;
+  height:1.5px;
+  background:var(--forest);
+  border-radius:5px;
+  transition:.25s;
+}
+
+.menu-toggle.active span:nth-child(1) {
+  transform:translateY(6.5px) rotate(45deg);
+}
+
+.menu-toggle.active span:nth-child(2) { opacity:0; }
+
+.menu-toggle.active span:nth-child(3) {
+  transform:translateY(-6.5px) rotate(-45deg);
+}
+
+.menu-panel {
+  position:absolute;
+  top:calc(100% + 10px);
+  right:4%;
+  width:min(260px,88vw);
+  padding:12px;
+  background:#fff;
+  border:1px solid #DCE8F0;
+  border-radius:15px;
+  box-shadow:0 12px 35px rgba(49,94,96,.13);
+  display:none;
+}
+
+.menu-panel.open { display:block; }
+
+.menu-panel a {
+  display:block;
+  padding:11px 13px;
+  border-radius:9px;
+  color:var(--forest);
+  font-size:12px;
+  letter-spacing:1px;
+  transition:.2s;
+}
+
+.menu-panel a:hover { background:#EDF4F8; }
+
+/* BACK LINK */
 .back-area {
   width:min(1180px,90%);
-  margin:auto;
-  padding:24px 0 0;
+  margin:0 auto;
+  padding:20px 0 16px;
+  background:var(--paper);
 }
 
 .back-btn {
+  position:relative;
+  left:-10px;
   display:inline-flex;
   align-items:center;
   gap:9px;
   padding:8px 16px;
-  border:1px solid #D8D2E0;
+  border:1px solid #B8D0E1;
   border-radius:30px;
-  background:#EEEAF3;
-  color:#655D70;
+  background:#E4EFF6;
+  color:#426E91;
   font-size:11px;
   letter-spacing:1px;
   transition:.2s;
 }
 
 .back-btn:hover {
-  background:#E4DEEC;
+  background:#D6E7F2;
   transform:translateX(-3px);
 }
 
-.detail-hero {
-  padding:55px 0 75px;
-  background:
-    radial-gradient(ellipse at 12% 12%,rgba(201,184,232,.34),transparent 43%),
-    radial-gradient(ellipse at 88% 78%,rgba(175,196,232,.36),transparent 45%),
-    linear-gradient(135deg,#f3eef8,#f7f5f9 48%,#edf2f9);
-}
-
-.detail-inner {
-  width:min(1050px,90%);
-  margin:auto;
-  display:grid;
-  grid-template-columns:minmax(0,340px) minmax(0,1fr);
-  align-items:center;
-  gap:65px;
-}
-
-.poster-wrap {
-  padding:0 12px 12px 0;
-  position:relative;
-}
-
-.poster-wrap::after {
-  content:"";
-  position:absolute;
-  inset:15px 0 0 15px;
-  border:1px solid #c8bddb;
-  border-radius:18px;
-}
-
-.poster {
-  position:relative;
-  z-index:1;
+/* POSTER BANNER */
+.poster-banner {
   width:100%;
-  aspect-ratio:3/4;
-  object-fit:cover;
-  border-radius:17px;
-  background:#eeeaf2;
-  box-shadow:0 12px 35px rgba(48,45,58,.10);
+  position:relative;
+  overflow:hidden;
+  background:var(--forest);
 }
 
-.detail-copy {
-  min-width:0;
+.poster-banner img {
+  display:block;
+  width:100%;
+  height:auto;
+  object-fit:contain;
+  object-position:center;
 }
 
-.eyebrow {
-  color:#9688b5;
-  font-size:10px;
-  letter-spacing:3px;
-  text-transform:uppercase;
+/* SERIES INFORMATION */
+.series-info {
+  background:var(--forest);
+  color:var(--white);
+  padding:25px 0 30px;
 }
 
-.detail-title-th {
-  margin-top:12px;
-  font-size:clamp(25px,4vw,36px);
-  font-weight:500;
-  line-height:1.4;
+.series-info-inner {
+  width:min(1180px,88%);
+  margin:auto;
 }
 
-.detail-title-en {
-  margin-top:4px;
-  font-family:'Playfair Display',serif;
-  font-size:clamp(29px,4vw,43px);
-  font-weight:500;
-  line-height:1.2;
-}
-
-.title-divider {
-  width:90px;
-  height:1px;
-  margin:22px 0;
-  background:linear-gradient(90deg,var(--purple),var(--blue));
+.series-meta {
+  display:flex;
+  align-items:center;
+  gap:12px;
+  margin-bottom:10px;
+  flex-wrap:wrap;
 }
 
 .status {
   display:inline-block;
-  padding:6px 13px;
-  border-radius:30px;
-  background:#eeeaf3;
-  color:#77688e;
-  font-size:11px;
+  padding:4px 12px;
+  border-radius:5px;
+  background:var(--gold);
+  color:var(--forest);
+  font-size:10px;
+  font-weight:600;
+  letter-spacing:.8px;
+}
+
+.series-category {
+  color:#D2E1EA;
+  font-size:12px;
+}
+
+.detail-title-en {
+  font-family:'Playfair Display',serif;
+  font-size:clamp(29px,4vw,43px);
+  font-weight:600;
+  line-height:1.2;
+  color:#FFFFFF;
+  letter-spacing:.3px;
+}
+
+.detail-title-en .highlight { color:#E8DDBB; }
+
+.detail-title-th {
+  margin-top:5px;
+  font-size:clamp(21px,3vw,29px);
+  font-weight:500;
+  line-height:1.5;
+  color:#FFFFFF;
 }
 
 .detail-description {
-  margin-top:22px;
-  color:var(--muted);
+  margin-top:12px;
+  color:#D2E1EA;
   font-size:13px;
-  line-height:2;
+  line-height:1.9;
+  max-width:760px;
 }
 
-.info-section {
-  padding:65px 0 85px;
+/* WATCH SERIES BUTTON */
+.watch-area {
+  display:flex;
+  justify-content:flex-start;
+  align-items:center;
+  margin-top:22px;
+}
+
+.watch-link {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:10px;
+  min-height:43px;
+  padding:10px 25px;
+  border:1px solid var(--gold);
+  border-radius:30px;
+  color:var(--gold);
+  font-size:11px;
+  font-weight:600;
+  letter-spacing:1.5px;
+  transition:background .25s,color .25s,transform .25s;
+}
+
+.watch-link:hover {
+  background:var(--gold);
+  color:var(--forest);
+  transform:translateY(-2px);
+}
+
+/* STREAMING PLATFORMS */
+.streaming-links {
+  display:flex;
+  align-items:flex-start;
+  flex-wrap:wrap;
+  gap:22px;
+  margin-top:22px;
+}
+
+.streaming-link {
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:flex-start;
+  gap:7px;
+  min-width:66px;
+  padding:0;
+  border:0;
+  background:transparent;
+  color:#FFFFFF;
+  font-size:11px;
+  font-weight:500;
+  text-align:center;
+  transition:transform .2s;
+}
+
+.streaming-link:hover { transform:translateY(-3px); }
+
+.streaming-icon {
+  width:48px;
+  height:48px;
+  flex:0 0 48px;
+  padding:0;
+  border:0;
+  border-radius:50%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  overflow:hidden;
+  background:transparent;
+  box-shadow:none;
+  transition:transform .2s;
+}
+
+.streaming-link:hover .streaming-icon {
+  transform:scale(1.06);
+  box-shadow:none;
+}
+
+.streaming-icon img {
+  display:block;
+  width:100%;
+  height:100%;
+  padding:0;
+  border:0;
+  border-radius:50%;
+  object-fit:cover;
+}
+
+.streaming-icon img.netflix-icon-image {
+  width:100%;
+  height:100%;
+  max-width:none;
+  max-height:none;
+  object-fit:cover;
+  transform:scale(1.16);
+}
+
+/* X APP ICON */
+.streaming-icon.x-icon {
+  background:#000000;
+}
+
+.x-logo {
+  display:block;
+  width:24px;
+  height:24px;
+  fill:#FFFFFF;
+}
+
+.streaming-name {
+  white-space:nowrap;
+  line-height:1.5;
+}
+
+/* OFFICIAL X ACCOUNT */
+.social-section {
+  margin-top:25px;
+  padding:22px 28px;
+  border:1px solid #DCE8F0;
+  border-radius:14px;
+  background:#FFFFFF;
+}
+
+.social-title {
+  color:var(--forest);
+  font-size:15px;
+  font-weight:500;
+  margin-bottom:12px;
+}
+
+.social-link {
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+  color:var(--forest);
+  font-size:13px;
+  font-weight:600;
+  transition:color .2s;
+}
+
+.social-link:hover {
+  color:var(--olive);
+}
+
+.social-link .x-logo {
+  width:19px;
+  height:19px;
+  display:block;
+  flex:0 0 19px;
+  fill:currentColor;
+}
+
+.social-description {
+  margin-top:8px;
+  color:#75899A;
+  font-size:12px;
+  line-height:1.8;
+}
+
+/* NAVIGATION TABS */
+.content-tabs {
+  position:sticky;
+  top:76px;
+  z-index:50;
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  background:#FFFFFF;
+  border-bottom:1px solid #DCE8F0;
+}
+
+.tab-button {
+  position:relative;
+  min-width:0;
+  min-height:62px;
+  padding:12px 10px;
+  border:0;
+  border-bottom:4px solid transparent;
+  background:#FFFFFF;
+  color:#777482;
+  font-size:13px;
+  font-weight:400;
+  cursor:pointer;
+  transition:.2s;
+}
+
+.tab-button:hover {
+  background:#F8FAF9;
+  color:var(--forest);
+}
+
+.tab-button.active {
+  color:var(--forest);
+  font-weight:600;
+  border-bottom-color:var(--olive);
+}
+
+/* MAIN CONTENT */
+.content-section {
+  background:var(--paper);
+  min-height:450px;
+  padding:45px 0 75px;
 }
 
 .container {
-  width:min(900px,90%);
+  width:min(1180px,90%);
   margin:auto;
 }
 
-.section-heading {
-  text-align:center;
-  margin-bottom:35px;
-}
+.content-panel[hidden] { display:none; }
 
 .section-kicker {
-  color:#9b91a8;
-  font-size:10px;
-  letter-spacing:3px;
+  color:var(--olive);
+  font-size:11px;
+  font-weight:600;
+  letter-spacing:2.5px;
+  text-transform:uppercase;
 }
 
-.section-heading h2 {
+.section-title {
   margin-top:5px;
-  font-family:'Playfair Display',serif;
-  font-size:29px;
+  margin-bottom:22px;
+  color:var(--forest);
+  font-size:23px;
   font-weight:500;
 }
 
+/* SYNOPSIS */
+.synopsis-text {
+  color:#506B81;
+  font-size:clamp(13px,1.15vw,14px);
+  line-height:2;
+  overflow-wrap:break-word;
+  word-break:normal;
+  white-space:pre-line;
+}
+
+.work-information { margin-top:42px; }
+
 .info-card {
-  padding:28px;
-  border:1px solid var(--line);
-  border-radius:15px;
-  background:#fff;
+  padding:24px 28px;
+  border:1px solid #DCE8F0;
+  border-radius:14px;
+  background:#FFFFFF;
 }
 
 .info-row {
   display:grid;
   grid-template-columns:155px minmax(0,1fr);
   gap:20px;
-  padding:15px 0;
-  border-bottom:1px solid #f0edf1;
+  padding:14px 0;
+  border-bottom:1px solid #E5EEF5;
 }
 
-.info-row:last-child {
-  border-bottom:0;
-}
+.info-row:last-child { border-bottom:0; }
 
 .info-label {
-  color:#958b9e;
+  color:var(--olive);
   font-size:12px;
 }
 
 .info-value {
-  color:var(--ink);
+  color:var(--forest);
   font-size:13px;
 }
 
+/* CAST & CHARACTERS */
+.cast-heading { margin-bottom:24px; }
+
 .cast-list {
-  display:grid;
-  grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:14px;
-  margin-top:22px;
+  display:flex;
+  align-items:stretch;
+  gap:16px;
+  overflow-x:auto;
+  overflow-y:hidden;
+  padding:4px 2px 16px;
+  scroll-behavior:smooth;
+  scroll-snap-type:x mandatory;
+  -webkit-overflow-scrolling:touch;
+  scrollbar-width:thin;
+  scrollbar-color:#B8D0E1 transparent;
+}
+
+.cast-list::-webkit-scrollbar { height:6px; }
+.cast-list::-webkit-scrollbar-track { background:transparent; }
+
+.cast-list::-webkit-scrollbar-thumb {
+  background:#B8D0E1;
+  border-radius:10px;
 }
 
 .cast-card {
-  padding:20px;
-  border:1px solid var(--line);
-  border-radius:13px;
-  background:#fff;
+  flex:0 0 190px;
+  min-width:190px;
+  min-height:215px;
+  padding:20px 13px 18px;
+  border:1px solid #DCE8F0;
+  border-radius:18px;
+  background:#FFFFFF;
+  text-align:center;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:flex-start;
+  scroll-snap-align:start;
+  transition:transform .25s,box-shadow .25s;
+}
+
+.cast-card:hover {
+  transform:translateY(-4px);
+  box-shadow:0 10px 25px rgba(49,94,96,.08);
+}
+
+.cast-avatar {
+  width:96px;
+  height:96px;
+  flex:0 0 auto;
+  margin:0 auto 13px;
+  border-radius:50%;
+  background:#E4EFF6;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  color:var(--olive);
+  font-family:'Playfair Display',serif;
+  font-size:12px;
+  letter-spacing:1px;
 }
 
 .cast-name {
-  font-size:14px;
-  font-weight:500;
+  color:var(--forest);
+  font-size:13px;
+  font-weight:600;
+  line-height:1.7;
+  overflow-wrap:anywhere;
 }
 
 .cast-role {
   margin-top:5px;
-  color:var(--muted);
-  font-size:12px;
+  color:#75899A;
+  font-size:11px;
+  line-height:1.7;
 }
 
+/* MEDIA GALLERY */
+.related-heading { margin-bottom:25px; }
+
+.related-intro {
+  margin-top:-10px;
+  margin-bottom:25px;
+  color:#75899A;
+  font-size:13px;
+  line-height:1.9;
+}
+
+.gallery-heading {
+  display:flex;
+  align-items:flex-end;
+  justify-content:space-between;
+  gap:15px;
+  margin:30px 0 18px;
+}
+
+.gallery-heading h3 {
+  color:var(--forest);
+  font-size:16px;
+  font-weight:600;
+}
+
+.gallery-count {
+  color:var(--muted);
+  font-size:11px;
+  white-space:nowrap;
+}
+
+.soundtrack-list {
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:22px 16px;
+}
+
+.soundtrack-item {
+  min-width:0;
+  display:flex;
+  flex-direction:column;
+  align-items:stretch;
+}
+
+.track-card-link {
+  display:block;
+  min-width:0;
+  color:inherit;
+}
+
+.track-artwork {
+  position:relative;
+  width:100%;
+  aspect-ratio:16 / 9;
+  overflow:hidden;
+  border-radius:9px;
+  background:#E4EFF6;
+  isolation:isolate;
+}
+
+.track-artwork img {
+  display:block;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  object-position:center;
+  transition:transform .35s ease;
+}
+
+.track-card-link:hover .track-artwork img {
+  transform:scale(1.045);
+}
+
+/* PLAY BUTTON REMOVED */
+.track-play {
+  display:none;
+}
+
+.track-information {
+  min-width:0;
+  padding:10px 1px 0;
+}
+
+.track-category {
+  display:inline-block;
+  margin-bottom:6px;
+  padding:3px 8px;
+  border-radius:3px;
+  background:#E4EFF6;
+  color:#527B9B;
+  font-size:8px;
+  font-weight:600;
+  letter-spacing:1.1px;
+  line-height:1.5;
+}
+
+.track-title {
+  color:var(--forest);
+  font-size:13px;
+  font-weight:600;
+  line-height:1.6;
+  overflow-wrap:anywhere;
+}
+
+.track-artist {
+  margin-top:3px;
+  color:#75899A;
+  font-size:10px;
+  line-height:1.6;
+  overflow-wrap:anywhere;
+}
+
+.media-date {
+  display:block;
+  margin-top:4px;
+  color:#75899A;
+  font-size:10px;
+}
+
+/* RELATED FILTERS */
+.related-filters {
+  display:flex;
+  align-items:center;
+  gap:9px;
+  overflow-x:auto;
+  padding:3px 1px 12px;
+  margin:0 0 25px;
+  scrollbar-width:thin;
+  scrollbar-color:#B8D0E1 transparent;
+  -webkit-overflow-scrolling:touch;
+}
+
+.related-filters::-webkit-scrollbar { height:4px; }
+.related-filters::-webkit-scrollbar-track { background:transparent; }
+
+.related-filters::-webkit-scrollbar-thumb {
+  background:#B8D0E1;
+  border-radius:10px;
+}
+
+.related-filter {
+  flex:0 0 auto;
+  min-height:36px;
+  padding:8px 15px;
+  border:1px solid #C8DCEB;
+  border-radius:30px;
+  background:#FFFFFF;
+  color:#6F9FC2;
+  font-size:11px;
+  font-weight:500;
+  white-space:nowrap;
+  cursor:pointer;
+  transition:background .2s,color .2s,border-color .2s;
+}
+
+.related-filter:hover {
+  border-color:#6F9FC2;
+  background:#EDF4F8;
+  color:#426E91;
+}
+
+.related-filter.active {
+  border-color:#426E91;
+  background:#426E91;
+  color:#FFFFFF;
+}
+
+.related-video-grid .soundtrack-item[hidden] {
+  display:none;
+}
+
+.related-empty {
+  display:none;
+  padding:30px 15px;
+  border:1px dashed #B8D0E1;
+  border-radius:12px;
+  color:#75899A;
+  font-size:13px;
+  text-align:center;
+}
+
+.related-empty.show { display:block; }
+
+/* FOOTER */
 .footer {
   padding:35px 0 22px;
-  background:#eeeaf3;
+  background:var(--forest);
   text-align:center;
 }
 
@@ -286,66 +796,123 @@ a {
   font-size:17px;
   font-weight:600;
   letter-spacing:2px;
+  color:var(--paper);
 }
 
-.footer-logo span {
-  color:#9688b5;
-}
+.footer-logo span { color:inherit; }
 
 .footer-tagline {
   margin-top:7px;
-  color:var(--muted);
+  color:#D2E1EA;
   font-size:10px;
   letter-spacing:2px;
 }
 
 .copyright {
   margin-top:20px;
-  color:#9993a0;
+  color:#D2E1EA;
   font-size:10px;
 }
 
-@media(max-width:700px) {
-  .header-inner {
-    min-height:64px;
+/* TABLET */
+@media(min-width:701px) and (max-width:1000px) {
+  .container { width:90%; }
+
+  .cast-card {
+    flex-basis:180px;
+    min-width:180px;
   }
+
+  .soundtrack-list {
+    grid-template-columns:repeat(3,minmax(0,1fr));
+    gap:21px 14px;
+  }
+
+  .track-title { font-size:12px; }
+  .track-artist { font-size:10px; }
+}
+
+/* MOBILE */
+@media(max-width:700px) {
+  .header-inner { min-height:64px; }
 
   .logo {
     font-size:15px;
     letter-spacing:1.3px;
   }
 
-  .detail-hero {
-    padding:30px 0 48px;
+  .header-actions { gap:8px; }
+
+  .language-btn,
+  .menu-toggle {
+    height:39px;
+    min-width:39px;
+    width:39px;
   }
 
-  .detail-inner {
-    grid-template-columns:1fr;
-    gap:30px;
-    max-width:480px;
+  .menu-toggle { gap:4.5px; }
+
+  .back-area { padding:16px 0 13px; }
+
+  .series-info { padding:22px 0 25px; }
+  .series-info-inner { width:86%; }
+
+  .detail-title-en { font-size:clamp(27px,7.5vw,39px); }
+  .detail-title-th { font-size:clamp(20px,5.8vw,27px); }
+  .detail-description { font-size:12px; }
+
+  .watch-area { margin-top:19px; }
+
+  .watch-link {
+    min-height:41px;
+    padding:9px 22px;
+    font-size:10px;
   }
 
-  .poster-wrap {
-    width:72%;
-    max-width:280px;
-    margin:auto;
+  .streaming-links {
+    gap:17px;
+    margin-top:18px;
   }
 
-  .detail-copy {
-    text-align:left;
+  .streaming-link {
+    min-width:57px;
+    gap:6px;
+    font-size:10px;
   }
 
-  .title-divider {
-    margin:17px 0;
+  .streaming-icon {
+    width:44px;
+    height:44px;
+    flex-basis:44px;
   }
 
-  .info-section {
-    padding:50px 0 65px;
-  }
-
-  .info-card {
+  .social-section {
+    margin-top:18px;
     padding:18px;
   }
+
+  .social-title { font-size:14px; }
+  .social-description { font-size:11px; }
+
+  .content-tabs { top:64px; }
+
+  .tab-button {
+    min-height:58px;
+    padding:10px 5px;
+    font-size:12px;
+    line-height:1.5;
+  }
+
+  .content-section { padding:32px 0 55px; }
+  .container { width:90%; }
+  .section-title { font-size:21px; }
+
+  .synopsis-text {
+    font-size:clamp(13px,3.5vw,14px);
+    line-height:2;
+  }
+
+  .info-card { padding:15px 18px; }
 
   .info-row {
     grid-template-columns:1fr;
@@ -353,9 +920,135 @@ a {
     padding:12px 0;
   }
 
-  .cast-list {
-    grid-template-columns:1fr;
+  .cast-list { gap:12px; }
+
+  .cast-card {
+    flex:0 0 155px;
+    min-width:155px;
+    min-height:195px;
+    padding:17px 10px;
+    border-radius:16px;
   }
+
+  .cast-avatar {
+    width:78px;
+    height:78px;
+    margin-bottom:11px;
+    font-size:10px;
+  }
+
+  .cast-name { font-size:11px; }
+  .cast-role { font-size:10px; }
+
+  .gallery-heading {
+    align-items:flex-start;
+    flex-direction:row;
+    gap:10px;
+  }
+
+  .soundtrack-list {
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:18px 12px;
+  }
+
+  .track-artwork { border-radius:8px; }
+
+  .track-information { padding:8px 1px 0; }
+
+  .track-category {
+    margin-bottom:5px;
+    padding:3px 7px;
+    font-size:8px;
+  }
+
+  .track-title {
+    font-size:11px;
+    line-height:1.55;
+  }
+
+  .track-artist { font-size:9px; }
+
+  .related-filters {
+    gap:7px;
+    margin-right:-5%;
+    padding-right:5%;
+  }
+
+  .related-filter {
+    min-height:34px;
+    padding:7px 12px;
+    font-size:10px;
+  }
+}
+
+/* SMALL MOBILE */
+@media(max-width:380px) {
+  .header-inner { width:92%; }
+
+  .logo {
+    font-size:13px;
+    letter-spacing:1px;
+  }
+
+  .header-actions { gap:6px; }
+  .detail-title-en { font-size:25px; }
+  .detail-title-th { font-size:19px; }
+
+  .watch-link {
+    padding:9px 19px;
+    font-size:9px;
+  }
+
+  .series-info-inner { width:88%; }
+
+  .streaming-links { gap:13px; }
+
+  .watch-link {
+    padding:9px 19px;
+    font-size:9px;
+  }
+
+  .streaming-link {
+    min-width:51px;
+    gap:5px;
+    font-size:9px;
+  }
+
+  .streaming-icon {
+    width:40px;
+    height:40px;
+    flex-basis:40px;
+  }
+
+  .content-tabs { top:64px; }
+
+  .tab-button {
+    min-height:55px;
+    padding:8px 3px;
+    font-size:10px;
+  }
+
+  .cast-list { gap:10px; }
+
+  .cast-card {
+    flex-basis:145px;
+    min-width:145px;
+    min-height:185px;
+    padding:15px 8px;
+  }
+
+  .cast-avatar {
+    width:70px;
+    height:70px;
+    font-size:9px;
+  }
+
+  .cast-name { font-size:10px; }
+  .cast-role { font-size:10px; }
+
+  .soundtrack-list { gap:16px 9px; }
+  .track-title { font-size:10px; }
+  .track-artist { font-size:9px; }
 }
 
 @media(prefers-reduced-motion:reduce) {
@@ -376,97 +1069,271 @@ a {
     <a href="../index.html" class="logo">
       TEETEEPOR <span>HOUSE</span>
     </a>
-    <button class="language-btn" id="languageBtn" type="button">EN</button>
-  </div>
-</header>
 
-<div class="back-area">
-  <a href="../index.html#journey" class="back-btn">
-    ← <span data-th="กลับไป THEIR JOURNEY" data-en="BACK TO THEIR JOURNEY">กลับไป THEIR JOURNEY</span>
-  </a>
-</div>
+    <div class="header-actions">
+      <button class="language-btn" id="languageBtn" type="button">EN</button>
+
+      <button
+        class="menu-toggle"
+        id="menuToggle"
+        type="button"
+        aria-label="Open menu"
+        aria-expanded="false"
+      >
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </div>
+
+  <nav class="menu-panel" id="menuPanel">
+    <a href="../index.html" data-th="หน้าแรก" data-en="HOME">หน้าแรก</a>
+    <a href="../index.html#about" data-th="เกี่ยวกับ TEETEEPOR" data-en="ABOUT TEETEEPOR">เกี่ยวกับ TEETEEPOR</a>
+    <a href="../index.html#profile" data-th="ทำความรู้จัก TEETEEPOR" data-en="OUR PROFILES">ทำความรู้จัก TEETEEPOR</a>
+    <a href="../index.html#journey" data-th="เส้นทางผลงาน" data-en="OUR JOURNEY">เส้นทางผลงาน</a>
+    <a href="../index.html#schedule" data-th="ตารางงาน" data-en="SCHEDULE">ตารางงาน</a>
+  </nav>
+</header>
 
 <main>
 
-<section class="detail-hero">
-  <div class="detail-inner">
+<div class="back-area">
+  <a href="../index.html#journey" class="back-btn">
+    ←
+    <span data-th="กลับไปเส้นทางผลงาน" data-en="BACK TO THE JOURNEY">กลับไปเส้นทางผลงาน</span>
+  </a>
+</div>
 
-    <div class="poster-wrap">
-      <img class="poster" id="poster" src="" alt="">
+<section class="poster-banner">
+  <img
+    src="../../images/your-sky-of-us-banner.jpg"
+    alt="Your Sky of Us"
+    loading="eager"
+    fetchpriority="high"
+  >
+</section>
+
+<section class="series-info">
+  <div class="series-info-inner">
+
+    <div class="series-meta">
+      <span class="status" data-th="ออกอากาศแล้ว" data-en="RELEASED">ออกอากาศแล้ว</span>
+      <span class="series-category" data-th="TEETEEPOR SERIES" data-en="TEETEEPOR SERIES">TEETEEPOR SERIES</span>
     </div>
 
-    <div class="detail-copy">
-      <div class="eyebrow">TEETEEPOR SERIES COLLECTION</div>
+    <div class="detail-title-en">YOUR SKY OF US</div>
 
-      <h1 class="detail-title-th" id="titleTh"></h1>
-      <div class="detail-title-en" id="titleEn"></div>
+    <h1 class="detail-title-th">กี่หมื่นฟ้า</h1>
 
-      <div class="title-divider"></div>
+    <p
+      class="detail-description"
+      data-th="เรื่องราวต่อเนื่องจากกี่หมื่นฟ้า เมื่อหมื่นฟ้าตั้งใจจะเซอร์ไพรส์วันเกิดที่รัก โดยมีเพื่อน ๆ และครอบครัวคอยช่วยเหลือ แต่เรื่องราวไม่คาดคิดก็เกิดขึ้น เมื่อแฟนเก่าของหมื่นฟ้ากลับมาอีกครั้ง แถมยังมีคนมาจีบที่รักอีกด้วย พวกเขาจะผ่านอุปสรรคไปได้หรือไม่ และเซอร์ไพรส์วันเกิดจะเป็นไปตามแผนหรือเปล่า"
+      data-en="A continuation of Your Sky. Muenfah plans a birthday surprise for Rak, with help from their friends and family. But unexpected complications arise when Muenfah's ex returns, while someone else begins pursuing Rak. Will they overcome the obstacles, and will the birthday surprise go as planned?"
+    >เรื่องราวต่อเนื่องจากกี่หมื่นฟ้า เมื่อหมื่นฟ้าตั้งใจจะเซอร์ไพรส์วันเกิดที่รัก โดยมีเพื่อน ๆ และครอบครัวคอยช่วยเหลือ แต่เรื่องราวไม่คาดคิดก็เกิดขึ้น เมื่อแฟนเก่าของหมื่นฟ้ากลับมาอีกครั้ง แถมยังมีคนมาจีบที่รักอีกด้วย พวกเขาจะผ่านอุปสรรคไปได้หรือไม่ และเซอร์ไพรส์วันเกิดจะเป็นไปตามแผนหรือเปล่า</p>
 
-      <span class="status" id="status"></span>
-
-      <p class="detail-description"
-        data-th="บันทึกผลงานและรายละเอียดของ TEETEEPOR ไว้ในคลังเรื่องราวแห่งนี้"
-        data-en="A collection of TEETEEPOR's work and story, preserved in one place.">
-        บันทึกผลงานและรายละเอียดของ TEETEEPOR ไว้ในคลังเรื่องราวแห่งนี้
-      </p>
+    <div class="watch-area">
+      <a
+        href="https://www.iq.com/play/19uttgolvpk?sh_pltf=4&amp;lang=th_th"
+        class="watch-link"
+        target="_blank"
+        rel="noopener noreferrer"
+        data-th="รับชมซีรีส์"
+        data-en="WATCH SERIES"
+      >รับชมซีรีส์</a>
     </div>
-
   </div>
 </section>
 
-<section class="info-section">
-  <div class="container">
+<!-- NAVIGATION TABS -->
+<nav class="content-tabs" aria-label="Series information tabs">
 
-    <div class="section-heading">
-      <div class="section-kicker">WORK INFORMATION</div>
-      <h2 data-th="รายละเอียดผลงาน" data-en="PROJECT DETAILS">รายละเอียดผลงาน</h2>
-    </div>
+  <button class="tab-button active" id="overviewTab" type="button" aria-selected="true" aria-controls="overviewPanel" data-th="ภาพรวม" data-en="Overview">ภาพรวม</button>
+
+  <button class="tab-button" id="castTab" type="button" aria-selected="false" aria-controls="castPanel" data-th="นักแสดง" data-en="Cast">นักแสดง</button>
+
+  <button class="tab-button" id="soundtrackTab" type="button" aria-selected="false" aria-controls="soundtrackPanel" data-th="เพลงประกอบ" data-en="Soundtrack">เพลงประกอบ</button>
+
+  <button class="tab-button" id="relatedTab" type="button" aria-selected="false" aria-controls="relatedPanel" data-th="ที่เกี่ยวข้อง" data-en="Related">ที่เกี่ยวข้อง</button>
+
+</nav>
+
+<section class="content-section">
+<div class="container">
+
+<!-- OVERVIEW -->
+<div class="content-panel" id="overviewPanel">
+
+  <div class="section-kicker">SYNOPSIS</div>
+
+  <h2 class="section-title" data-th="เรื่องย่อ" data-en="Synopsis">เรื่องย่อ</h2>
+
+  <p
+    class="synopsis-text"
+    data-th="เรื่องราวต่อเนื่องจากกี่หมื่นฟ้า เมื่อหมื่นฟ้าตั้งใจจะเซอร์ไพรส์วันเกิดที่รัก โดยมีเพื่อน ๆ และครอบครัวคอยช่วยเหลือ แต่เรื่องราวไม่คาดคิดก็เกิดขึ้น เมื่อแฟนเก่าของหมื่นฟ้ากลับมาอีกครั้ง แถมยังมีคนมาจีบที่รักอีกด้วย พวกเขาจะผ่านอุปสรรคไปได้หรือไม่ และเซอร์ไพรส์วันเกิดจะเป็นไปตามแผนหรือเปล่า"
+    data-en="A continuation of Your Sky. Muenfah plans a birthday surprise for Rak, with help from their friends and family. But unexpected complications arise when Muenfah's ex returns, while someone else begins pursuing Rak. Will they overcome the obstacles, and will the birthday surprise go as planned?"
+  >เรื่องราวต่อเนื่องจากกี่หมื่นฟ้า เมื่อหมื่นฟ้าตั้งใจจะเซอร์ไพรส์วันเกิดที่รัก โดยมีเพื่อน ๆ และครอบครัวคอยช่วยเหลือ แต่เรื่องราวไม่คาดคิดก็เกิดขึ้น เมื่อแฟนเก่าของหมื่นฟ้ากลับมาอีกครั้ง แถมยังมีคนมาจีบที่รักอีกด้วย พวกเขาจะผ่านอุปสรรคไปได้หรือไม่ และเซอร์ไพรส์วันเกิดจะเป็นไปตามแผนหรือเปล่า</p>
+
+  <div class="work-information">
+    <div class="section-kicker">SERIES INFORMATION</div>
+
+    <h2 class="section-title" data-th="รายละเอียดผลงาน" data-en="Series Information">รายละเอียดผลงาน</h2>
 
     <div class="info-card">
 
       <div class="info-row">
         <div class="info-label" data-th="ชื่อเรื่อง" data-en="TITLE">ชื่อเรื่อง</div>
-        <div class="info-value" id="infoTitle"></div>
-      </div>
-
-      <div class="info-row">
-        <div class="info-label" data-th="วันออกอากาศ" data-en="RELEASE DATE">วันออกอากาศ</div>
-        <div class="info-value" id="infoDate"></div>
+        <div class="info-value" data-th="กี่หมื่นฟ้า | Your Sky of Us" data-en="Your Sky of Us">กี่หมื่นฟ้า | Your Sky of Us</div>
       </div>
 
       <div class="info-row">
         <div class="info-label" data-th="ประเภท" data-en="CATEGORY">ประเภท</div>
-        <div class="info-value" data-th="ซีรีส์" data-en="Series">ซีรีส์</div>
+        <div class="info-value" data-th="ซีรีส์ตอนพิเศษ" data-en="Special Season">ซีรีส์ตอนพิเศษ</div>
       </div>
 
       <div class="info-row">
+        <div class="info-label" data-th="วันออกอากาศ" data-en="RELEASE DATE">วันออกอากาศ</div>
+        <div class="info-value" data-th="29 มีนาคม 2025" data-en="29 March 2025">29 มีนาคม 2025</div>
+      </div>
+
+      <div class="info-row">
+        <div class="info-label" data-th="เวลาออกอากาศ" data-en="BROADCAST TIME">เวลาออกอากาศ</div>
+        <div class="info-value" data-th="ทุกวันเสาร์ เวลา 22:00 น. ทางช่อง one31" data-en="Every Saturday at 10:00 PM (ICT) on one31">ทุกวันเสาร์ เวลา 22:00 น. ทางช่อง one31</div>
+      </div>
+
+      <div class="info-row">
+        <div class="info-label" data-th="รับชม UNCUT" data-en="UNCUT VERSION">รับชม UNCUT</div>
+        <div class="info-value" data-th="เวลา 23:00 น. ทาง iQIYI" data-en="The UNCUT version is available at 11:00 PM (ICT) on iQIYI.">เวลา 23:00 น. ทาง iQIYI</div>
+      </div>
+
+      <!-- MAIN CAST: TEE TEE & POR -->
+      <div class="info-row">
         <div class="info-label" data-th="นักแสดง" data-en="CAST">นักแสดง</div>
-        <div class="info-value">TEETEE WANPICHIT & POR SUPPAKARN</div>
+        <div class="info-value" data-th="ตี๋ตี๋ วันพิชิต นิมิตภาคภูมิ และ ป๋อ ศุภการ จิรโชติกุล" data-en="TeeTee Wanpichit Nimitparkpoom and Por Suppakarn Jirachotikul">ตี๋ตี๋ วันพิชิต นิมิตภาคภูมิ และ ป๋อ ศุภการ จิรโชติกุล</div>
+      </div>
+
+      <!-- ADDITIONAL CAST -->
+      <div class="info-row">
+        <div class="info-label" data-th="นักแสดงท่านอื่น" data-en="ADDITIONAL CAST">นักแสดงท่านอื่น</div>
+        <div class="info-value" data-th="โทมัส ธีร์ทัศน์ จึงมณีรัตน์, ก้อง ก้องภพ จิโรจน์มนตรี, อู่อู๋ ธนภูมิ เศรษฐสิทธิกุล, เซฟ วรพงษ์ วาเลาะ และ แพทจิ จิรชาติ บุษปวนิช" data-en="Thomas Teeratas Juangmaneerat, Kong Kongphop Jirojmontri, Auau Thanaphum Setthasitthikul, Save Worapong Waloh, and Patji Jirachat Buspavanich">โทมัส ธีร์ทัศน์ จึงมณีรัตน์, ก้อง ก้องภพ จิโรจน์มนตรี, อู่อู๋ ธนภูมิ เศรษฐสิทธิกุล, เซฟ วรพงษ์ วาเลาะ และ แพทจิ จิรชาติ บุษปวนิช</div>
       </div>
 
     </div>
 
-    <div class="section-heading" style="margin-top:45px;margin-bottom:22px;">
-      <div class="section-kicker">MAIN CAST</div>
-      <h2 data-th="นักแสดงและบทบาท" data-en="CAST & CHARACTERS">นักแสดงและบทบาท</h2>
+    <!-- OFFICIAL X ACCOUNT -->
+    <div class="social-section">
+
+      <h3
+        class="social-title"
+        data-th="ติดตามข่าวสาร Your Sky of Us"
+        data-en="FOLLOW YOUR SKY OF US"
+      >ติดตามข่าวสาร Your Sky of Us</h3>
+
+      <a
+        href="https://x.com/yourskyseries?s=21"
+        class="social-link"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Official X account of Your Sky of Us"
+      >
+        <svg class="x-logo" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M18.901 1.153h3.68l-8.04 9.19 9.46 12.504h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.153h7.594l5.243 6.932zm-1.291 19.49h2.039L6.486 3.24H4.298z"/>
+        </svg>
+        <span>@yourskyseries</span>
+      </a>
+
+      <p
+        class="social-description"
+        data-th="ติดตามข่าวสารและความเคลื่อนไหวของซีรีส์ได้ที่บัญชี X อย่างเป็นทางการ"
+        data-en="Follow the official X account for series updates and news."
+      >ติดตามข่าวสารและความเคลื่อนไหวของซีรีส์ได้ที่บัญชี X อย่างเป็นทางการ</p>
+
+    </div>
+  </div>
+</div>
+
+<!-- CAST & CHARACTERS -->
+<div class="content-panel" id="castPanel" hidden>
+
+  <div class="cast-heading">
+    <div class="section-kicker">CAST &amp; CHARACTERS</div>
+    <h2 class="section-title" data-th="นักแสดงและบทบาท" data-en="Cast & Characters">นักแสดงและบทบาท</h2>
+  </div>
+
+  <div class="cast-list">
+
+    <div class="cast-card">
+      <div class="cast-avatar">THOMAS</div>
+      <div class="cast-name" data-th="โทมัส ธีร์ทัศน์ จึงมณีรัตน์" data-en="Thomas Teeratas Juangmaneerat">โทมัส ธีร์ทัศน์ จึงมณีรัตน์</div>
+      <div class="cast-role" data-th="คู่หลัก" data-en="Main Couple">คู่หลัก</div>
     </div>
 
-    <div class="cast-list">
+    <div class="cast-card">
+      <div class="cast-avatar">KONG</div>
+      <div class="cast-name" data-th="ก้อง ก้องภพ จิโรจน์มนตรี" data-en="Kong Kongphop Jirojmontri">ก้อง ก้องภพ จิโรจน์มนตรี</div>
+      <div class="cast-role" data-th="คู่หลัก" data-en="Main Couple">คู่หลัก</div>
+    </div>
 
-      <div class="cast-card">
-        <div class="cast-name">TEETEE WANPICHIT</div>
-        <div class="cast-role" id="teeRole"></div>
-      </div>
+    <div class="cast-card">
+      <div class="cast-avatar">AUAU</div>
+      <div class="cast-name" data-th="อู่อู๋ ธนภูมิ เศรษฐสิทธิกุล" data-en="Auau Thanaphum Setthasitthikul">อู่อู๋ ธนภูมิ เศรษฐสิทธิกุล</div>
+      <div class="cast-role" data-th="นักแสดง" data-en="Cast">นักแสดง</div>
+    </div>
 
-      <div class="cast-card">
-        <div class="cast-name">POR SUPPAKARN</div>
-        <div class="cast-role" id="porRole"></div>
-      </div>
+    <div class="cast-card">
+      <div class="cast-avatar">SAVE</div>
+      <div class="cast-name" data-th="เซฟ วรพงษ์ วาเลาะ" data-en="Save Worapong Waloh">เซฟ วรพงษ์ วาเลาะ</div>
+      <div class="cast-role" data-th="นักแสดง" data-en="Cast">นักแสดง</div>
+    </div>
 
+    <div class="cast-card">
+      <div class="cast-avatar">POR</div>
+      <div class="cast-name" data-th="ป๋อ ศุภการ จิรโชติกุล" data-en="Por Suppakarn Jirachotikul">ป๋อ ศุภการ จิรโชติกุล</div>
+      <div class="cast-role" data-th="นักแสดง" data-en="Cast">นักแสดง</div>
+    </div>
+
+    <div class="cast-card">
+      <div class="cast-avatar">TEETEE</div>
+      <div class="cast-name" data-th="ตี๋ตี๋ วันพิชิต นิมิตภาคภูมิ" data-en="TeeTee Wanpichit Nimitparkpoom">ตี๋ตี๋ วันพิชิต นิมิตภาคภูมิ</div>
+      <div class="cast-role" data-th="นักแสดง" data-en="Cast">นักแสดง</div>
+    </div>
+
+    <div class="cast-card">
+      <div class="cast-avatar">PATJI</div>
+      <div class="cast-name" data-th="แพทจิ จิรชาติ บุษปวนิช" data-en="Patji Jirachat Buspavanich">แพทจิ จิรชาติ บุษปวนิช</div>
+      <div class="cast-role" data-th="นักแสดง" data-en="Cast">นักแสดง</div>
     </div>
 
   </div>
+</div>
+
+<!-- SOUNDTRACK -->
+<div class="content-panel" id="soundtrackPanel" hidden>
+
+  <div class="related-heading">
+    <div class="section-kicker">SOUNDTRACK</div>
+    <h2 class="section-title" data-th="เพลงประกอบซีรีส์" data-en="Series Soundtrack">เพลงประกอบซีรีส์</h2>
+    <p class="related-intro" data-th="รวมเพลงประกอบและบทเพลงจาก Your Sky of Us" data-en="Songs and soundtrack from Your Sky of Us.">รวมเพลงประกอบและบทเพลงจาก Your Sky of Us</p>
+  </div>
+
+  <div class="related-empty show" data-th="ยังไม่มีข้อมูลเพลงประกอบ" data-en="No soundtrack information available yet.">ยังไม่มีข้อมูลเพลงประกอบ</div>
+
+</div>
+
+<!-- RELATED -->
+<div class="content-panel" id="relatedPanel" hidden>
+
+  <div class="related-heading">
+    <div class="section-kicker">RELATED</div>
+    <h2 class="section-title" data-th="วิดีโอที่เกี่ยวข้อง" data-en="Related Videos">วิดีโอที่เกี่ยวข้อง</h2>
+    <p class="related-intro" data-th="รวมตัวอย่าง เบื้องหลัง และคอนเทนต์พิเศษจาก Your Sky of Us" data-en="Trailers, behind-the-scenes clips and special content from Your Sky of Us.">รวมตัวอย่าง เบื้องหลัง และคอนเทนต์พิเศษจาก Your Sky of Us</p>
+  </div>
+
+  <div class="related-empty show" data-th="ยังไม่มีข้อมูลวิดีโอที่เกี่ยวข้อง" data-en="No related videos available yet.">ยังไม่มีข้อมูลวิดีโอที่เกี่ยวข้อง</div>
+
+</div>
+
+</div>
 </section>
 
 </main>
@@ -479,115 +1346,40 @@ a {
 </footer>
 
 <script>
-const works = {
-  "friend-benefit-series.html": {
-    th:"สนิทแค่เพื่อน",
-    en:"Friend Benefit",
-    image:"../images/friend-benefit.jpg",
-    dateTh:"เร็ว ๆ นี้",
-    dateEn:"Coming soon",
-    statusTh:"เร็ว ๆ นี้",
-    statusEn:"COMING SOON",
-    teeTh:"รับบท จ๋าย",
-    teeEn:"As Jai",
-    porTh:"รับบท ปิ๊ก",
-    porEn:"As Pik"
-  },
+const languageBtn = document.getElementById("languageBtn");
+const menuToggle = document.getElementById("menuToggle");
+const menuPanel = document.getElementById("menuPanel");
 
-  "duang-with-you-series.html": {
-    th:"ด้วงกับเธอ",
-    en:"Duang with You",
-    image:"../images/duang-with-you.jpg",
-    dateTh:"31 มกราคม 2026",
-    dateEn:"31 January 2026",
-    statusTh:"ออกอากาศแล้ว",
-    statusEn:"RELEASED",
-    teeTh:"รับบท ด้วง",
-    teeEn:"As Duang",
-    porTh:"รับบท ฉิน",
-    porEn:"As Qin"
-  },
-
-  "your-sky-of-us-series.html": {
-    th:"Your Sky of Us",
-    en:"Your Sky of Us",
-    image:"../images/your-sky-of-us.jpg",
-    dateTh:"29 มีนาคม 2025",
-    dateEn:"29 March 2025",
-    statusTh:"ออกอากาศแล้ว",
-    statusEn:"RELEASED",
-    teeTh:"รับบท ใกล้ใจ",
-    teeEn:"As Klaijai",
-    porTh:"รับบท พันลี้",
-    porEn:"As Phanlee"
-  },
-
-  "your-sky-series.html": {
-    th:"กี่หมื่นฟ้า",
-    en:"Your Sky",
-    image:"../images/your-sky.jpg",
-    dateTh:"17 พฤศจิกายน 2024",
-    dateEn:"17 November 2024",
-    statusTh:"ออกอากาศแล้ว",
-    statusEn:"RELEASED",
-    teeTh:"รับบท ใกล้ใจ",
-    teeEn:"As Klaijai",
-    porTh:"รับบท พันลี้",
-    porEn:"As Phanlee"
-  }
+const tabs = {
+  overview:document.getElementById("overviewTab"),
+  cast:document.getElementById("castTab"),
+  soundtrack:document.getElementById("soundtrackTab"),
+  related:document.getElementById("relatedTab")
 };
 
-const filename = location.pathname.split("/").pop();
-const work = works[filename];
+const panels = {
+  overview:document.getElementById("overviewPanel"),
+  cast:document.getElementById("castPanel"),
+  soundtrack:document.getElementById("soundtrackPanel"),
+  related:document.getElementById("relatedPanel")
+};
 
-if(work) {
-  document.getElementById("poster").src = work.image;
-  document.getElementById("poster").alt = work.en;
-  document.getElementById("titleTh").textContent = work.th;
-  document.getElementById("titleEn").textContent = work.en;
-  document.getElementById("status").textContent = work.statusTh;
-  document.getElementById("infoTitle").textContent = work.th + " | " + work.en;
-  document.getElementById("infoDate").textContent = work.dateTh;
-  document.getElementById("teeRole").textContent = "ตี๋ตี๋-วันพิชิต " + work.teeTh;
-  document.getElementById("porRole").textContent = "ป๋อ-ศุภการ " + work.porTh;
-
-  document.title = "TEETEEPOR HOUSE | " + work.en;
-}
-
-const languageBtn = document.getElementById("languageBtn");
-
+/* LANGUAGE */
 function setLanguage(language) {
   const selected = language === "en" ? "en" : "th";
+
   document.documentElement.lang = selected;
 
   document.querySelectorAll("[data-th][data-en]").forEach(element => {
     element.textContent = element.dataset[selected];
   });
 
-  if(work) {
-    document.getElementById("status").textContent =
-      selected === "th" ? work.statusTh : work.statusEn;
-
-    document.getElementById("infoDate").textContent =
-      selected === "th" ? work.dateTh : work.dateEn;
-
-    document.getElementById("teeRole").textContent =
-      selected === "th"
-        ? "ตี๋ตี๋-วันพิชิต " + work.teeTh
-        : "TeeTee Wanpichit " + work.teeEn;
-
-    document.getElementById("porRole").textContent =
-      selected === "th"
-        ? "ป๋อ-ศุภการ " + work.porTh
-        : "Por Suppakarn " + work.porEn;
-
-    document.getElementById("infoTitle").textContent =
-      selected === "th"
-        ? work.th + " | " + work.en
-        : work.en;
-  }
-
   languageBtn.textContent = selected === "th" ? "EN" : "TH";
+
+  menuToggle.setAttribute(
+    "aria-label",
+    selected === "th" ? "เปิดเมนู" : "Open menu"
+  );
 
   try {
     localStorage.setItem("teeteepor-language",selected);
@@ -605,8 +1397,51 @@ setLanguage(savedLanguage);
 languageBtn.addEventListener("click",() => {
   setLanguage(document.documentElement.lang === "th" ? "en" : "th");
 });
+
+/* MENU */
+menuToggle.addEventListener("click",() => {
+  const isOpen = menuPanel.classList.toggle("open");
+
+  menuToggle.classList.toggle("active",isOpen);
+  menuToggle.setAttribute("aria-expanded",String(isOpen));
+});
+
+menuPanel.querySelectorAll("a").forEach(link => {
+  link.addEventListener("click",() => {
+    menuPanel.classList.remove("open");
+    menuToggle.classList.remove("active");
+    menuToggle.setAttribute("aria-expanded","false");
+  });
+});
+
+document.addEventListener("click",event => {
+  if (
+    !menuPanel.contains(event.target) &&
+    !menuToggle.contains(event.target)
+  ) {
+    menuPanel.classList.remove("open");
+    menuToggle.classList.remove("active");
+    menuToggle.setAttribute("aria-expanded","false");
+  }
+});
+
+/* CONTENT TABS */
+function showTab(selectedTab) {
+  Object.keys(tabs).forEach(tab => {
+    const isActive = tab === selectedTab;
+
+    panels[tab].hidden = !isActive;
+    tabs[tab].classList.toggle("active",isActive);
+    tabs[tab].setAttribute("aria-selected",String(isActive));
+  });
+}
+
+Object.keys(tabs).forEach(tab => {
+  tabs[tab].addEventListener("click",() => showTab(tab));
+});
+
+/* Related video content will be added when verified links are available. */
 </script>
 
 </body>
 </html>
-
