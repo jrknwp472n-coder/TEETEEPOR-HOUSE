@@ -8,6 +8,7 @@
 <meta name="description" content="เรื่องราวต่อเนื่องจากกี่หมื่นฟ้า เมื่อหมื่นฟ้าตั้งใจจะเซอร์ไพรส์วันเกิดที่รัก แต่เรื่องราวไม่คาดคิดก็เกิดขึ้น">
 <meta property="og:description" content="เรื่องราวต่อเนื่องจากกี่หมื่นฟ้า เมื่อหมื่นฟ้าตั้งใจจะเซอร์ไพรส์วันเกิดที่รัก แต่เรื่องราวไม่คาดคิดก็เกิดขึ้น">
 <title>TEETEEPOR HOUSE | Your Sky of Us</title>
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -820,69 +821,39 @@ button { font-family:inherit; }
   font-size:10px;
 }
 
-/* RELATED FILTERS */
-.related-filters {
-  display:flex;
-  align-items:center;
-  gap:9px;
-  overflow-x:auto;
-  padding:3px 1px 12px;
-  margin:0 0 25px;
-  scrollbar-width:thin;
-  scrollbar-color:#B8D0E1 transparent;
-  -webkit-overflow-scrolling:touch;
+/* RELATED VIDEO GROUPS */
+.related-group {
+  margin-top:32px;
 }
 
-.related-filters::-webkit-scrollbar { height:4px; }
-.related-filters::-webkit-scrollbar-track { background:transparent; }
-
-.related-filters::-webkit-scrollbar-thumb {
-  background:#B8D0E1;
-  border-radius:10px;
+.related-group:first-of-type {
+  margin-top:0;
 }
 
-.related-filter {
-  flex:0 0 auto;
-  min-height:36px;
-  padding:8px 15px;
-  border:1px solid #C8DCEB;
-  border-radius:30px;
-  background:#FFFFFF;
-  color:#6F9FC2;
-  font-size:11px;
-  font-weight:500;
-  white-space:nowrap;
-  cursor:pointer;
-  transition:background .2s,color .2s,border-color .2s;
+.related-group .gallery-heading {
+  margin:30px 0 18px;
 }
 
-.related-filter:hover {
-  border-color:#6F9FC2;
-  background:#EDF4F8;
-  color:#426E91;
+.related-group > .gallery-heading:first-child {
+  margin-top:0;
 }
 
-.related-filter.active {
-  border-color:#426E91;
-  background:#426E91;
-  color:#FFFFFF;
+.related-episode {
+  margin-top:25px;
 }
 
-.related-video-grid .soundtrack-item[hidden] {
-  display:none;
+.related-episode .gallery-heading {
+  margin:0 0 16px;
 }
 
 .related-empty {
-  display:none;
-  padding:30px 15px;
+  padding:22px;
   border:1px dashed #B8D0E1;
   border-radius:12px;
   color:#75899A;
-  font-size:13px;
-  text-align:center;
+  font-size:12px;
+  line-height:1.8;
 }
-
-.related-empty.show { display:block; }
 
 /* FOOTER */
 .footer {
@@ -1090,17 +1061,15 @@ button { font-family:inherit; }
     font-size:11px;
   }
 
-  .related-filters {
-    gap:7px;
-    margin-right:-5%;
-    padding-right:5%;
+  .related-group .gallery-heading {
+    margin-top:25px;
   }
 
-  .related-filter {
-    min-height:34px;
-    padding:7px 12px;
-    font-size:10px;
+  .related-episode .gallery-heading {
+    margin-top:0;
   }
+
+  .gallery-count { font-size:10px; }
 }
 
 /* SMALL MOBILE */
@@ -1329,7 +1298,6 @@ button { font-family:inherit; }
         <div class="info-value" data-th="เวลา 23:00 น. ทาง iQIYI" data-en="The UNCUT version is available at 11:00 PM (ICT) on iQIYI.">เวลา 23:00 น. ทาง iQIYI</div>
       </div>
 
-      <!-- MAIN CAST: TEE TEE & POR -->
       <div class="info-row">
         <div class="info-label" data-th="นักแสดง" data-en="CAST">นักแสดง</div>
         <div class="info-value" data-th="ตี๋ตี๋ วันพิชิต นิมิตภาคภูมิ และ ป๋อ ศุภการ จิรโชติกุล" data-en="TeeTee Wanpichit Nimitparkpoom and Por Suppakarn Jirachotikul">ตี๋ตี๋ วันพิชิต นิมิตภาคภูมิ และ ป๋อ ศุภการ จิรโชติกุล</div>
@@ -1429,44 +1397,209 @@ button { font-family:inherit; }
 
   <div class="related-heading">
     <div class="section-kicker">RELATED</div>
-    <h2 class="section-title" data-th="วิดีโอที่เกี่ยวข้อง" data-en="Related Videos">วิดีโอที่เกี่ยวข้อง</h2>
-    <p class="related-intro" data-th="รวมตัวอย่าง เบื้องหลัง และคอนเทนต์พิเศษจาก Your Sky of Us" data-en="Trailers, behind-the-scenes clips and special content from Your Sky of Us.">รวมตัวอย่าง เบื้องหลัง และคอนเทนต์พิเศษจาก Your Sky of Us</p>
+    <h2 class="section-title"
+        data-th="ไฮไลท์"
+        data-en="HIGHLIGHTS">ไฮไลท์</h2>
+    <p class="related-intro"
+       data-th="รวมตัวอย่างและคลิปไฮไลท์จาก Your Sky of Us ทั้ง 3 ตอน"
+       data-en="Official trailer and highlight clips from all three episodes of Your Sky of Us.">รวมตัวอย่างและคลิปไฮไลท์จาก Your Sky of Us ทั้ง 3 ตอน</p>
   </div>
 
-  <div class="related-video-grid">
+  <!-- HIGHLIGHTS -->
+  <div class="related-group">
 
-    <div class="related-video">
-
-      <div class="related-video-frame">
-
-        <button
-          class="related-video-thumbnail"
-          type="button"
-          aria-label="Play Official Trailer | กี่หมื่นฟ้า Special Season : Your Sky of Us"
-          data-video-id="1xkMGvCHCpo"
-        >
-          <img
-            src="https://img.youtube.com/vi/1xkMGvCHCpo/hqdefault.jpg"
-            alt="Official Trailer | กี่หมื่นฟ้า Special Season : Your Sky of Us"
-            loading="lazy"
-          >
-          <span class="related-video-play" aria-hidden="true"></span>
-        </button>
-
-      </div>
-
-      <div
-        class="related-video-title"
-        data-th="OFFICIAL TRAILER | กี่หมื่นฟ้า Special Season : Your Sky of Us"
-        data-en="OFFICIAL TRAILER | Your Sky of Us"
-      >OFFICIAL TRAILER | กี่หมื่นฟ้า Special Season : Your Sky of Us</div>
-
-      <div class="related-video-source">Mandee Channel</div>
-
+    <div class="gallery-heading">
+      <h3>HIGHLIGHTS</h3>
+      <span class="gallery-count">7 VIDEOS</span>
     </div>
 
-  </div>
+    <div class="related-video-grid">
 
+      <!-- OFFICIAL TRAILER -->
+      <div class="related-video">
+        <div class="related-video-frame">
+          <button
+            class="related-video-thumbnail"
+            type="button"
+            aria-label="Play Official Trailer | Your Sky of Us"
+            data-video-id="1xkMGvCHCpo"
+          >
+            <img
+              src="https://img.youtube.com/vi/1xkMGvCHCpo/hqdefault.jpg"
+              alt="Official Trailer | กี่หมื่นฟ้า Special Season : Your Sky of Us"
+              loading="lazy"
+            >
+            <span class="related-video-play" aria-hidden="true"></span>
+          </button>
+        </div>
+
+        <div class="related-video-title"
+             data-th="OFFICIAL TRAILER | กี่หมื่นฟ้า Special Season : Your Sky of Us"
+             data-en="OFFICIAL TRAILER | Your Sky of Us">
+          OFFICIAL TRAILER | กี่หมื่นฟ้า Special Season : Your Sky of Us
+        </div>
+
+        <div class="related-video-source">Mandee Channel</div>
+      </div>
+
+      <!-- EPISODE 1 - HIGHLIGHT 1 -->
+      <div class="related-video">
+        <div class="related-video-frame">
+          <button
+            class="related-video-thumbnail"
+            type="button"
+            aria-label="Play Highlight EP.1 | พวกพี่เค้าแปลกๆ ป่ะ?"
+            data-video-id="0i2VYPN9JGg"
+          >
+            <img
+              src="https://img.youtube.com/vi/0i2VYPN9JGg/hqdefault.jpg"
+              alt="Highlight EP.1 | พวกพี่เค้าแปลกๆ ป่ะ?"
+              loading="lazy"
+            >
+            <span class="related-video-play" aria-hidden="true"></span>
+          </button>
+        </div>
+
+        <div class="related-video-title"
+             data-th="พวกพี่เค้าแปลกๆ ป่ะ?"
+             data-en="Why Are These Guys So Weird?">
+          พวกพี่เค้าแปลกๆ ป่ะ?
+        </div>
+        <div class="related-video-source">Mandee Channel</div>
+      </div>
+
+      <!-- EPISODE 1 - HIGHLIGHT 2 -->
+      <div class="related-video">
+        <div class="related-video-frame">
+          <button
+            class="related-video-thumbnail"
+            type="button"
+            aria-label="Play Highlight EP.1 | อย่านะครับพี่ฟ้า เดี๋ยวมันจะไอ้นั่น!"
+            data-video-id="tHuKLwe27jU"
+          >
+            <img
+              src="https://img.youtube.com/vi/tHuKLwe27jU/hqdefault.jpg"
+              alt="Highlight EP.1 | อย่านะครับพี่ฟ้า เดี๋ยวมันจะไอ้นั่น!"
+              loading="lazy"
+            >
+            <span class="related-video-play" aria-hidden="true"></span>
+          </button>
+        </div>
+
+        <div class="related-video-title"
+             data-th="อย่านะครับพี่ฟ้า เดี๋ยวมันจะไอ้นั่น!"
+             data-en="Wait, P'Fah! Don't Do That!">
+          อย่านะครับพี่ฟ้า เดี๋ยวมันจะไอ้นั่น!
+        </div>
+        <div class="related-video-source">Mandee Channel</div>
+      </div>
+
+      <!-- EPISODE 2 - HIGHLIGHT 1 -->
+      <div class="related-video">
+        <div class="related-video-frame">
+          <button
+            class="related-video-thumbnail"
+            type="button"
+            aria-label="Play Highlight EP.2 | ให้กินก๋วยเตี๋ยว ไม่ใช่ปากกู!"
+            data-video-id="yQmW0_eWdUA"
+          >
+            <img
+              src="https://img.youtube.com/vi/yQmW0_eWdUA/hqdefault.jpg"
+              alt="Highlight EP.2 | ให้กินก๋วยเตี๋ยว ไม่ใช่ปากกู!"
+              loading="lazy"
+            >
+            <span class="related-video-play" aria-hidden="true"></span>
+          </button>
+        </div>
+
+        <div class="related-video-title"
+             data-th="ให้กินก๋วยเตี๋ยว ไม่ใช่ปากกู!"
+             data-en="Eat the Noodles, Not My Mouth!">
+          ให้กินก๋วยเตี๋ยว ไม่ใช่ปากกู!
+        </div>
+        <div class="related-video-source">Mandee Channel</div>
+      </div>
+
+      <!-- EPISODE 2 - HIGHLIGHT 2 -->
+      <div class="related-video">
+        <div class="related-video-frame">
+          <button
+            class="related-video-thumbnail"
+            type="button"
+            aria-label="Play Highlight EP.2 | เราเป็นแฟนกันจริงๆครับ"
+            data-video-id="5RUXLTiUjHE"
+          >
+            <img
+              src="https://img.youtube.com/vi/5RUXLTiUjHE/hqdefault.jpg"
+              alt="Highlight EP.2 | เราเป็นแฟนกันจริงๆครับ"
+              loading="lazy"
+            >
+            <span class="related-video-play" aria-hidden="true"></span>
+          </button>
+        </div>
+
+        <div class="related-video-title"
+             data-th="เราเป็นแฟนกันจริงๆครับ"
+             data-en="We're Really Together">
+          เราเป็นแฟนกันจริงๆครับ
+        </div>
+        <div class="related-video-source">Mandee Channel</div>
+      </div>
+
+      <!-- EPISODE 3 - HIGHLIGHT 1 -->
+      <div class="related-video">
+        <div class="related-video-frame">
+          <button
+            class="related-video-thumbnail"
+            type="button"
+            aria-label="Play Highlight EP.3 | พี่อยากมีที่รักในชีวิตตลอดไป"
+            data-video-id="hOr34sjPBkg"
+          >
+            <img
+              src="https://img.youtube.com/vi/hOr34sjPBkg/hqdefault.jpg"
+              alt="Highlight EP.3 | พี่อยากมีที่รักในชีวิตตลอดไป"
+              loading="lazy"
+            >
+            <span class="related-video-play" aria-hidden="true"></span>
+          </button>
+        </div>
+
+        <div class="related-video-title"
+             data-th="พี่อยากมีที่รักในชีวิตตลอดไป"
+             data-en="I Want You in My Life Forever">
+          พี่อยากมีที่รักในชีวิตตลอดไป
+        </div>
+        <div class="related-video-source">Mandee Channel</div>
+      </div>
+
+      <!-- EPISODE 3 - HIGHLIGHT 2 -->
+      <div class="related-video">
+        <div class="related-video-frame">
+          <button
+            class="related-video-thumbnail"
+            type="button"
+            aria-label="Play Highlight EP.3 | ของขวัญรับปริญญาครับ"
+            data-video-id="4VlEo9mW0lo"
+          >
+            <img
+              src="https://img.youtube.com/vi/4VlEo9mW0lo/hqdefault.jpg"
+              alt="Highlight EP.3 | ของขวัญรับปริญญาครับ"
+              loading="lazy"
+            >
+            <span class="related-video-play" aria-hidden="true"></span>
+          </button>
+        </div>
+
+        <div class="related-video-title"
+             data-th="ของขวัญรับปริญญาครับ"
+             data-en="A Graduation Gift">
+          ของขวัญรับปริญญาครับ
+        </div>
+        <div class="related-video-source">Mandee Channel</div>
+      </div>
+
+    </div>
+  </div>
 </div>
 
 </div>
