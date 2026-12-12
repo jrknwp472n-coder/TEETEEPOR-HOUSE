@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="th">
 <head>
@@ -599,29 +600,9 @@ button { font-family:inherit; }
   transform:scale(1.045);
 }
 
+/* PLAY BUTTON REMOVED */
 .track-play {
-  position:absolute;
-  right:10px;
-  bottom:10px;
-  width:34px;
-  height:34px;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  border:1px solid rgba(255,255,255,.75);
-  border-radius:50%;
-  background:rgba(49,94,96,.82);
-  color:#FFFFFF;
-  font-size:12px;
-  opacity:0;
-  transform:translateY(5px);
-  transition:opacity .25s,transform .25s;
-}
-
-.track-card-link:hover .track-play,
-.track-card-link:focus-visible .track-play {
-  opacity:1;
-  transform:translateY(0);
+  display:none;
 }
 
 .track-information {
@@ -881,16 +862,6 @@ button { font-family:inherit; }
   }
 
   .track-artwork { border-radius:8px; }
-
-  .track-play {
-    right:8px;
-    bottom:8px;
-    width:30px;
-    height:30px;
-    font-size:11px;
-    opacity:1;
-    transform:none;
-  }
 
   .track-information { padding:8px 1px 0; }
 
