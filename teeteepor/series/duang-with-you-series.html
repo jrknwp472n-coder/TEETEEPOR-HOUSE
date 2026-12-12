@@ -538,7 +538,7 @@ button {
   line-height:1.7;
 }
 
-/* RELATED */
+/* RELATED - SOUNDTRACK */
 .related-heading {
   margin-bottom:25px;
 }
@@ -551,44 +551,122 @@ button {
   line-height:1.9;
 }
 
-.related-content {
-  min-height:220px;
-  padding:42px 24px;
-  border:1px solid #D9E5E3;
-  border-radius:18px;
-  background:#FFFFFF;
+.soundtrack-heading {
   display:flex;
-  flex-direction:column;
+  align-items:flex-end;
+  justify-content:space-between;
+  gap:15px;
+  margin-bottom:17px;
+}
+
+.soundtrack-heading h3 {
+  color:var(--forest);
+  font-size:17px;
+  font-weight:600;
+}
+
+.soundtrack-count {
+  color:var(--muted);
+  font-size:11px;
+  white-space:nowrap;
+}
+
+.soundtrack-list {
+  overflow:hidden;
+  border:1px solid var(--line);
+  border-radius:16px;
+  background:#FFFFFF;
+}
+
+.soundtrack-item {
+  display:grid;
+  grid-template-columns:54px minmax(0,1fr) auto;
   align-items:center;
-  justify-content:center;
+  gap:16px;
+  min-height:91px;
+  padding:15px 19px;
+  border-bottom:1px solid #E8EFED;
+  transition:background .2s;
+}
+
+.soundtrack-item:last-child {
+  border-bottom:0;
+}
+
+.soundtrack-item:hover {
+  background:#F8FAF9;
+}
+
+.track-number {
+  color:#A1B6B3;
+  font-family:'Playfair Display',serif;
+  font-size:17px;
   text-align:center;
 }
 
-.related-icon {
-  width:58px;
-  height:58px;
-  margin-bottom:15px;
-  border-radius:50%;
+.track-artwork {
+  width:54px;
+  height:54px;
+  flex:0 0 54px;
+  border-radius:10px;
   background:#E8F0EF;
   color:var(--olive);
   display:flex;
   align-items:center;
   justify-content:center;
-  font-size:23px;
+  font-size:22px;
 }
 
-.related-title {
+.track-information {
+  min-width:0;
+}
+
+.track-title {
   color:var(--forest);
-  font-size:16px;
+  font-size:14px;
   font-weight:600;
+  line-height:1.6;
+  overflow-wrap:anywhere;
 }
 
-.related-description {
-  max-width:460px;
-  margin-top:7px;
+.track-artist {
+  margin-top:3px;
   color:#718A88;
   font-size:12px;
-  line-height:1.9;
+  line-height:1.6;
+}
+
+.track-link {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:7px;
+  min-width:105px;
+  padding:8px 13px;
+  border:1px solid #B8CECC;
+  border-radius:30px;
+  color:var(--forest);
+  background:#F5F9F8;
+  font-size:11px;
+  font-weight:500;
+  white-space:nowrap;
+  transition:.2s;
+}
+
+.track-link:hover {
+  background:#E2ECEB;
+  border-color:#8EAFAB;
+}
+
+.track-link span {
+  font-size:13px;
+}
+
+.soundtrack-note {
+  margin-top:15px;
+  color:#819592;
+  font-size:11px;
+  line-height:1.8;
 }
 
 /* FOOTER */
@@ -770,9 +848,58 @@ button {
     font-size:10px;
   }
 
-  .related-content {
-    min-height:200px;
-    padding:32px 20px;
+  .soundtrack-heading {
+    align-items:flex-start;
+    flex-direction:column;
+    gap:3px;
+  }
+
+  .soundtrack-item {
+    grid-template-columns:36px 46px minmax(0,1fr);
+    gap:10px;
+    min-height:82px;
+    padding:12px 10px;
+  }
+
+  .track-number {
+    font-size:14px;
+  }
+
+  .track-artwork {
+    width:46px;
+    height:46px;
+    flex-basis:46px;
+    border-radius:9px;
+    font-size:19px;
+  }
+
+  .track-title {
+    font-size:12px;
+  }
+
+  .track-artist {
+    font-size:10px;
+  }
+
+  .track-link {
+    grid-column:3;
+    justify-self:start;
+    min-width:0;
+    margin-top:5px;
+    padding:5px 10px;
+    font-size:10px;
+  }
+
+  .soundtrack-item {
+    grid-template-rows:auto auto;
+  }
+
+  .track-information {
+    align-self:end;
+  }
+
+  .soundtrack-note {
+    font-size:10px;
   }
 }
 
@@ -855,12 +982,29 @@ button {
     font-size:10px;
   }
 
-  .related-title {
-    font-size:14px;
+  .track-number {
+    font-size:12px;
   }
 
-  .related-description {
+  .soundtrack-item {
+    grid-template-columns:29px 42px minmax(0,1fr);
+    gap:8px;
+    padding:11px 8px;
+  }
+
+  .track-artwork {
+    width:42px;
+    height:42px;
+    flex-basis:42px;
+    font-size:17px;
+  }
+
+  .track-title {
     font-size:11px;
+  }
+
+  .track-artist {
+    font-size:9px;
   }
 }
 
@@ -1041,7 +1185,7 @@ button {
       >
         <span class="streaming-icon">
           <img
-            src="https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/d7/b3/67/d7b36785-baf0-d87b-7868-ea2170bc4ea6/AppIcon-0-0-1x_U007emarketing-0-8-0-0-0-85-220.png/512x512bb.jpg"
+            src="https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/d7/b3/67/d7b36785-baf0-d87b-7868-ea2170bc4ea6/AppIcon-0-0-1x_U007emarketing-0-0-8-0-0-85-220.png/512x512bb.jpg"
             alt="Disney+"
             loading="lazy"
           >
@@ -1233,7 +1377,7 @@ From that day on, Duang gives it his all, ready to love Qin with his whole heart
       </div>
     </div>
 
-    <!-- RELATED -->
+    <!-- RELATED - ORIGINAL SOUNDTRACK -->
     <div class="content-panel" id="relatedPanel" hidden>
 
       <div class="related-heading">
@@ -1241,32 +1385,266 @@ From that day on, Duang gives it his all, ready to love Qin with his whole heart
 
         <h2
           class="section-title"
-          data-th="เนื้อหาที่เกี่ยวข้อง"
-          data-en="Related Content"
-        >เนื้อหาที่เกี่ยวข้อง</h2>
+          data-th="เพลงประกอบซีรีส์"
+          data-en="Series Soundtrack"
+        >เพลงประกอบซีรีส์</h2>
 
         <p
           class="related-intro"
-          data-th="รวมเนื้อหาและผลงานที่เกี่ยวข้องกับซีรีส์ด้วงกับเธอไว้ในส่วนนี้"
-          data-en="A collection of content and works related to Duang with You."
-        >รวมเนื้อหาและผลงานที่เกี่ยวข้องกับซีรีส์ด้วงกับเธอไว้ในส่วนนี้</p>
+          data-th="รวมบทเพลงจากซีรีส์ด้วงกับเธอ ทั้งเพลงประกอบและเพลงที่เกี่ยวข้องกับเรื่องราว"
+          data-en="A collection of songs from Duang with You, including its soundtrack and other songs connected to the series."
+        >รวมบทเพลงจากซีรีส์ด้วงกับเธอ ทั้งเพลงประกอบและเพลงที่เกี่ยวข้องกับเรื่องราว</p>
       </div>
 
-      <div class="related-content">
-        <div class="related-icon">✦</div>
+      <div class="soundtrack-heading">
+        <div>
+          <div class="section-kicker">ORIGINAL SOUNDTRACK</div>
+          <h3
+            data-th="DUANG WITH YOU"
+            data-en="DUANG WITH YOU"
+          >DUANG WITH YOU</h3>
+        </div>
 
-        <div
-          class="related-title"
-          data-th="Duang with You"
-          data-en="Duang with You"
-        >Duang with You</div>
-
-        <p
-          class="related-description"
-          data-th="พื้นที่สำหรับรวบรวมเพลงประกอบซีรีส์ เบื้องหลัง ตัวอย่าง และคอนเทนต์พิเศษที่เกี่ยวข้อง"
-          data-en="A space for the series soundtrack, behind-the-scenes, trailers and related special content."
-        >พื้นที่สำหรับรวบรวมเพลงประกอบซีรีส์ เบื้องหลัง ตัวอย่าง และคอนเทนต์พิเศษที่เกี่ยวข้อง</p>
+        <span
+          class="soundtrack-count"
+          data-th="14 เพลง"
+          data-en="14 TRACKS"
+        >14 เพลง</span>
       </div>
+
+      <div class="soundtrack-list">
+
+        <!-- TRACK 01 -->
+        <div class="soundtrack-item">
+          <div class="track-number">01</div>
+          <div class="track-artwork">♫</div>
+          <div class="track-information">
+            <div class="track-title">จีบไม่จบ (Someday, Say Yes)</div>
+            <div class="track-artist">PROXIE</div>
+            <a
+              class="track-link"
+              href="https://www.youtube.com/results?search_query=PROXIE+Someday+Say+Yes"
+              target="_blank"
+              rel="noopener noreferrer"
+            ><span>▶</span><span data-th="ค้นหาเพลง" data-en="Find song">ค้นหาเพลง</span></a>
+          </div>
+        </div>
+
+        <!-- TRACK 02 -->
+        <div class="soundtrack-item">
+          <div class="track-number">02</div>
+          <div class="track-artwork">♫</div>
+          <div class="track-information">
+            <div class="track-title">เวลา (Time)</div>
+            <div class="track-artist">Por Suppakarn (Qin)</div>
+            <a
+              class="track-link"
+              href="https://www.youtube.com/results?search_query=Por+Suppakarn+Time+Duang+with+You"
+              target="_blank"
+              rel="noopener noreferrer"
+            ><span>▶</span><span data-th="ค้นหาเพลง" data-en="Find song">ค้นหาเพลง</span></a>
+          </div>
+        </div>
+
+        <!-- TRACK 03 -->
+        <div class="soundtrack-item">
+          <div class="track-number">03</div>
+          <div class="track-artwork">♫</div>
+          <div class="track-information">
+            <div class="track-title">Take Our Time</div>
+            <div class="track-artist">JINWOOK &amp; PHUTATCHAI OF BUS</div>
+            <a
+              class="track-link"
+              href="https://www.youtube.com/results?search_query=Take+Our+Time+JINWOOK+PHUTATCHAI"
+              target="_blank"
+              rel="noopener noreferrer"
+            ><span>▶</span><span data-th="ค้นหาเพลง" data-en="Find song">ค้นหาเพลง</span></a>
+          </div>
+        </div>
+
+        <!-- TRACK 04 -->
+        <div class="soundtrack-item">
+          <div class="track-number">04</div>
+          <div class="track-artwork">♫</div>
+          <div class="track-information">
+            <div class="track-title">ไม่ชูสแต่ไม่ท้อ (Don't Give Up)</div>
+            <div class="track-artist">TEETEE</div>
+            <a
+              class="track-link"
+              href="https://www.youtube.com/results?search_query=TEETEE+Don%27t+Give+Up+Duang+with+You"
+              target="_blank"
+              rel="noopener noreferrer"
+            ><span>▶</span><span data-th="ค้นหาเพลง" data-en="Find song">ค้นหาเพลง</span></a>
+          </div>
+        </div>
+
+        <!-- TRACK 05 -->
+        <div class="soundtrack-item">
+          <div class="track-number">05</div>
+          <div class="track-artwork">♫</div>
+          <div class="track-information">
+            <div class="track-title">BOOM 1000%</div>
+            <div class="track-artist">TEETEE, North Chatchapon &amp; Wave Thanaphat</div>
+            <a
+              class="track-link"
+              href="https://www.youtube.com/results?search_query=BOOM+1000%25+TEETEE+North+Wave"
+              target="_blank"
+              rel="noopener noreferrer"
+            ><span>▶</span><span data-th="ค้นหาเพลง" data-en="Find song">ค้นหาเพลง</span></a>
+          </div>
+        </div>
+
+        <!-- TRACK 06 -->
+        <div class="soundtrack-item">
+          <div class="track-number">06</div>
+          <div class="track-artwork">♫</div>
+          <div class="track-information">
+            <div class="track-title">จังหวะยอมรัก (Heart's Timing)</div>
+            <div class="track-artist">Por Suppakarn</div>
+            <a
+              class="track-link"
+              href="https://www.youtube.com/results?search_query=Por+Suppakarn+Heart%27s+Timing"
+              target="_blank"
+              rel="noopener noreferrer"
+            ><span>▶</span><span data-th="ค้นหาเพลง" data-en="Find song">ค้นหาเพลง</span></a>
+          </div>
+        </div>
+
+        <!-- TRACK 07 -->
+        <div class="soundtrack-item">
+          <div class="track-number">07</div>
+          <div class="track-artwork">♫</div>
+          <div class="track-information">
+            <div class="track-title">It Had To Be You</div>
+            <div class="track-artist">COPPER OF BUS</div>
+            <a
+              class="track-link"
+              href="https://www.youtube.com/results?search_query=COPPER+OF+BUS+It+Had+To+Be+You"
+              target="_blank"
+              rel="noopener noreferrer"
+            ><span>▶</span><span data-th="ค้นหาเพลง" data-en="Find song">ค้นหาเพลง</span></a>
+          </div>
+        </div>
+
+        <!-- TRACK 08 -->
+        <div class="soundtrack-item">
+          <div class="track-number">08</div>
+          <div class="track-artwork">♫</div>
+          <div class="track-information">
+            <div class="track-title">สิ่งที่แสนดี</div>
+            <div class="track-artist">TEETEE &amp; Por Suppakarn</div>
+            <a
+              class="track-link"
+              href="https://www.youtube.com/results?search_query=TEETEE+Por+Suppakarn+สิ่งที่แสนดี"
+              target="_blank"
+              rel="noopener noreferrer"
+            ><span>▶</span><span data-th="ค้นหาเพลง" data-en="Find song">ค้นหาเพลง</span></a>
+          </div>
+        </div>
+
+        <!-- TRACK 09 -->
+        <div class="soundtrack-item">
+          <div class="track-number">09</div>
+          <div class="track-artwork">♫</div>
+          <div class="track-information">
+            <div class="track-title">Not The Best But Still Good</div>
+            <div class="track-artist">TEETEE &amp; Por Suppakarn</div>
+            <a
+              class="track-link"
+              href="https://www.youtube.com/results?search_query=Not+The+Best+But+Still+Good+TEETEE+Por"
+              target="_blank"
+              rel="noopener noreferrer"
+            ><span>▶</span><span data-th="ค้นหาเพลง" data-en="Find song">ค้นหาเพลง</span></a>
+          </div>
+        </div>
+
+        <!-- TRACK 10 -->
+        <div class="soundtrack-item">
+          <div class="track-number">10</div>
+          <div class="track-artwork">♫</div>
+          <div class="track-information">
+            <div class="track-title">รักได้แล้ว (NEXT STATUS)</div>
+            <div class="track-artist">DEXX</div>
+            <a
+              class="track-link"
+              href="https://www.youtube.com/results?search_query=DEXX+NEXT+STATUS"
+              target="_blank"
+              rel="noopener noreferrer"
+            ><span>▶</span><span data-th="ค้นหาเพลง" data-en="Find song">ค้นหาเพลง</span></a>
+          </div>
+        </div>
+
+        <!-- TRACK 11 -->
+        <div class="soundtrack-item">
+          <div class="track-number">11</div>
+          <div class="track-artwork">♫</div>
+          <div class="track-information">
+            <div class="track-title">เตรียมใจไว้รักเธอ (101% Love)</div>
+            <div class="track-artist">TEETEE</div>
+            <a
+              class="track-link"
+              href="https://www.youtube.com/results?search_query=TEETEE+101%25+Love"
+              target="_blank"
+              rel="noopener noreferrer"
+            ><span>▶</span><span data-th="ค้นหาเพลง" data-en="Find song">ค้นหาเพลง</span></a>
+          </div>
+        </div>
+
+        <!-- TRACK 12 -->
+        <div class="soundtrack-item">
+          <div class="track-number">12</div>
+          <div class="track-artwork">♫</div>
+          <div class="track-information">
+            <div class="track-title">After The Grey</div>
+            <div class="track-artist">Por Suppakarn (Qin)</div>
+            <a
+              class="track-link"
+              href="https://www.youtube.com/results?search_query=Por+Suppakarn+After+The+Grey"
+              target="_blank"
+              rel="noopener noreferrer"
+            ><span>▶</span><span data-th="ค้นหาเพลง" data-en="Find song">ค้นหาเพลง</span></a>
+          </div>
+        </div>
+
+        <!-- TRACK 13 -->
+        <div class="soundtrack-item">
+          <div class="track-number">13</div>
+          <div class="track-artwork">♫</div>
+          <div class="track-information">
+            <div class="track-title">ขอ (Only You)</div>
+            <div class="track-artist">TEETEE</div>
+            <a
+              class="track-link"
+              href="https://www.youtube.com/results?search_query=TEETEE+Only+You+ขอ"
+              target="_blank"
+              rel="noopener noreferrer"
+            ><span>▶</span><span data-th="ค้นหาเพลง" data-en="Find song">ค้นหาเพลง</span></a>
+          </div>
+        </div>
+
+        <!-- TRACK 14 -->
+        <div class="soundtrack-item">
+          <div class="track-number">14</div>
+          <div class="track-artwork">♫</div>
+          <div class="track-information">
+            <div class="track-title">บทเพลงที่ตามหา (Found)</div>
+            <div class="track-artist">Por Suppakarn</div>
+            <a
+              class="track-link"
+              href="https://www.youtube.com/results?search_query=Por+Suppakarn+Found+บทเพลงที่ตามหา"
+              target="_blank"
+              rel="noopener noreferrer"
+            ><span>▶</span><span data-th="ค้นหาเพลง" data-en="Find song">ค้นหาเพลง</span></a>
+          </div>
+        </div>
+
+      </div>
+
+      <p
+        class="soundtrack-note"
+        data-th="หมายเหตุ: รายการนี้รวบรวมเพลงประกอบและเพลงที่เกี่ยวข้องกับซีรีส์จากเพลย์ลิสต์ที่รวบรวมไว้ ลิงก์จะนำไปยังผลการค้นหาเพลงบน YouTube"
+        data-en="Note: This collection includes soundtrack songs and other songs associated with the series. Links lead to YouTube search results."
+      >หมายเหตุ: รายการนี้รวบรวมเพลงประกอบและเพลงที่เกี่ยวข้องกับซีรีส์จากเพลย์ลิสต์ที่รวบรวมไว้ ลิงก์จะนำไปยังผลการค้นหาเพลงบน YouTube</p>
 
     </div>
 
