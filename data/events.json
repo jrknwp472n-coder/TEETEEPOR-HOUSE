@@ -1,0 +1,18 @@
+
+{
+  "category": {
+    "th": "อีเวนต์",
+    "en": "Events"
+  },
+  "videos": [
+    {
+      "id": "event-001",
+      "title": "ชื่ออีเวนต์",
+      "youtubeId": "YOUTUBE_VIDEO_ID",
+      "date": "2026-01-01",
+      "description": "รายละเอียดอีเวนต์",
+      "eventName": "ชื่องาน",
+      "location": "สถานที่จัดงาน"
+    }
+  ]
+}
