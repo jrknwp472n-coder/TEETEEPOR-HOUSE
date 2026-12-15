@@ -1,1 +1,430 @@
 
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#eeeaf3">
+<meta name="description" content="TEETEEPOR HOUSE | Schedule">
+<title>TEETEEPOR HOUSE | Schedule</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --paper:#faf9f7;
+  --ink:#292735;
+  --muted:#777482;
+  --line:#e9e6e9;
+  --header:#eeeaf3;
+  --purple:#8f79b4;
+  --tee:#C9B8E8;
+  --por:#AFC4E8;
+  --duo:#B9C5E8;
+  --dexx:#405987;
+  --bok:#c98291;
+}
+
+* { box-sizing:border-box; }
+
+body {
+  margin:0;
+  background:var(--paper);
+  color:var(--ink);
+  font-family:'Kanit',sans-serif;
+  font-weight:300;
+}
+
+a { color:inherit; text-decoration:none; }
+
+.site-header {
+  background:var(--header);
+  border-bottom:1px solid var(--line);
+  padding:16px 5%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:16px;
+}
+
+.logo {
+  font-family:'Playfair Display',serif;
+  font-size:21px;
+  font-weight:700;
+  letter-spacing:1px;
+}
+
+.logo small {
+  display:block;
+  font-family:'Kanit',sans-serif;
+  font-size:10px;
+  letter-spacing:3px;
+  color:var(--muted);
+  font-weight:400;
+}
+
+.header-links {
+  display:flex;
+  align-items:center;
+  gap:20px;
+  font-size:13px;
+}
+
+.header-links a:hover { color:var(--purple); }
+
+.hero {
+  text-align:center;
+  padding:65px 20px 42px;
+  background:linear-gradient(135deg,#f1edf7,#edf2f8);
+}
+
+.eyebrow {
+  color:var(--purple);
+  font-size:11px;
+  letter-spacing:3px;
+  font-weight:500;
+}
+
+.hero h1 {
+  font-family:'Playfair Display',serif;
+  font-size:clamp(32px,6vw,52px);
+  margin:12px 0;
+  font-weight:600;
+}
+
+.hero p {
+  color:var(--muted);
+  font-size:14px;
+  margin:0;
+}
+
+main {
+  max-width:1050px;
+  margin:auto;
+  padding:42px 20px 75px;
+}
+
+.toolbar {
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+  margin-bottom:25px;
+}
+
+.toolbar h2 {
+  font-size:20px;
+  font-weight:500;
+  margin:0;
+}
+
+.filters {
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+}
+
+.filters button {
+  border:1px solid var(--line);
+  background:white;
+  color:var(--muted);
+  border-radius:30px;
+  padding:7px 15px;
+  font-family:inherit;
+  font-size:12px;
+  cursor:pointer;
+}
+
+.filters button.active,
+.filters button:hover {
+  background:var(--purple);
+  color:white;
+  border-color:var(--purple);
+}
+
+.event-list {
+  display:grid;
+  gap:14px;
+}
+
+.event-card {
+  display:grid;
+  grid-template-columns:105px 1fr;
+  background:white;
+  border:1px solid var(--line);
+  border-radius:15px;
+  overflow:hidden;
+  transition:transform .2s,box-shadow .2s;
+}
+
+.event-card:hover {
+  transform:translateY(-2px);
+  box-shadow:0 7px 22px #2927350c;
+}
+
+.event-date {
+  background:#eeeaf3;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  padding:18px 8px;
+  text-align:center;
+}
+
+.event-date .day {
+  font-family:'Playfair Display',serif;
+  font-size:30px;
+  line-height:1.2;
+  color:var(--purple);
+}
+
+.event-date .month {
+  font-size:12px;
+  color:var(--muted);
+}
+
+.event-info {
+  padding:17px 20px;
+  min-width:0;
+}
+
+.event-category {
+  display:inline-block;
+  padding:3px 10px;
+  border-radius:20px;
+  background:#f0edf5;
+  color:var(--purple);
+  font-size:10px;
+  margin-bottom:7px;
+}
+
+.event-title {
+  font-size:17px;
+  font-weight:500;
+  margin:0 0 7px;
+}
+
+.event-detail {
+  display:flex;
+  flex-wrap:wrap;
+  gap:6px 16px;
+  color:var(--muted);
+  font-size:12px;
+}
+
+.event-link {
+  display:inline-block;
+  margin-top:10px;
+  color:var(--purple);
+  font-size:12px;
+  font-weight:500;
+}
+
+.empty-state {
+  text-align:center;
+  background:white;
+  border:1px dashed var(--line);
+  border-radius:15px;
+  padding:45px 20px;
+  color:var(--muted);
+  font-size:14px;
+}
+
+.loading {
+  text-align:center;
+  color:var(--muted);
+  padding:35px;
+}
+
+footer {
+  background:var(--header);
+  text-align:center;
+  padding:25px 15px;
+  color:var(--muted);
+  font-size:11px;
+  letter-spacing:1px;
+}
+
+@media(max-width:600px) {
+  .site-header { padding:13px 5%; }
+  .logo { font-size:17px; }
+  .header-links { gap:12px; font-size:11px; }
+  .hero { padding:48px 15px 35px; }
+  main { padding:30px 15px 55px; }
+  .event-card { grid-template-columns:78px 1fr; }
+  .event-date .day { font-size:25px; }
+  .event-info { padding:14px; }
+  .event-title { font-size:15px; }
+}
+</style>
+</head>
+
+<body>
+
+<header class="site-header">
+  <a class="logo" href="index.html">
+    TEETEEPOR HOUSE
+    <small>THE TEEPOR HUB</small>
+  </a>
+
+  <nav class="header-links">
+    <a href="index.html">HOME</a>
+    <a href="profiles.html">PROFILES</a>
+    <a href="schedule.html">SCHEDULE</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="eyebrow">TEETEEPOR HOUSE</div>
+  <h1>Schedule</h1>
+  <p>All upcoming events and activities in one place.</p>
+</section>
+
+<main>
+  <div class="toolbar">
+    <h2>Upcoming & Past Events</h2>
+    <div class="filters" id="filters">
+      <button class="active" data-filter="all">All</button>
+      <button data-filter="Event">Events</button>
+      <button data-filter="Concert">Concerts</button>
+      <button data-filter="Fashion">Fashion</button>
+      <button data-filter="Other">Other</button>
+    </div>
+  </div>
+
+  <div id="eventList" class="event-list">
+    <div class="loading">Loading schedule...</div>
+  </div>
+</main>
+
+<footer>
+  TEETEEPOR HOUSE · THE TEEPOR HUB
+</footer>
+
+<script>
+const eventList = document.getElementById('eventList');
+const filterButtons = document.querySelectorAll('[data-filter]');
+
+let allEvents = [];
+let currentFilter = 'all';
+
+function formatDate(dateString) {
+  const date = new Date(dateString + 'T00:00:00');
+  return {
+    day: date.getDate(),
+    month: date.toLocaleDateString('en-US', { month:'short' }),
+    year: date.getFullYear()
+  };
+}
+
+function renderEvents() {
+  const filtered = allEvents
+    .filter(event => currentFilter === 'all' ||
+      event.category === currentFilter)
+    .sort((a,b) => new Date(a.date) - new Date(b.date));
+
+  if (!filtered.length) {
+    eventList.innerHTML = `
+      <div class="empty-state">
+        No events available in this category.
+      </div>`;
+    return;
+  }
+
+  eventList.innerHTML = filtered.map(event => {
+    const date = formatDate(event.date);
+
+    return `
+      <article class="event-card">
+        <div class="event-date">
+          <span class="day">${date.day}</span>
+          <span class="month">${date.month} ${date.year}</span>
+        </div>
+
+        <div class="event-info">
+          <span class="event-category">${event.category || 'Other'}</span>
+          <h3 class="event-title">${escapeHTML(event.title)}</h3>
+
+          <div class="event-detail">
+            ${event.time ? `<span>◷ ${escapeHTML(event.time)}</span>` : ''}
+            ${event.location ? `<span>⌖ ${escapeHTML(event.location)}</span>` : ''}
+          </div>
+
+          ${event.url ? `
+            <a class="event-link"
+               href="${safeURL(event.url)}"
+               target="_blank"
+               rel="noopener noreferrer">
+              View Details ↗
+            </a>` : ''}
+        </div>
+      </article>`;
+  }).join('');
+}
+
+function escapeHTML(value) {
+  return String(value ?? '').replace(/[&<>"']/g, char => ({
+    '&':'&amp;',
+    '<':'&lt;',
+    '>':'&gt;',
+    '"':'&quot;',
+    "'":'&#39;'
+  })[char]);
+}
+
+function safeURL(value) {
+  try {
+    const url = new URL(value, window.location.href);
+    return ['http:', 'https:'].includes(url.protocol)
+      ? escapeHTML(url.href)
+      : '#';
+  } catch {
+    return '#';
+  }
+}
+
+filterButtons.forEach(button => {
+  button.addEventListener('click', () => {
+    filterButtons.forEach(item => item.classList.remove('active'));
+    button.classList.add('active');
+    currentFilter = button.dataset.filter;
+    renderEvents();
+  });
+});
+
+async function loadSchedule() {
+  try {
+    const response = await fetch('./data/schedule.json');
+
+    if (!response.ok) {
+      throw new Error('Unable to load schedule data');
+    }
+
+    const data = await response.json();
+
+    if (!Array.isArray(data)) {
+      throw new Error('Schedule data must be an array');
+    }
+
+    allEvents = data;
+    renderEvents();
+  } catch (error) {
+    eventList.innerHTML = `
+      <div class="empty-state">
+        Unable to load schedule right now.
+        Please try again later.
+      </div>`;
+    console.error(error);
+  }
+}
+
+loadSchedule();
+</script>
+
+</body>
+</html>
+
