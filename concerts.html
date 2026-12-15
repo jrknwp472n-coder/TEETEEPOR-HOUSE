@@ -1,1 +1,540 @@
 
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#faf9f7">
+<meta name="description" content="Concert archive of TeeTee and Por.">
+<title>TEETEEPOR HOUSE | Concerts</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@300;400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --paper: #faf9f7;
+  --ink: #292735;
+  --muted: #777482;
+  --purple: #C9B8E8;
+  --blue: #AFC4E8;
+  --line: #e9e6e2;
+  --white: #ffffff;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: 'IBM Plex Sans Thai', sans-serif;
+  line-height: 1.7;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(250,249,247,.88);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid rgba(41,39,53,.08);
+}
+
+.header-inner {
+  max-width: 1200px;
+  margin: auto;
+  padding: 17px 5%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.logo {
+  font-family: 'Playfair Display', serif;
+  font-size: 21px;
+  font-weight: 700;
+  letter-spacing: .5px;
+  white-space: nowrap;
+}
+
+.logo span {
+  font-weight: 500;
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  gap: 25px;
+  font-size: 13px;
+}
+
+.nav a {
+  color: var(--muted);
+  transition: color .2s;
+}
+
+.nav a:hover,
+.nav a.active {
+  color: var(--ink);
+}
+
+.nav a.active {
+  font-weight: 600;
+}
+
+.menu-toggle {
+  display: none;
+  border: 1px solid var(--line);
+  background: transparent;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  font-size: 20px;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.hero {
+  max-width: 1200px;
+  margin: auto;
+  padding: 90px 5% 55px;
+}
+
+.eyebrow {
+  color: var(--muted);
+  font-size: 11px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  margin-bottom: 13px;
+}
+
+.hero h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(42px, 7vw, 76px);
+  line-height: 1.1;
+  font-weight: 600;
+  letter-spacing: -1.5px;
+}
+
+.hero-description {
+  color: var(--muted);
+  font-size: 14px;
+  max-width: 550px;
+  margin-top: 20px;
+}
+
+.hero-line {
+  width: 65px;
+  height: 3px;
+  background: linear-gradient(90deg, var(--purple), var(--blue));
+  margin-top: 30px;
+}
+
+.content {
+  max-width: 1200px;
+  margin: auto;
+  padding: 0 5% 100px;
+}
+
+.section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 25px;
+}
+
+.section-heading h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 25px;
+  font-weight: 600;
+}
+
+.count {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.concert-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 25px;
+}
+
+.concert-card {
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 15px;
+  overflow: hidden;
+  transition: transform .25s, box-shadow .25s;
+}
+
+.concert-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 30px rgba(41,39,53,.07);
+}
+
+.concert-image {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  display: block;
+  background: #eeecef;
+}
+
+.concert-image.placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--muted);
+  font-family: 'Playfair Display', serif;
+  font-size: 18px;
+  letter-spacing: 2px;
+  background: linear-gradient(135deg, #eee8f5, #e8eff8);
+}
+
+.concert-info {
+  padding: 20px;
+}
+
+.concert-date {
+  font-size: 11px;
+  color: var(--muted);
+  letter-spacing: 1px;
+  margin-bottom: 8px;
+}
+
+.concert-title {
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.5;
+  margin-bottom: 9px;
+}
+
+.concert-category {
+  display: inline-block;
+  color: #65577c;
+  background: #f1ecf8;
+  border-radius: 30px;
+  padding: 4px 11px;
+  font-size: 10px;
+  margin-bottom: 12px;
+}
+
+.concert-description {
+  color: var(--muted);
+  font-size: 13px;
+  margin-bottom: 15px;
+}
+
+.concert-location {
+  color: var(--muted);
+  font-size: 12px;
+  margin-bottom: 15px;
+}
+
+.view-link {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 600;
+  border-bottom: 1px solid var(--ink);
+  padding-bottom: 3px;
+}
+
+.empty-state {
+  text-align: center;
+  padding: 65px 20px;
+  border: 1px dashed #d9d4df;
+  border-radius: 15px;
+  color: var(--muted);
+  grid-column: 1 / -1;
+}
+
+.empty-state strong {
+  display: block;
+  color: var(--ink);
+  font-size: 17px;
+  margin-bottom: 8px;
+}
+
+.error-message {
+  text-align: center;
+  padding: 35px 20px;
+  color: #9b5555;
+  grid-column: 1 / -1;
+}
+
+.site-footer {
+  border-top: 1px solid var(--line);
+  padding: 35px 5%;
+  text-align: center;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.footer-logo {
+  font-family: 'Playfair Display', serif;
+  color: var(--ink);
+  font-size: 18px;
+  margin-bottom: 7px;
+}
+
+@media (max-width: 850px) {
+  .concert-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .nav {
+    gap: 15px;
+  }
+}
+
+@media (max-width: 650px) {
+  .header-inner {
+    padding: 13px 5%;
+  }
+
+  .menu-toggle {
+    display: block;
+  }
+
+  .nav {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: var(--paper);
+    border-bottom: 1px solid var(--line);
+    padding: 20px 5%;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+  }
+
+  .nav.open {
+    display: flex;
+  }
+
+  .hero {
+    padding-top: 65px;
+  }
+
+  .concert-grid {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .concert-image {
+    aspect-ratio: 16 / 9;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a href="index.html" class="logo">TEETEEPOR <span>HOUSE</span></a>
+
+    <button class="menu-toggle" id="menuToggle"
+      aria-label="Open navigation"
+      aria-expanded="false">☰</button>
+
+    <nav class="nav" id="mainNav">
+      <a href="index.html">Home</a>
+      <a href="profiles.html">Profiles</a>
+      <a href="schedule.html">Schedule</a>
+      <a href="past-events.html">Past Events</a>
+      <a href="events.html">Events</a>
+      <a href="concerts.html" class="active">Concerts</a>
+      <a href="series.html">Series</a>
+      <a href="gallery.html">Gallery</a>
+      <a href="variety.html">Variety</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <p class="eyebrow">TEETEEPOR HOUSE · EVENT ARCHIVE</p>
+    <h1>Concerts</h1>
+    <p class="hero-description">
+      รวมคอนเสิร์ตและแฟนคอนเสิร์ตของตี๋ตี๋และป๋อ
+      พร้อมรายละเอียดและบันทึกความทรงจำจากแต่ละงาน
+    </p>
+    <div class="hero-line"></div>
+  </section>
+
+  <section class="content">
+    <div class="section-heading">
+      <h2>All Concerts</h2>
+      <span class="count" id="concertCount">0 Concerts</span>
+    </div>
+
+    <div class="concert-grid" id="concertGrid">
+      <div class="empty-state">
+        <strong>กำลังโหลดข้อมูล</strong>
+        กรุณารอสักครู่...
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="footer-logo">TEETEEPOR HOUSE</div>
+  <p>A fan archive dedicated to TeeTee &amp; Por.</p>
+</footer>
+
+<script>
+const grid = document.getElementById("concertGrid");
+const count = document.getElementById("concertCount");
+
+const escapeHTML = (value = "") => String(value).replace(/[&<>"']/g, char => ({
+  "&": "&amp;",
+  "<": "&lt;",
+  ">": "&gt;",
+  '"': "&quot;",
+  "'": "&#039;"
+}[char]));
+
+const isConcert = (item) => {
+  const category = String(item.category || "").toLowerCase().trim();
+  return [
+    "concert",
+    "fan concert",
+    "คอนเสิร์ต",
+    "แฟนคอนเสิร์ต"
+  ].includes(category);
+};
+
+function formatDate(dateString) {
+  if (!dateString) return "";
+
+  const date = new Date(dateString + "T00:00:00");
+
+  if (Number.isNaN(date.getTime())) {
+    return escapeHTML(dateString);
+  }
+
+  return new Intl.DateTimeFormat("th-TH", {
+    day: "numeric",
+    month: "long",
+    year: "numeric"
+  }).format(date);
+}
+
+function renderConcert(item) {
+  const image = item.image
+    ? `<img class="concert-image"
+         src="${escapeHTML(item.image)}"
+         alt="${escapeHTML(item.title || "Concert")}"
+         loading="lazy"
+         onerror="this.style.display='none'">`
+    : `<div class="concert-image placeholder">CONCERT</div>`;
+
+  const title = escapeHTML(item.title || "Untitled Concert");
+  const date = formatDate(item.date);
+  const category = escapeHTML(item.category || "Concert");
+  const description = escapeHTML(item.description || "");
+  const location = escapeHTML(item.location || "");
+  const url = String(item.url || "").trim();
+
+  const link = url
+    ? `<a class="view-link" href="${escapeHTML(url)}"
+         target="_blank" rel="noopener noreferrer">View Details ↗</a>`
+    : "";
+
+  return `
+    <article class="concert-card">
+      ${image}
+      <div class="concert-info">
+        ${date ? `<p class="concert-date">${date}</p>` : ""}
+        <h3 class="concert-title">${title}</h3>
+        <span class="concert-category">${category}</span>
+        ${description ? `<p class="concert-description">${description}</p>` : ""}
+        ${location ? `<p class="concert-location">📍 ${location}</p>` : ""}
+        ${link}
+      </div>
+    </article>
+  `;
+}
+
+async function loadConcerts() {
+  try {
+    const response = await fetch("data/events.json");
+
+    if (!response.ok) {
+      throw new Error("Unable to load events.json");
+    }
+
+    const events = await response.json();
+
+    if (!Array.isArray(events)) {
+      throw new Error("Invalid JSON format");
+    }
+
+    const concerts = events
+      .filter(isConcert)
+      .sort((a, b) => {
+        return new Date(b.date || 0) - new Date(a.date || 0);
+      });
+
+    count.textContent = `${concerts.length} Concerts`;
+
+    if (concerts.length === 0) {
+      grid.innerHTML = `
+        <div class="empty-state">
+          <strong>ยังไม่มีข้อมูลคอนเสิร์ต</strong>
+          เมื่อเพิ่มรายการ Concert หรือ Fan Concert
+          ลงใน events.json ข้อมูลจะแสดงที่หน้านี้
+        </div>
+      `;
+      return;
+    }
+
+    grid.innerHTML = concerts.map(renderConcert).join("");
+
+  } catch (error) {
+    console.error(error);
+
+    grid.innerHTML = `
+      <div class="error-message">
+        ไม่สามารถโหลดข้อมูลคอนเสิร์ตได้
+        กรุณาตรวจสอบไฟล์ data/events.json
+      </div>
+    `;
+  }
+}
+
+const menuToggle = document.getElementById("menuToggle");
+const mainNav = document.getElementById("mainNav");
+
+menuToggle.addEventListener("click", () => {
+  const isOpen = mainNav.classList.toggle("open");
+  menuToggle.setAttribute("aria-expanded", String(isOpen));
+  menuToggle.textContent = isOpen ? "×" : "☰";
+});
+
+loadConcerts();
+</script>
+
+</body>
+</html>
+
