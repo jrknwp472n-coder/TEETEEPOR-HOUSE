@@ -1,1 +1,365 @@
 
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#faf9f7">
+<title>TEETEEPOR HOUSE | Past Events</title>
+
+<style>
+:root {
+  --paper: #faf9f7;
+  --ink: #292735;
+  --muted: #777482;
+  --purple: #C9B8E8;
+  --line: #e9e6e2;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: Arial, "Noto Sans Thai", sans-serif;
+  line-height: 1.6;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: rgba(250,249,247,.94);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--line);
+}
+
+nav {
+  max-width: 1120px;
+  margin: auto;
+  padding: 16px 22px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+}
+
+.logo {
+  font-weight: 800;
+  letter-spacing: .08em;
+}
+
+.logo span {
+  font-weight: 400;
+}
+
+.nav-links {
+  display: flex;
+  gap: 18px;
+  flex-wrap: wrap;
+  font-size: .9rem;
+}
+
+main {
+  max-width: 1120px;
+  margin: auto;
+  padding: 55px 22px 80px;
+}
+
+.eyebrow {
+  color: var(--muted);
+  font-size: .75rem;
+  letter-spacing: .18em;
+}
+
+h1 {
+  font-size: clamp(2.5rem, 7vw, 5rem);
+  line-height: 1.1;
+  margin: 12px 0;
+}
+
+.intro {
+  color: var(--muted);
+  max-width: 650px;
+}
+
+.archive-section {
+  margin-top: 45px;
+}
+
+.archive-year {
+  margin: 35px 0 15px;
+  font-size: 1.5rem;
+}
+
+.archive-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 20px;
+}
+
+.archive-card {
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  overflow: hidden;
+}
+
+.archive-image {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  background: #eee8f6;
+  display: block;
+}
+
+.archive-content {
+  padding: 20px;
+}
+
+.archive-date {
+  color: var(--muted);
+  font-size: .85rem;
+}
+
+.archive-title {
+  font-size: 1.2rem;
+  margin: 8px 0;
+}
+
+.archive-category {
+  display: inline-block;
+  background: #eee8f6;
+  padding: 4px 12px;
+  border-radius: 30px;
+  font-size: .78rem;
+  margin: 5px 0;
+}
+
+.archive-location {
+  color: var(--muted);
+  font-size: .9rem;
+}
+
+.archive-description {
+  font-size: .9rem;
+}
+
+.archive-link {
+  display: inline-block;
+  margin-top: 12px;
+  background: var(--ink);
+  color: white;
+  padding: 9px 16px;
+  border-radius: 30px;
+  font-size: .85rem;
+}
+
+.empty {
+  padding: 35px;
+  text-align: center;
+  border: 1px dashed var(--line);
+  border-radius: 16px;
+  color: var(--muted);
+}
+
+footer {
+  border-top: 1px solid var(--line);
+  text-align: center;
+  padding: 25px;
+  color: var(--muted);
+  font-size: .85rem;
+}
+
+@media(max-width:700px) {
+  nav {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .nav-links {
+    gap: 12px;
+    font-size: .82rem;
+  }
+
+  main {
+    padding-top: 35px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <nav>
+    <a class="logo" href="index.html">
+      TEETEEPOR <span>HOUSE</span>
+    </a>
+
+    <div class="nav-links">
+      <a href="profiles.html">Profiles</a>
+      <a href="schedule.html">Schedule</a>
+      <a href="past-events.html">Past Events</a>
+      <a href="events.html">Events</a>
+      <a href="series.html">Series</a>
+      <a href="gallery.html">Gallery</a>
+      <a href="variety.html">Variety</a>
+    </div>
+  </nav>
+</header>
+
+<main>
+
+  <section>
+    <div class="eyebrow">TEETEEPOR HOUSE · ARCHIVE</div>
+    <h1>Past Events</h1>
+    <p class="intro">
+      รวมบันทึกตารางงาน กิจกรรม และผลงานที่ผ่านมา
+      ของตี๋ตี๋และป๋อ เรียงตามวันและเวลา
+    </p>
+  </section>
+
+  <section class="archive-section">
+    <div id="archiveList">
+      <div class="empty">กำลังโหลดประวัติงาน...</div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  TEETEEPOR HOUSE
+</footer>
+
+<script>
+const archiveList = document.getElementById("archiveList");
+
+function escapeHTML(value) {
+  return String(value ?? "").replace(/[&<>"']/g, char => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;"
+  })[char]);
+}
+
+async function loadPastEvents() {
+  try {
+    const response = await fetch("data/past-events.json");
+
+    if (!response.ok) {
+      throw new Error("Cannot load past-events.json");
+    }
+
+    const events = await response.json();
+
+    events.sort((a, b) =>
+      (b.date || "").localeCompare(a.date || "")
+    );
+
+    if (!events.length) {
+      archiveList.innerHTML =
+        '<div class="empty">ยังไม่มีประวัติงานที่ผ่านมา</div>';
+      return;
+    }
+
+    const grouped = {};
+
+    events.forEach(event => {
+      const year = event.date
+        ? event.date.substring(0, 4)
+        : "ไม่ระบุปี";
+
+      if (!grouped[year]) {
+        grouped[year] = [];
+      }
+
+      grouped[year].push(event);
+    });
+
+    archiveList.innerHTML = Object.keys(grouped)
+      .sort((a, b) => b.localeCompare(a))
+      .map(year => `
+        <section>
+          <h2 class="archive-year">${escapeHTML(year)}</h2>
+
+          <div class="archive-grid">
+            ${grouped[year].map(event => `
+              <article class="archive-card">
+
+                ${event.image ? `
+                  <img
+                    class="archive-image"
+                    src="${escapeHTML(event.image)}"
+                    alt="${escapeHTML(event.title)}"
+                    loading="lazy"
+                  >
+                ` : ""}
+
+                <div class="archive-content">
+
+                  <div class="archive-date">
+                    ${escapeHTML(event.date)}
+                    ${event.time ? " · " + escapeHTML(event.time) : ""}
+                  </div>
+
+                  <h3 class="archive-title">
+                    ${escapeHTML(event.title)}
+                  </h3>
+
+                  ${event.category ? `
+                    <span class="archive-category">
+                      ${escapeHTML(event.category)}
+                    </span>
+                  ` : ""}
+
+                  <p class="archive-location">
+                    ${escapeHTML(event.location)}
+                  </p>
+
+                  <p class="archive-description">
+                    ${escapeHTML(event.description)}
+                  </p>
+
+                  ${event.url ? `
+                    <a
+                      class="archive-link"
+                      href="${escapeHTML(event.url)}"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      ดูรายละเอียด
+                    </a>
+                  ` : ""}
+
+                </div>
+              </article>
+            `).join("")}
+          </div>
+        </section>
+      `).join("");
+
+  } catch (error) {
+    archiveList.innerHTML =
+      '<div class="empty">ไม่สามารถโหลดประวัติงานได้ กรุณาตรวจสอบไฟล์ JSON</div>';
+
+    console.error(error);
+  }
+}
+
+loadPastEvents();
+</script>
+
+</body>
+</html>
+
