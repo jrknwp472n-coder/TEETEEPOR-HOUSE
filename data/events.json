@@ -1,18 +1,23 @@
 
-{
-  "category": {
-    "th": "อีเวนต์",
-    "en": "Events"
+[
+  {
+    "id": "event-001",
+    "title": "ชื่องาน",
+    "date": "2026-12-20",
+    "time": "18:00",
+    "location": "สถานที่จัดงาน",
+    "category": "Event",
+    "status": "upcoming",
+    "url": ""
   },
-  "videos": [
-    {
-      "id": "event-001",
-      "title": "ชื่ออีเวนต์",
-      "youtubeId": "YOUTUBE_VIDEO_ID",
-      "date": "2026-01-01",
-      "description": "รายละเอียดอีเวนต์",
-      "eventName": "ชื่องาน",
-      "location": "สถานที่จัดงาน"
-    }
-  ]
-}
+  {
+    "id": "event-002",
+    "title": "ชื่องานที่ผ่านมา",
+    "date": "2026-12-10",
+    "time": "14:00",
+    "location": "สถานที่จัดงาน",
+    "category": "Fan Meeting",
+    "status": "completed",
+    "url": ""
+  }
+]
