@@ -1,1 +1,190 @@
-
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Explore series featuring TeeTee and Por.">
+<meta name="theme-color" content="#faf9f7">
+<title>TEETEEPOR HOUSE | SERIES</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --paper: #faf9f7;
+  --ink: #292735;
+  --muted: #777482;
+  --purple: #C9B8E8;
+  --blue: #AFC4E8;
+  --line: rgba(41,39,53,.12);
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: 'IBM Plex Sans Thai', sans-serif;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 17px 7%;
+  background: rgba(250,249,247,.88);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--line);
+}
+.logo {
+  font-size: 19px;
+  font-weight: 700;
+  letter-spacing: .04em;
+}
+.logo span {
+  font-weight: 400;
+}
+.back-link {
+  font-size: 13px;
+  color: var(--muted);
+}
+main {
+  width: min(1100px, 86%);
+  margin: auto;
+  padding: 75px 0 100px;
+}
+.eyebrow {
+  font-size: 11px;
+  letter-spacing: .22em;
+  color: var(--muted);
+  text-transform: uppercase;
+}
+h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(42px, 8vw, 76px);
+  font-weight: 500;
+  margin: 12px 0;
+}
+.intro {
+  color: var(--muted);
+  line-height: 1.8;
+  max-width: 580px;
+  font-size: 14px;
+  margin-bottom: 42px;
+}
+.series-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+}
+.series-card {
+  display: block;
+  padding: 30px;
+  min-height: 190px;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: rgba(255,255,255,.55);
+  transition: .25s ease;
+}
+.series-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--purple);
+  background: white;
+}
+.series-number {
+  color: var(--muted);
+  font-family: 'Playfair Display', serif;
+  font-size: 14px;
+}
+.series-card h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(22px, 3vw, 30px);
+  font-weight: 500;
+  margin: 24px 0 5px;
+}
+.thai-title {
+  color: var(--muted);
+  font-size: 14px;
+}
+.view-link {
+  display: inline-block;
+  margin-top: 20px;
+  font-size: 11px;
+  letter-spacing: .12em;
+}
+footer {
+  border-top: 1px solid var(--line);
+  padding: 25px 7%;
+  text-align: center;
+  color: var(--muted);
+  font-size: 11px;
+  letter-spacing: .1em;
+}
+@media (max-width: 650px) {
+  main {
+    padding-top: 55px;
+  }
+  .series-grid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+  .series-card {
+    min-height: 165px;
+    padding: 24px;
+  }
+}
+</style>
+</head>
+<body>
+<header class="site-header">
+  <a class="logo" href="../index.html">
+    TEETEEPOR <span>HOUSE</span>
+  </a>
+  <a class="back-link" href="../index.html">← HOME</a>
+</header>
+<main>
+  <div class="eyebrow">TEETEEPOR HOUSE / COLLECTION</div>
+  <h1>SERIES</h1>
+  <p class="intro">
+    Explore the series and stories featuring TeeTee and Por.
+    Select a title to discover its story, cast, episodes and more.
+  </p>
+  <section class="series-grid">
+    <a class="series-card" href="../teeteepor/series/your-sky-series.html">
+      <div class="series-number">01 / 2024</div>
+      <h2>Your Sky</h2>
+      <div class="thai-title">กี่หมื่นฟ้า</div>
+      <span class="view-link">EXPLORE SERIES ↗</span>
+    </a>
+    <a class="series-card" href="../teeteepor/series/your-sky-of-us-series.html">
+      <div class="series-number">02 / 2025</div>
+      <h2>Your Sky of Us</h2>
+      <div class="thai-title">กี่หมื่นฟ้า (ตอนพิเศษ)</div>
+      <span class="view-link">EXPLORE SERIES ↗</span>
+    </a>
+    <a class="series-card" href="../teeteepor/series/friend-benefit-series.html">
+      <div class="series-number">03 / 2025</div>
+      <h2>Friend Benefit</h2>
+      <div class="thai-title">สนิท | แค่ | เพื่อน</div>
+      <span class="view-link">EXPLORE SERIES ↗</span>
+    </a>
+    <a class="series-card" href="../teeteepor/series/duang-with-you-series.html">
+      <div class="series-number">04 / 2026</div>
+      <h2>Duang with You</h2>
+      <div class="thai-title">ด้วงกับเธอ</div>
+      <span class="view-link">EXPLORE SERIES ↗</span>
+    </a>
+  </section>
+</main>
+<footer>
+  TEETEEPOR HOUSE · THE TEEPOR HUB
+</footer>
+</body>
+</html>
