@@ -1,13 +1,13 @@
-"image": "images/profiles/teeteepor/teeteepor-main.jpg"
+
 [
-   {
+  {
     "id": "teeteepor",
     "name": "TEETEEPOR",
     "thai_name": "ตี๋ตี๋ป๋อ",
     "full_name": "",
     "type": "pair",
     "members": ["teetee", "por"],
-    "image": "",
+    "image": "images/profiles/teeteepor/teeteepor-main.jpg",
     "biography": "",
     "social": {
       "instagram": "",
@@ -17,20 +17,20 @@
     "profile_url": "profiles/teeteepor.html"
   },
   {
-  "id": "teetee",
-  "name": "TEETEE",
-  "thai_name": "ตี๋ตี๋",
-  "full_name": "วันพิชิต",
-  "type": "individual",
-  "image": "images/profiles/teetee/teetee-main.jpg",
-  "birthday": "",
-  "biography": "",
-  "social": {
-    "instagram": "",
-    "x": "",
-    "tiktok": ""
-  },
-  "profile_url": "profiles/teetee.html"
+    "id": "teetee",
+    "name": "TEETEE",
+    "thai_name": "ตี๋ตี๋",
+    "full_name": "วันพิชิต",
+    "type": "individual",
+    "image": "images/profiles/teetee/teetee-main.jpg",
+    "birthday": "",
+    "biography": "",
+    "social": {
+      "instagram": "",
+      "x": "",
+      "tiktok": ""
+    },
+    "profile_url": "profiles/teetee.html"
   },
   {
     "id": "por",
@@ -38,7 +38,7 @@
     "thai_name": "ป๋อ",
     "full_name": "ศุภการ",
     "type": "individual",
-    "image": "",
+    "image": "images/profiles/por/por-main.jpg",
     "birthday": "",
     "biography": "",
     "social": {
@@ -54,7 +54,7 @@
     "thai_name": "BOKBEAR",
     "full_name": "",
     "type": "individual",
-    "image": "",
+    "image": "images/profiles/bokbear/bokbear-main.jpg",
     "birthday": "",
     "biography": "",
     "social": {
@@ -70,7 +70,7 @@
     "thai_name": "DEXX",
     "full_name": "",
     "type": "individual",
-    "image": "",
+    "image": "images/profiles/dexx/dexx-main.jpg",
     "birthday": "",
     "biography": "",
     "social": {
