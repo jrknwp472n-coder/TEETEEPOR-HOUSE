@@ -1,6 +1,6 @@
 "image": "images/profiles/teetee/teetee-main.jpg"
 [
-   {
+  {
     "id": "teeteepor",
     "name": "TEETEEPOR",
     "thai_name": "ตี๋ตี๋ป๋อ",
@@ -22,7 +22,7 @@
     "thai_name": "ตี๋ตี๋",
     "full_name": "วันพิชิต",
     "type": "individual",
-    "image": "",
+    "image": "images/profiles/teetee/teetee-main.jpg",
     "birthday": "",
     "biography": "",
     "social": {
