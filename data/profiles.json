@@ -1,5 +1,21 @@
 "image": "images/profiles/teetee/teetee-main.jpg"
 [
+   {
+    "id": "teeteepor",
+    "name": "TEETEEPOR",
+    "thai_name": "ตี๋ตี๋ป๋อ",
+    "full_name": "",
+    "type": "pair",
+    "members": ["teetee", "por"],
+    "image": "",
+    "biography": "",
+    "social": {
+      "instagram": "",
+      "x": "",
+      "tiktok": ""
+    },
+    "profile_url": "profiles/teeteepor.html"
+  },
   {
     "id": "teetee",
     "name": "TEETEE",
@@ -63,22 +79,6 @@
       "tiktok": ""
     },
     "profile_url": "profiles/dexx.html"
-  },
-  {
-    "id": "teeteepor",
-    "name": "TEETEEPOR",
-    "thai_name": "ตี๋ตี๋ป๋อ",
-    "full_name": "",
-    "type": "pair",
-    "members": ["teetee", "por"],
-    "image": "",
-    "biography": "",
-    "social": {
-      "instagram": "",
-      "x": "",
-      "tiktok": ""
-    },
-    "profile_url": "profiles/teeteepor.html"
   }
 ]
 
