@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="th">
 <head>
@@ -8,6 +9,7 @@
 <meta name="description" content="TEETEEPOR HOUSE — The Teepor Hub. A fanbase archive dedicated to TeeTee and Por, their works, activities and memorable moments.">
 <meta name="keywords" content="TEETEEPOR, TeeTee, Por, ตี๋ตี๋, ป๋อ, Fanbase, Archive">
 <meta name="author" content="TEETEEPOR HOUSE">
+<meta name="robots" content="index, follow">
 
 <meta property="og:title" content="TEETEEPOR HOUSE | THE TEEPOR HUB">
 <meta property="og:description" content="A home to support, a hub to discover.">
@@ -22,7 +24,7 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 
 <style>
 :root {
@@ -44,6 +46,7 @@
 
   --font-th: "IBM Plex Sans Thai", sans-serif;
   --font-en: "Inter", sans-serif;
+  --font-display: "Playfair Display", serif;
 
   --content: 1200px;
   --header-height: 76px;
@@ -107,8 +110,6 @@ img {
   width: min(var(--content), calc(100% - 64px));
   margin-inline: auto;
 }
-
-/* ACCESSIBILITY */
 
 .skip-link {
   position: fixed;
@@ -262,8 +263,6 @@ body.lang-th .section-heading h2 {
   font-size: 11px;
 }
 
-/* MENU BUTTON */
-
 .menu-toggle {
   display: flex;
   flex-direction: column;
@@ -295,7 +294,7 @@ body.lang-th .section-heading h2 {
   transform: translateY(-2.625px) rotate(-45deg);
 }
 
-/* MENU PANEL */
+/* MENU */
 
 .menu-overlay {
   position: fixed;
@@ -483,8 +482,6 @@ body.lang-th .section-heading h2 {
   letter-spacing: .13em;
 }
 
-/* HERO BOTTOM */
-
 .hero-bottom {
   display: flex;
   align-items: center;
@@ -523,8 +520,9 @@ body.lang-th .section-heading h2 {
 
 .intro-heading h2 {
   margin: 12px 0 0;
+  font-family: var(--font-display);
   font-size: clamp(34px, 4vw, 46px);
-  font-weight: 600;
+  font-weight: 500;
   letter-spacing: -.045em;
   line-height: 1.25;
 }
@@ -545,7 +543,7 @@ body.lang-th .section-heading h2 {
   line-height: 1.9;
 }
 
-/* UPCOMING SCHEDULE */
+/* SCHEDULE */
 
 .schedule-section {
   padding: 0 0 88px;
@@ -554,8 +552,8 @@ body.lang-th .section-heading h2 {
 
 .schedule-box {
   padding: 34px 36px 25px;
-  background: #FFFFFF;
-  border: 1px solid #E9E6E2;
+  background: var(--white);
+  border: 1px solid var(--line);
   border-radius: 18px;
   box-shadow: 0 8px 28px rgba(41,39,53,.035);
 }
@@ -566,7 +564,7 @@ body.lang-th .section-heading h2 {
   justify-content: space-between;
   gap: 20px;
   padding-bottom: 22px;
-  border-bottom: 1px solid #E9E6E2;
+  border-bottom: 1px solid var(--line);
 }
 
 .schedule-heading h2 {
@@ -609,7 +607,7 @@ body.lang-th .schedule-heading h2 {
 .schedule-group + .schedule-group {
   margin-top: 24px;
   padding-top: 25px;
-  border-top: 1px solid #E9E6E2;
+  border-top: 1px solid var(--line);
 }
 
 .schedule-group-title {
@@ -617,7 +615,7 @@ body.lang-th .schedule-heading h2 {
   align-items: center;
   gap: 10px;
   margin: 0 0 13px;
-  color: #777482;
+  color: var(--muted);
   font-family: var(--font-en);
   font-size: 11px;
   font-weight: 800;
@@ -641,11 +639,11 @@ body.lang-th .schedule-group-title {
   grid-template-columns: 88px minmax(0, 1fr) auto;
   align-items: center;
   gap: 22px;
-  min-height: 116px;
+  min-height: 105px;
   margin-bottom: 10px;
   padding: 18px 20px;
   background: #FAF9F7;
-  border: 1px solid #E9E6E2;
+  border: 1px solid var(--line);
   border-radius: 12px;
   transition: background .2s ease, border-color .2s ease;
 }
@@ -677,7 +675,7 @@ body.lang-th .schedule-group-title {
 .schedule-month {
   display: flex;
   flex-direction: column;
-  color: #777482;
+  color: var(--muted);
   font-family: var(--font-en);
   font-size: 9px;
   font-weight: 700;
@@ -701,7 +699,7 @@ body.lang-th .schedule-group-title {
   align-items: center;
   gap: 8px;
   margin-bottom: 5px;
-  color: #777482;
+  color: var(--muted);
   font-family: var(--font-en);
   font-size: 9px;
   font-weight: 800;
@@ -724,10 +722,6 @@ body.lang-th .schedule-group-title {
   background: var(--por);
 }
 
-/* TEETEEPOR: YELLOW STAR
-   ใช้พื้นที่เท่ากับจุดของ TEETEE
-   เพื่อให้ข้อความเริ่มต้นตรงแนวเดียวกัน */
-
 .schedule-dot.duo {
   display: inline-flex;
   align-items: center;
@@ -737,7 +731,6 @@ body.lang-th .schedule-group-title {
   flex: 0 0 7px;
   background: transparent;
   border-radius: 0;
-  font-size: 0;
 }
 
 .schedule-dot.duo::before {
@@ -755,6 +748,7 @@ body.lang-th .schedule-group-title {
   font-size: 15px;
   font-weight: 600;
   line-height: 1.5;
+  overflow-wrap: anywhere;
 }
 
 .schedule-meta {
@@ -787,6 +781,20 @@ body.lang-th .schedule-group-title {
 
 .schedule-status.tbc {
   color: #9386A5;
+}
+
+.schedule-state {
+  padding: 30px 18px;
+  color: var(--muted);
+  background: #FAF9F7;
+  border: 1px dashed #DEDAD5;
+  border-radius: 12px;
+  font-size: 12px;
+  text-align: center;
+}
+
+.schedule-state.error {
+  color: #956D70;
 }
 
 .schedule-footnote {
@@ -923,6 +931,7 @@ body.lang-th .schedule-group-title {
   font-weight: 700;
   letter-spacing: -.035em;
   line-height: 1.2;
+  overflow-wrap: anywhere;
 }
 
 .profile-type {
@@ -936,6 +945,16 @@ body.lang-th .schedule-group-title {
 
 .profile-card.dexx .profile-name {
   color: var(--dexx);
+}
+
+.profile-state {
+  grid-column: 1 / -1;
+  padding: 24px;
+  color: var(--muted);
+  background: var(--paper);
+  border: 1px dashed var(--line);
+  text-align: center;
+  font-size: 12px;
 }
 
 /* SERIES */
@@ -994,8 +1013,9 @@ body.lang-th .schedule-group-title {
 
 .series-info h3 {
   margin: 10px 0;
+  font-family: var(--font-display);
   font-size: clamp(27px, 4vw, 38px);
-  font-weight: 600;
+  font-weight: 500;
   letter-spacing: -.04em;
   line-height: 1.25;
 }
@@ -1066,7 +1086,7 @@ body.lang-th .schedule-group-title {
 .closing-section blockquote {
   max-width: 760px;
   margin: 0 auto;
-  font-family: var(--font-en);
+  font-family: var(--font-display);
   font-size: clamp(27px, 4.5vw, 43px);
   font-weight: 500;
   letter-spacing: -.045em;
@@ -1268,8 +1288,6 @@ body.lang-th .schedule-group-title {
     gap: 10px;
   }
 
-  /* MENU BUTTON */
-
   .menu-toggle {
     width: 36px;
     height: 36px;
@@ -1289,8 +1307,6 @@ body.lang-th .schedule-group-title {
     transform: translateY(-2.6px) rotate(-45deg);
   }
 
-  /* MENU DRAWER */
-
   .menu-panel {
     width: min(320px, 86vw);
     padding: 24px 22px;
@@ -1309,8 +1325,6 @@ body.lang-th .schedule-group-title {
     margin-top: 18px;
     font-size: 9px;
   }
-
-  /* HERO */
 
   .hero {
     padding-top: 16px;
@@ -1355,8 +1369,6 @@ body.lang-th .schedule-group-title {
     font-size: 10px;
   }
 
-  /* INTRO */
-
   .intro {
     padding-top: 22px;
     padding-bottom: 58px;
@@ -1378,8 +1390,6 @@ body.lang-th .schedule-group-title {
   .intro-copy p {
     font-size: 13px;
   }
-
-  /* SCHEDULE */
 
   .schedule-section {
     padding: 0 0 58px;
@@ -1459,8 +1469,6 @@ body.lang-th .schedule-group-title {
     flex-basis: 6px;
   }
 
-  /* ดาวยังใช้พื้นที่เท่ากับจุดของ TEETEE บนมือถือ */
-
   .schedule-dot.duo {
     width: 6px;
     height: 6px;
@@ -1493,8 +1501,6 @@ body.lang-th .schedule-group-title {
     line-height: 1.6;
   }
 
-  /* PROFILES */
-
   .profile-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 10px;
@@ -1508,8 +1514,6 @@ body.lang-th .schedule-group-title {
   .profile-name {
     font-size: 20px;
   }
-
-  /* SERIES */
 
   .series-feature {
     grid-template-columns: 1fr;
@@ -1531,8 +1535,6 @@ body.lang-th .schedule-group-title {
     font-size: 28px;
   }
 
-  /* ARCHIVE */
-
   .archive-grid {
     grid-template-columns: 1fr;
     gap: 10px;
@@ -1547,8 +1549,6 @@ body.lang-th .schedule-group-title {
     font-size: 22px;
   }
 
-  /* CLOSING */
-
   .closing-section {
     padding: 65px 0;
   }
@@ -1556,8 +1556,6 @@ body.lang-th .schedule-group-title {
   .closing-section blockquote {
     font-size: 28px;
   }
-
-  /* FOOTER */
 
   .site-footer {
     padding: 26px 0 18px;
@@ -1643,62 +1641,44 @@ body.lang-th .schedule-group-title {
 
 <body class="lang-th">
 
-<a
-  class="skip-link"
-  href="#main-content"
-  data-th="ข้ามไปยังเนื้อหาหลัก"
-  data-en="Skip to main content">
+<a class="skip-link" href="#main-content"
+   data-th="ข้ามไปยังเนื้อหาหลัก"
+   data-en="Skip to main content">
   ข้ามไปยังเนื้อหาหลัก
 </a>
-
-<!-- HEADER -->
 
 <header class="site-header">
   <div class="container header-inner">
 
-    <a
-      class="brand"
-      href="index.html"
-      aria-label="TEETEEPOR HOUSE Home">
-
+    <a class="brand" href="index.html" aria-label="TEETEEPOR HOUSE Home">
       <span class="brand-name">TEETEEPOR HOUSE</span>
       <span class="brand-subtitle">THE TEEPOR HUB</span>
-
     </a>
 
     <div class="header-actions">
 
-      <div
-        class="language-switch"
-        id="languageSwitch"
-        aria-label="Language">
+      <div class="language-switch" id="languageSwitch"
+           aria-label="Language">
 
-        <button
-          type="button"
-          data-language="th"
-          class="active"
-          aria-pressed="true">
+        <button type="button" data-language="th"
+                class="active" aria-pressed="true">
           TH
         </button>
 
         <span aria-hidden="true">/</span>
 
-        <button
-          type="button"
-          data-language="en"
-          aria-pressed="false">
+        <button type="button" data-language="en"
+                aria-pressed="false">
           EN
         </button>
 
       </div>
 
-      <button
-        class="menu-toggle"
-        id="menuToggle"
-        type="button"
-        aria-label="เปิดเมนูนำทาง"
-        aria-expanded="false"
-        aria-controls="menuOverlay">
+      <button class="menu-toggle" id="menuToggle"
+              type="button"
+              aria-label="เปิดเมนูนำทาง"
+              aria-expanded="false"
+              aria-controls="menuOverlay">
 
         <span></span>
         <span></span>
@@ -1709,22 +1689,15 @@ body.lang-th .schedule-group-title {
   </div>
 </header>
 
-<!-- NAVIGATION -->
+<div class="menu-overlay" id="menuOverlay"
+     aria-hidden="true">
 
-<div
-  class="menu-overlay"
-  id="menuOverlay"
-  aria-hidden="true">
+  <nav class="menu-panel" aria-label="เมนูหลัก"
+       id="menuPanel">
 
-  <nav
-    class="menu-panel"
-    aria-label="เมนูหลัก"
-    id="menuPanel">
-
-    <div
-      class="menu-label eyebrow"
-      data-th="เมนูหลัก"
-      data-en="MAIN MENU">
+    <div class="menu-label eyebrow"
+         data-th="เมนูหลัก"
+         data-en="MAIN MENU">
       เมนูหลัก
     </div>
 
@@ -1756,10 +1729,9 @@ body.lang-th .schedule-group-title {
 
     </div>
 
-    <p
-      class="menu-note"
-      data-th="พื้นที่รวบรวมข้อมูล ผลงาน และช่วงเวลาที่น่าจดจำของตี๋ตี๋และป๋อ"
-      data-en="An archive of information, works and memorable moments of TeeTee and Por.">
+    <p class="menu-note"
+       data-th="พื้นที่รวบรวมข้อมูล ผลงาน และช่วงเวลาที่น่าจดจำของตี๋ตี๋และป๋อ"
+       data-en="An archive of information, works and memorable moments of TeeTee and Por.">
       พื้นที่รวบรวมข้อมูล ผลงาน และช่วงเวลาที่น่าจดจำของตี๋ตี๋และป๋อ
     </p>
 
@@ -1810,16 +1782,14 @@ body.lang-th .schedule-group-title {
 
         <p>
           <strong>TEETEEPOR HOUSE</strong>
-          <span
-            data-th=" · แฟนเบสและคลังข้อมูล"
-            data-en=" · Fanbase & Archive">
+          <span data-th=" · แฟนเบสและคลังข้อมูล"
+                data-en=" · Fanbase & Archive">
             · แฟนเบสและคลังข้อมูล
           </span>
         </p>
 
-        <p
-          data-th="รวบรวมด้วยความรักและความตั้งใจ"
-          data-en="Collected with love and dedication.">
+        <p data-th="รวบรวมด้วยความรักและความตั้งใจ"
+           data-en="Collected with love and dedication.">
           รวบรวมด้วยความรักและความตั้งใจ
         </p>
 
@@ -1835,18 +1805,13 @@ body.lang-th .schedule-group-title {
 
       <div class="intro-heading">
 
-        <div
-          class="eyebrow"
-          data-th="เกี่ยวกับเรา"
-          data-en="ABOUT THE HOUSE">
+        <div class="eyebrow"
+             data-th="เกี่ยวกับเรา"
+             data-en="ABOUT THE HOUSE">
           เกี่ยวกับเรา
         </div>
 
-        <h2
-          data-th="A Place to Keep Every Story."
-          data-en="A Place to Keep Every Story.">
-          A Place to Keep Every Story.
-        </h2>
+        <h2>A Place to Keep Every Story.</h2>
 
       </div>
 
@@ -1865,15 +1830,11 @@ body.lang-th .schedule-group-title {
         </p>
 
         <a href="profiles.html" class="text-link">
-
-          <span
-            data-th="ทำความรู้จักเพิ่มเติม"
-            data-en="DISCOVER MORE">
+          <span data-th="ทำความรู้จักเพิ่มเติม"
+                data-en="DISCOVER MORE">
             ทำความรู้จักเพิ่มเติม
           </span>
-
           <span class="arrow" aria-hidden="true">↗</span>
-
         </a>
 
       </div>
@@ -1889,186 +1850,31 @@ body.lang-th .schedule-group-title {
 
         <div class="schedule-heading">
 
-          <h2
-            data-th="ตารางงานที่กำลังจะมาถึง"
-            data-en="Upcoming Schedule">
+          <h2 data-th="ตารางงานที่กำลังจะมาถึง"
+              data-en="Upcoming Schedule">
             ตารางงานที่กำลังจะมาถึง
           </h2>
 
           <a href="schedule.html" class="calendar-link">
-            <span
-              data-th="ดูตารางงานทั้งหมด"
-              data-en="View full calendar">
+            <span data-th="ดูตารางงานทั้งหมด"
+                  data-en="View full calendar">
               ดูตารางงานทั้งหมด
             </span>
           </a>
 
         </div>
 
-        <!-- TODAY -->
+        <div id="scheduleContent"
+             aria-live="polite"
+             aria-busy="true">
 
-        <div class="schedule-group">
-
-          <h3
-            class="schedule-group-title"
-            data-th="วันนี้"
-            data-en="TODAY">
-            วันนี้
-          </h3>
-
-          <article class="schedule-item">
-
-            <div class="schedule-date">
-              <span class="schedule-day">DD</span>
-              <span class="schedule-month">
-                MMM
-                <small>DAY</small>
-              </span>
-            </div>
-
-            <div class="schedule-details">
-
-              <div class="schedule-category">
-                <span class="schedule-dot duo" aria-hidden="true"></span>
-                <span>TEETEEPOR</span>
-              </div>
-
-              <h4
-                class="schedule-title"
-                data-th="ชื่องาน / กิจกรรม"
-                data-en="Event / Activity Title">
-                ชื่องาน / กิจกรรม
-              </h4>
-
-              <p
-                class="schedule-meta"
-                data-th="เวลา TBC | สถานที่ TBC"
-                data-en="Time TBC | Venue TBC">
-                เวลา TBC | สถานที่ TBC
-              </p>
-
-              <div
-                class="schedule-note"
-                data-th="เพิ่มรายละเอียดหรือช่องทางติดตาม"
-                data-en="Add event details or viewing information">
-                เพิ่มรายละเอียดหรือช่องทางติดตาม
-              </div>
-
-            </div>
-
-            <span class="schedule-status tbc">TBC</span>
-
-          </article>
+          <div class="schedule-state"
+               data-th="กำลังโหลดตารางงาน..."
+               data-en="Loading schedule...">
+            กำลังโหลดตารางงาน...
+          </div>
 
         </div>
-
-        <!-- UP NEXT -->
-
-        <div class="schedule-group">
-
-          <h3
-            class="schedule-group-title"
-            data-th="เร็ว ๆ นี้"
-            data-en="UP NEXT">
-            เร็ว ๆ นี้
-          </h3>
-
-          <article class="schedule-item">
-
-            <div class="schedule-date">
-              <span class="schedule-day">DD</span>
-              <span class="schedule-month">
-                MMM
-                <small>DAY</small>
-              </span>
-            </div>
-
-            <div class="schedule-details">
-
-              <div class="schedule-category">
-                <span class="schedule-dot tee"></span>
-                <span>TEETEE</span>
-              </div>
-
-              <h4
-                class="schedule-title"
-                data-th="ชื่องาน / กิจกรรมของตี๋ตี๋"
-                data-en="TeeTee's Event / Activity">
-                ชื่องาน / กิจกรรมของตี๋ตี๋
-              </h4>
-
-              <p
-                class="schedule-meta"
-                data-th="เวลา TBC | สถานที่ TBC"
-                data-en="Time TBC | Venue TBC">
-                เวลา TBC | สถานที่ TBC
-              </p>
-
-              <div
-                class="schedule-note"
-                data-th="เพิ่มรายละเอียดหรือช่องทางติดตาม"
-                data-en="Add event details or viewing information">
-                เพิ่มรายละเอียดหรือช่องทางติดตาม
-              </div>
-
-            </div>
-
-            <span class="schedule-status tbc">TBC</span>
-
-          </article>
-
-          <article class="schedule-item">
-
-            <div class="schedule-date">
-              <span class="schedule-day">DD</span>
-              <span class="schedule-month">
-                MMM
-                <small>DAY</small>
-              </span>
-            </div>
-
-            <div class="schedule-details">
-
-              <div class="schedule-category">
-                <span class="schedule-dot por"></span>
-                <span>POR</span>
-              </div>
-
-              <h4
-                class="schedule-title"
-                data-th="ชื่องาน / กิจกรรมของป๋อ"
-                data-en="Por's Event / Activity">
-                ชื่องาน / กิจกรรมของป๋อ
-              </h4>
-
-              <p
-                class="schedule-meta"
-                data-th="เวลา TBC | สถานที่ TBC"
-                data-en="Time TBC | Venue TBC">
-                เวลา TBC | สถานที่ TBC
-              </p>
-
-              <div
-                class="schedule-note"
-                data-th="เพิ่มรายละเอียดหรือช่องทางติดตาม"
-                data-en="Add event details or viewing information">
-                เพิ่มรายละเอียดหรือช่องทางติดตาม
-              </div>
-
-            </div>
-
-            <span class="schedule-status tbc">TBC</span>
-
-          </article>
-
-        </div>
-
-        <p
-          class="schedule-footnote"
-          data-th="ข้อมูลตัวอย่างสำหรับจัดวาง — โปรดอัปเดตวัน เวลา และรายละเอียดงานก่อนเผยแพร่"
-          data-en="Layout placeholders — please update dates, times and event details before publishing.">
-          ข้อมูลตัวอย่างสำหรับจัดวาง — โปรดอัปเดตวัน เวลา และรายละเอียดงานก่อนเผยแพร่
-        </p>
 
       </div>
     </div>
@@ -2082,10 +1888,9 @@ body.lang-th .schedule-group-title {
       <div class="section-heading">
 
         <div>
-          <div
-            class="eyebrow"
-            data-th="ทำความรู้จัก"
-            data-en="GET TO KNOW">
+          <div class="eyebrow"
+               data-th="ทำความรู้จัก"
+               data-en="GET TO KNOW">
             ทำความรู้จัก
           </div>
 
@@ -2093,72 +1898,27 @@ body.lang-th .schedule-group-title {
         </div>
 
         <a href="profiles.html" class="text-link">
-
-          <span
-            data-th="ดูโปรไฟล์ทั้งหมด"
-            data-en="VIEW ALL PROFILES">
+          <span data-th="ดูโปรไฟล์ทั้งหมด"
+                data-en="VIEW ALL PROFILES">
             ดูโปรไฟล์ทั้งหมด
           </span>
-
           <span class="arrow" aria-hidden="true">↗</span>
-
         </a>
 
       </div>
 
-      <div class="profile-grid">
+      <div class="profile-grid" id="profileGrid"
+           aria-live="polite"
+           aria-busy="true">
 
-        <a href="profiles.html" class="profile-card duo">
-          <div>
-            <div class="profile-name">TEETEEPOR</div>
-            <div
-              class="profile-type"
-              data-th="ตี๋ตี๋ · ป๋อ"
-              data-en="TEE TEE · POR">
-              ตี๋ตี๋ · ป๋อ
-            </div>
-          </div>
-        </a>
-
-        <a href="profiles.html" class="profile-card tee">
-          <div>
-            <div class="profile-name">TEETEE</div>
-            <div
-              class="profile-type"
-              data-th="ตี๋ตี๋"
-              data-en="TEE TEE">
-              ตี๋ตี๋
-            </div>
-          </div>
-        </a>
-
-        <a href="profiles.html" class="profile-card por">
-          <div>
-            <div class="profile-name">POR</div>
-            <div
-              class="profile-type"
-              data-th="ป๋อ"
-              data-en="POR">
-              ป๋อ
-            </div>
-          </div>
-        </a>
-
-        <a href="profiles.html" class="profile-card bok">
-          <div>
-            <div class="profile-name">BOKBEAR</div>
-            <div class="profile-type">BOKBEAR</div>
-          </div>
-        </a>
-
-        <a href="profiles.html" class="profile-card dexx">
-          <div>
-            <div class="profile-name">DEXX</div>
-            <div class="profile-type">DEXX</div>
-          </div>
-        </a>
+        <div class="profile-state"
+             data-th="กำลังโหลดโปรไฟล์..."
+             data-en="Loading profiles...">
+          กำลังโหลดโปรไฟล์...
+        </div>
 
       </div>
+
     </div>
   </section>
 
@@ -2170,10 +1930,9 @@ body.lang-th .schedule-group-title {
       <div class="section-heading">
 
         <div>
-          <div
-            class="eyebrow"
-            data-th="ผลงานและโปรเจกต์"
-            data-en="THEIR JOURNEY">
+          <div class="eyebrow"
+               data-th="ผลงานและโปรเจกต์"
+               data-en="THEIR JOURNEY">
             ผลงานและโปรเจกต์
           </div>
 
@@ -2181,15 +1940,11 @@ body.lang-th .schedule-group-title {
         </div>
 
         <a href="series.html" class="text-link">
-
-          <span
-            data-th="ดูผลงานทั้งหมด"
-            data-en="EXPLORE ALL WORKS">
+          <span data-th="ดูผลงานทั้งหมด"
+                data-en="EXPLORE ALL WORKS">
             ดูผลงานทั้งหมด
           </span>
-
           <span class="arrow" aria-hidden="true">↗</span>
-
         </a>
 
       </div>
@@ -2202,18 +1957,13 @@ body.lang-th .schedule-group-title {
 
         <div class="series-info">
 
-          <div
-            class="eyebrow"
-            data-th="คลังผลงาน"
-            data-en="WORKS ARCHIVE">
+          <div class="eyebrow"
+               data-th="คลังผลงาน"
+               data-en="WORKS ARCHIVE">
             คลังผลงาน
           </div>
 
-          <h3
-            data-th="Every Work, Every Story."
-            data-en="Every Work, Every Story.">
-            Every Work, Every Story.
-          </h3>
+          <h3>Every Work, Every Story.</h3>
 
           <p
             data-th="รวบรวมซีรีส์ ผลงานการแสดง และโปรเจกต์ต่าง ๆ พร้อมรายละเอียดและข้อมูลที่เกี่ยวข้องไว้ในหมวดหมู่เดียว"
@@ -2222,15 +1972,11 @@ body.lang-th .schedule-group-title {
           </p>
 
           <a href="series.html" class="text-link">
-
-            <span
-              data-th="เข้าสู่คลังผลงาน"
-              data-en="EXPLORE THE ARCHIVE">
+            <span data-th="เข้าสู่คลังผลงาน"
+                  data-en="EXPLORE THE ARCHIVE">
               เข้าสู่คลังผลงาน
             </span>
-
             <span class="arrow" aria-hidden="true">↗</span>
-
           </a>
 
         </div>
@@ -2246,10 +1992,9 @@ body.lang-th .schedule-group-title {
       <div class="section-heading">
 
         <div>
-          <div
-            class="eyebrow"
-            data-th="ติดตามและค้นหา"
-            data-en="EXPLORE THE ARCHIVE">
+          <div class="eyebrow"
+               data-th="ติดตามและค้นหา"
+               data-en="EXPLORE THE ARCHIVE">
             ติดตามและค้นหา
           </div>
 
@@ -2268,9 +2013,7 @@ body.lang-th .schedule-group-title {
 
         <a href="schedule.html" class="archive-card">
 
-          <h3
-            data-th="ตารางงาน"
-            data-en="Schedule">
+          <h3 data-th="ตารางงาน" data-en="Schedule">
             ตารางงาน
           </h3>
 
@@ -2286,16 +2029,14 @@ body.lang-th .schedule-group-title {
 
         <a href="events.html" class="archive-card">
 
-          <h3
-            data-th="กิจกรรม"
-            data-en="Events">
+          <h3 data-th="กิจกรรม" data-en="Events">
             กิจกรรม
           </h3>
 
           <p
-            data-th="รวบรวมกิจกรรมและอีเวนต์ต่าง ๆ"
+            data-th="รวบรวมกิจกรรม อีเวนต์ และคอนเสิร์ตต่าง ๆ"
             data-en="Events, concerts and special activities.">
-            รวบรวมกิจกรรมและอีเวนต์ต่าง ๆ
+            รวบรวมกิจกรรม อีเวนต์ และคอนเสิร์ตต่าง ๆ
           </p>
 
           <span class="card-arrow" aria-hidden="true">↗</span>
@@ -2304,9 +2045,7 @@ body.lang-th .schedule-group-title {
 
         <a href="gallery.html" class="archive-card">
 
-          <h3
-            data-th="แกลเลอรี"
-            data-en="Gallery">
+          <h3 data-th="แกลเลอรี" data-en="Gallery">
             แกลเลอรี
           </h3>
 
@@ -2329,10 +2068,9 @@ body.lang-th .schedule-group-title {
   <section class="closing-section">
     <div class="container">
 
-      <div
-        class="eyebrow"
-        data-th="ด้วยความรักและการสนับสนุน"
-        data-en="WITH LOVE & SUPPORT">
+      <div class="eyebrow"
+           data-th="ด้วยความรักและการสนับสนุน"
+           data-en="WITH LOVE & SUPPORT">
         ด้วยความรักและการสนับสนุน
       </div>
 
@@ -2369,15 +2107,12 @@ body.lang-th .schedule-group-title {
 
       </div>
 
-      <button
-        class="back-to-top"
-        id="backToTop"
-        type="button"
-        aria-label="กลับขึ้นด้านบน">
+      <button class="back-to-top" id="backToTop"
+              type="button"
+              aria-label="กลับขึ้นด้านบน">
 
-        <span
-          data-th="กลับขึ้นด้านบน"
-          data-en="Back to Top">
+        <span data-th="กลับขึ้นด้านบน"
+              data-en="Back to Top">
           กลับขึ้นด้านบน
         </span>
 
@@ -2406,7 +2141,9 @@ body.lang-th .schedule-group-title {
 </footer>
 
 <script>
-/* LANGUAGE SYSTEM */
+/* =========================================
+   LANGUAGE SYSTEM
+========================================= */
 
 const languageButtons =
   document.querySelectorAll("[data-language]");
@@ -2432,28 +2169,36 @@ const languageSwitch =
 const backToTopButton =
   document.getElementById("backToTop");
 
+let currentLanguage = "th";
+
+function translate(thaiText, englishText) {
+  return currentLanguage === "en"
+    ? englishText
+    : thaiText;
+}
+
 function setLanguage(language) {
 
-  const selectedLanguage =
+  currentLanguage =
     language === "en" ? "en" : "th";
 
   document.documentElement.lang =
-    selectedLanguage;
+    currentLanguage;
 
   document.body.classList.toggle(
     "lang-en",
-    selectedLanguage === "en"
+    currentLanguage === "en"
   );
 
   document.body.classList.toggle(
     "lang-th",
-    selectedLanguage === "th"
+    currentLanguage === "th"
   );
 
   translatedElements.forEach((element) => {
 
     const translation =
-      element.dataset[selectedLanguage];
+      element.dataset[currentLanguage];
 
     if (translation !== undefined) {
       element.textContent = translation;
@@ -2464,7 +2209,7 @@ function setLanguage(language) {
   languageButtons.forEach((button) => {
 
     const isActive =
-      button.dataset.language === selectedLanguage;
+      button.dataset.language === currentLanguage;
 
     button.classList.toggle("active", isActive);
 
@@ -2477,33 +2222,26 @@ function setLanguage(language) {
 
   languageSwitch.setAttribute(
     "aria-label",
-    selectedLanguage === "th" ? "ภาษา" : "Language"
+    currentLanguage === "th" ? "ภาษา" : "Language"
   );
 
-  menuToggle.setAttribute(
-    "aria-label",
-    menuToggle.getAttribute("aria-expanded") === "true"
-      ? (selectedLanguage === "th" ? "ปิดเมนูนำทาง" : "Close navigation menu")
-      : (selectedLanguage === "th" ? "เปิดเมนูนำทาง" : "Open navigation menu")
-  );
-
-  menuPanel.setAttribute(
-    "aria-label",
-    selectedLanguage === "th" ? "เมนูหลัก" : "Main navigation"
-  );
+  updateMenuAccessibility();
 
   backToTopButton.setAttribute(
     "aria-label",
-    selectedLanguage === "th" ? "กลับขึ้นด้านบน" : "Back to top"
+    translate("กลับขึ้นด้านบน", "Back to top")
   );
+
+  renderProfiles();
+  renderSchedule();
 
   try {
     localStorage.setItem(
       languageStorageKey,
-      selectedLanguage
+      currentLanguage
     );
   } catch (error) {
-    /* Language switching remains available without storage. */
+    // Language switching remains available without storage.
   }
 }
 
@@ -2530,9 +2268,773 @@ try {
   savedLanguage = "th";
 }
 
-setLanguage(savedLanguage);
 
-/* HAMBURGER MENU */
+/* =========================================
+   SAFE HTML HELPERS
+========================================= */
+
+function escapeHTML(value) {
+
+  return String(value ?? "").replace(/[&<>"']/g, (char) => {
+    const entities = {
+      "&": "&amp;",
+      "<": "&lt;",
+      ">": "&gt;",
+      '"': "&quot;",
+      "'": "&#039;"
+    };
+
+    return entities[char];
+  });
+
+}
+
+function safeLocalLink(value, fallback = "profiles.html") {
+
+  if (typeof value !== "string" || !value.trim()) {
+    return fallback;
+  }
+
+  const trimmed = value.trim();
+
+  if (
+    trimmed.startsWith("javascript:") ||
+    trimmed.startsWith("data:") ||
+    trimmed.startsWith("vbscript:")
+  ) {
+    return fallback;
+  }
+
+  return trimmed;
+}
+
+function normalizeArray(data, possibleKeys = []) {
+
+  if (Array.isArray(data)) {
+    return data;
+  }
+
+  if (data && typeof data === "object") {
+
+    for (const key of possibleKeys) {
+
+      if (Array.isArray(data[key])) {
+        return data[key];
+      }
+
+    }
+
+  }
+
+  return [];
+}
+
+
+/* =========================================
+   PROFILE DATA
+   Source: data/profiles.json
+========================================= */
+
+const profileGrid =
+  document.getElementById("profileGrid");
+
+const profileOrder = [
+  "teeteepor",
+  "teetee",
+  "por",
+  "bokbear",
+  "dexx"
+];
+
+const profileClassMap = {
+  teeteepor: "duo",
+  teetee: "tee",
+  por: "por",
+  bokbear: "bok",
+  bokbera: "bok",
+  dexx: "dexx"
+};
+
+let profileData = [];
+let profileLoadFailed = false;
+
+function getProfileId(profile) {
+
+  return String(
+    profile.id ||
+    profile.slug ||
+    ""
+  ).toLowerCase();
+
+}
+
+function getProfileName(profile) {
+
+  if (currentLanguage === "th") {
+    return profile.thai_name || profile.name || "";
+  }
+
+  return profile.name || profile.thai_name || "";
+
+}
+
+function getProfileSubtitle(profile, id) {
+
+  if (id === "teeteepor") {
+
+    return currentLanguage === "th"
+      ? (profile.thai_name || "ตี๋ตี๋ · ป๋อ")
+      : "TEE TEE · POR";
+
+  }
+
+  if (profile.type) {
+    return profile.type;
+  }
+
+  return getProfileName(profile);
+
+}
+
+function renderProfiles() {
+
+  if (!profileGrid) return;
+
+  if (profileLoadFailed) {
+
+    profileGrid.innerHTML = `
+      <div class="profile-state">
+        ${escapeHTML(translate(
+          "ไม่สามารถโหลดข้อมูลโปรไฟล์ได้ในขณะนี้",
+          "Unable to load profiles at the moment."
+        ))}
+      </div>
+    `;
+
+    return;
+  }
+
+  if (!profileData.length) {
+
+    profileGrid.innerHTML = `
+      <div class="profile-state">
+        ${escapeHTML(translate(
+          "ยังไม่มีข้อมูลโปรไฟล์",
+          "No profile information available."
+        ))}
+      </div>
+    `;
+
+    return;
+  }
+
+  const orderedProfiles = [...profileData].sort((a, b) => {
+
+    const aIndex = profileOrder.indexOf(getProfileId(a));
+    const bIndex = profileOrder.indexOf(getProfileId(b));
+
+    return (aIndex === -1 ? 99 : aIndex) -
+           (bIndex === -1 ? 99 : bIndex);
+
+  });
+
+  const selectedProfiles = profileOrder
+    .map((id) => orderedProfiles.find(
+      (profile) => getProfileId(profile) === id
+    ))
+    .filter(Boolean);
+
+  profileGrid.innerHTML = selectedProfiles.map((profile) => {
+
+    const id = getProfileId(profile);
+    const cardClass = profileClassMap[id] || "duo";
+
+    const name = getProfileName(profile);
+    const subtitle = getProfileSubtitle(profile, id);
+
+    const link = safeLocalLink(
+      profile.profile_url,
+      "profiles.html"
+    );
+
+    if (!name) return "";
+
+    return `
+      <a href="${escapeHTML(link)}"
+         class="profile-card ${cardClass}"
+         aria-label="${escapeHTML(name)}">
+
+        <div>
+          <div class="profile-name">
+            ${escapeHTML(profile.name || name)}
+          </div>
+
+          <div class="profile-type">
+            ${escapeHTML(subtitle)}
+          </div>
+        </div>
+
+      </a>
+    `;
+
+  }).join("");
+
+}
+
+async function loadProfiles() {
+
+  profileGrid.setAttribute("aria-busy", "true");
+
+  try {
+
+    const response = await fetch("data/profiles.json", {
+      cache: "no-cache"
+    });
+
+    if (!response.ok) {
+      throw new Error("Profiles request failed");
+    }
+
+    const data = await response.json();
+
+    profileData = normalizeArray(
+      data,
+      ["profiles", "items", "data"]
+    );
+
+    profileLoadFailed = false;
+
+  } catch (error) {
+
+    console.error("Profiles loading error:", error);
+
+    profileData = [];
+    profileLoadFailed = true;
+
+  } finally {
+
+    profileGrid.setAttribute("aria-busy", "false");
+    renderProfiles();
+
+  }
+
+}
+
+
+/* =========================================
+   SCHEDULE DATA
+   Source: data/schedule.json
+========================================= */
+
+const scheduleContent =
+  document.getElementById("scheduleContent");
+
+let scheduleData = [];
+let scheduleLoadFailed = false;
+
+const bangkokTimeZone = "Asia/Bangkok";
+
+function getBangkokTodayKey() {
+
+  const parts = new Intl.DateTimeFormat("en-CA", {
+    timeZone: bangkokTimeZone,
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit"
+  }).formatToParts(new Date());
+
+  const values = {};
+
+  parts.forEach((part) => {
+    if (part.type !== "literal") {
+      values[part.type] = part.value;
+    }
+  });
+
+  return `${values.year}-${values.month}-${values.day}`;
+
+}
+
+function parseScheduleDate(value) {
+
+  if (!value) return null;
+
+  if (value instanceof Date && !isNaN(value)) {
+    return value;
+  }
+
+  const raw = String(value).trim();
+
+  if (!raw) return null;
+
+  // YYYY-MM-DD: interpret as a Bangkok calendar date.
+  const isoMatch = raw.match(
+    /^(\d{4})-(\d{1,2})-(\d{1,2})$/
+  );
+
+  if (isoMatch) {
+
+    const year = Number(isoMatch[1]);
+    const month = Number(isoMatch[2]);
+    const day = Number(isoMatch[3]);
+
+    const date = new Date(year, month - 1, day, 12, 0, 0);
+
+    if (
+      date.getFullYear() !== year ||
+      date.getMonth() !== month - 1 ||
+      date.getDate() !== day
+    ) {
+      return null;
+    }
+
+    return date;
+  }
+
+  // Supports dates such as 20 Dec 2026.
+  const parsed = new Date(raw);
+
+  if (!isNaN(parsed.getTime())) {
+    return parsed;
+  }
+
+  // Supports DD/MM/YYYY.
+  const slashMatch = raw.match(
+    /^(\d{1,2})\/(\d{1,2})\/(\d{4})$/
+  );
+
+  if (slashMatch) {
+
+    const day = Number(slashMatch[1]);
+    const month = Number(slashMatch[2]);
+    const year = Number(slashMatch[3]);
+
+    const date = new Date(year, month - 1, day, 12, 0, 0);
+
+    if (
+      date.getFullYear() === year &&
+      date.getMonth() === month - 1 &&
+      date.getDate() === day
+    ) {
+      return date;
+    }
+
+  }
+
+  return null;
+}
+
+function getDateKey(date) {
+
+  if (!date) return "";
+
+  const year = date.getFullYear();
+  const month = String(date.getMonth() + 1).padStart(2, "0");
+  const day = String(date.getDate()).padStart(2, "0");
+
+  return `${year}-${month}-${day}`;
+
+}
+
+function formatScheduleDate(date) {
+
+  const day = new Intl.DateTimeFormat(
+    currentLanguage === "th" ? "th-TH" : "en-GB",
+    {
+      day: "2-digit",
+      timeZone: bangkokTimeZone
+    }
+  ).format(date);
+
+  const month = new Intl.DateTimeFormat(
+    currentLanguage === "th" ? "th-TH" : "en-GB",
+    {
+      month: "short",
+      timeZone: bangkokTimeZone
+    }
+  ).format(date).replace(".", "").toUpperCase();
+
+  const weekday = new Intl.DateTimeFormat(
+    currentLanguage === "th" ? "th-TH" : "en-GB",
+    {
+      weekday: "short",
+      timeZone: bangkokTimeZone
+    }
+  ).format(date).replace(".", "").toUpperCase();
+
+  return { day, month, weekday };
+
+}
+
+function getScheduleCategory(item) {
+
+  return (
+    item.artist ||
+    item.category ||
+    item.type ||
+    ""
+  );
+
+}
+
+function getScheduleCategoryClass(category) {
+
+  const value = String(category || "").toLowerCase();
+
+  if (
+    value.includes("teetee") &&
+    !value.includes("por")
+  ) {
+    return "tee";
+  }
+
+  if (
+    value === "por" ||
+    value.includes("ป๋อ")
+  ) {
+    return "por";
+  }
+
+  if (
+    value.includes("teeteepor") ||
+    value.includes("ตี๋ตี๋ป๋อ")
+  ) {
+    return "duo";
+  }
+
+  return "";
+
+}
+
+function formatScheduleMeta(item) {
+
+  const details = [];
+
+  if (item.time) {
+
+    details.push(
+      currentLanguage === "th"
+        ? `เวลา ${item.time}`
+        : item.time
+    );
+
+  }
+
+  const venue = item.venue || item.location;
+
+  if (venue) {
+    details.push(venue);
+  }
+
+  return details.join(" · ");
+
+}
+
+function getScheduleStatus(item) {
+
+  if (!item.status) return "";
+
+  const status = String(item.status).trim();
+
+  const known = {
+    live: {
+      th: "LIVE",
+      en: "LIVE",
+      className: "live"
+    },
+    tbc: {
+      th: "TBC",
+      en: "TBC",
+      className: "tbc"
+    },
+    postponed: {
+      th: "เลื่อน",
+      en: "POSTPONED",
+      className: ""
+    },
+    cancelled: {
+      th: "ยกเลิก",
+      en: "CANCELLED",
+      className: ""
+    },
+    completed: {
+      th: "จบแล้ว",
+      en: "COMPLETED",
+      className: ""
+    }
+  };
+
+  const key = status.toLowerCase();
+
+  if (known[key]) {
+    return {
+      label: known[key][currentLanguage],
+      className: known[key].className
+    };
+  }
+
+  return {
+    label: status,
+    className: ""
+  };
+
+}
+
+function createScheduleItem(item, date) {
+
+  const formatted = formatScheduleDate(date);
+
+  const category = getScheduleCategory(item);
+  const categoryClass = getScheduleCategoryClass(category);
+
+  const title = item.title || "";
+
+  const meta = formatScheduleMeta(item);
+
+  const description =
+    item.description ||
+    item.note ||
+    "";
+
+  const status = getScheduleStatus(item);
+
+  return `
+    <article class="schedule-item">
+
+      <div class="schedule-date">
+
+        <span class="schedule-day">
+          ${escapeHTML(formatted.day)}
+        </span>
+
+        <span class="schedule-month">
+          ${escapeHTML(formatted.month)}
+          <small>${escapeHTML(formatted.weekday)}</small>
+        </span>
+
+      </div>
+
+      <div class="schedule-details">
+
+        ${
+          category
+            ? `
+              <div class="schedule-category">
+                <span class="schedule-dot ${categoryClass}"
+                      aria-hidden="true"></span>
+                <span>${escapeHTML(category)}</span>
+              </div>
+            `
+            : ""
+        }
+
+        <h4 class="schedule-title">
+          ${escapeHTML(title)}
+        </h4>
+
+        ${
+          meta
+            ? `
+              <p class="schedule-meta">
+                ${escapeHTML(meta)}
+              </p>
+            `
+            : ""
+        }
+
+        ${
+          description
+            ? `
+              <div class="schedule-note">
+                ${escapeHTML(description)}
+              </div>
+            `
+            : ""
+        }
+
+      </div>
+
+      ${
+        status
+          ? `
+            <span class="schedule-status ${escapeHTML(status.className)}">
+              ${escapeHTML(status.label)}
+            </span>
+          `
+          : ""
+      }
+
+    </article>
+  `;
+
+}
+
+function renderSchedule() {
+
+  if (!scheduleContent) return;
+
+  if (scheduleLoadFailed) {
+
+    scheduleContent.innerHTML = `
+      <div class="schedule-state error">
+        ${escapeHTML(translate(
+          "ไม่สามารถโหลดตารางงานได้ในขณะนี้ กรุณาไปที่หน้าตารางงานทั้งหมด",
+          "Unable to load the schedule. Please visit the full schedule page."
+        ))}
+      </div>
+    `;
+
+    return;
+  }
+
+  const todayKey = getBangkokTodayKey();
+
+  const upcoming = scheduleData
+    .map((item) => ({
+      item,
+      date: parseScheduleDate(item.date)
+    }))
+    .filter((entry) => {
+      return (
+        entry.date &&
+        entry.item.title &&
+        getDateKey(entry.date) >= todayKey
+      );
+    })
+    .sort((a, b) => {
+      return a.date.getTime() - b.date.getTime();
+    });
+
+  if (!upcoming.length) {
+
+    scheduleContent.innerHTML = `
+      <div class="schedule-state">
+        ${escapeHTML(translate(
+          "ยังไม่มีกำหนดการที่กำลังจะมาถึง",
+          "There are no upcoming events at the moment."
+        ))}
+      </div>
+    `;
+
+    return;
+  }
+
+  const todayItems = upcoming.filter((entry) => {
+    return getDateKey(entry.date) === todayKey;
+  });
+
+  const nextItems = upcoming.filter((entry) => {
+    return getDateKey(entry.date) > todayKey;
+  });
+
+  let output = "";
+
+  if (todayItems.length) {
+
+    output += `
+      <section class="schedule-group" aria-label="${escapeHTML(
+        translate("วันนี้", "Today")
+      )}">
+
+        <h3 class="schedule-group-title">
+          ${escapeHTML(translate("วันนี้", "TODAY"))}
+        </h3>
+
+        ${todayItems.map((entry) =>
+          createScheduleItem(entry.item, entry.date)
+        ).join("")}
+
+      </section>
+    `;
+
+  }
+
+  if (nextItems.length) {
+
+    output += `
+      <section class="schedule-group" aria-label="${escapeHTML(
+        translate("เร็ว ๆ นี้", "Upcoming")
+      )}">
+
+        <h3 class="schedule-group-title">
+          ${escapeHTML(translate("เร็ว ๆ นี้", "UP NEXT"))}
+        </h3>
+
+        ${nextItems.slice(0, 4).map((entry) =>
+          createScheduleItem(entry.item, entry.date)
+        ).join("")}
+
+      </section>
+    `;
+
+  }
+
+  scheduleContent.innerHTML = output;
+
+}
+
+async function loadSchedule() {
+
+  scheduleContent.setAttribute("aria-busy", "true");
+
+  try {
+
+    const response = await fetch("data/schedule.json", {
+      cache: "no-cache"
+    });
+
+    if (!response.ok) {
+      throw new Error("Schedule request failed");
+    }
+
+    const data = await response.json();
+
+    scheduleData = normalizeArray(
+      data,
+      ["schedule", "events", "items", "data"]
+    );
+
+    scheduleLoadFailed = false;
+
+  } catch (error) {
+
+    console.error("Schedule loading error:", error);
+
+    scheduleData = [];
+    scheduleLoadFailed = true;
+
+  } finally {
+
+    scheduleContent.setAttribute("aria-busy", "false");
+    renderSchedule();
+
+  }
+
+}
+
+
+/* =========================================
+   HAMBURGER MENU
+========================================= */
+
+function updateMenuAccessibility() {
+
+  const isOpen =
+    menuToggle.getAttribute("aria-expanded") === "true";
+
+  menuToggle.setAttribute(
+    "aria-label",
+    isOpen
+      ? translate("ปิดเมนูนำทาง", "Close navigation menu")
+      : translate("เปิดเมนูนำทาง", "Open navigation menu")
+  );
+
+  menuPanel.setAttribute(
+    "aria-label",
+    translate("เมนูหลัก", "Main navigation")
+  );
+
+}
 
 function openMenu() {
 
@@ -2548,21 +3050,16 @@ function openMenu() {
     "true"
   );
 
-  menuToggle.setAttribute(
-    "aria-label",
-    document.documentElement.lang === "th"
-      ? "ปิดเมนูนำทาง"
-      : "Close navigation menu"
-  );
-
   document.body.classList.add("menu-open");
 
-  const firstLink =
-    menuPanel.querySelector("a");
+  updateMenuAccessibility();
+
+  const firstLink = menuPanel.querySelector("a");
 
   if (firstLink) {
     firstLink.focus();
   }
+
 }
 
 function closeMenu(restoreFocus = false) {
@@ -2582,18 +3079,14 @@ function closeMenu(restoreFocus = false) {
     "false"
   );
 
-  menuToggle.setAttribute(
-    "aria-label",
-    document.documentElement.lang === "th"
-      ? "เปิดเมนูนำทาง"
-      : "Open navigation menu"
-  );
-
   document.body.classList.remove("menu-open");
+
+  updateMenuAccessibility();
 
   if (restoreFocus && wasOpen) {
     menuToggle.focus();
   }
+
 }
 
 menuToggle.addEventListener("click", () => {
@@ -2609,8 +3102,6 @@ menuToggle.addEventListener("click", () => {
 
 });
 
-/* CLOSE WHEN CLICKING OUTSIDE */
-
 menuOverlay.addEventListener("click", (event) => {
 
   if (event.target === menuOverlay) {
@@ -2618,8 +3109,6 @@ menuOverlay.addEventListener("click", (event) => {
   }
 
 });
-
-/* CLOSE AFTER NAVIGATION */
 
 menuPanel.querySelectorAll("a").forEach((link) => {
 
@@ -2629,16 +3118,12 @@ menuPanel.querySelectorAll("a").forEach((link) => {
 
 });
 
-/* KEYBOARD ACCESSIBILITY */
-
 document.addEventListener("keydown", (event) => {
 
   const isMenuOpen =
     menuToggle.getAttribute("aria-expanded") === "true";
 
-  if (!isMenuOpen) {
-    return;
-  }
+  if (!isMenuOpen) return;
 
   if (event.key === "Escape") {
 
@@ -2656,9 +3141,7 @@ document.addEventListener("keydown", (event) => {
       )
     ];
 
-    if (focusableElements.length === 0) {
-      return;
-    }
+    if (!focusableElements.length) return;
 
     const firstElement = focusableElements[0];
     const lastElement =
@@ -2674,12 +3157,10 @@ document.addEventListener("keydown", (event) => {
         lastElement.focus();
       }
 
-    } else {
+    } else if (document.activeElement === lastElement) {
 
-      if (document.activeElement === lastElement) {
-        event.preventDefault();
-        firstElement.focus();
-      }
+      event.preventDefault();
+      firstElement.focus();
 
     }
 
@@ -2687,12 +3168,13 @@ document.addEventListener("keydown", (event) => {
 
 });
 
-/* FOOTER YEAR */
+
+/* =========================================
+   FOOTER
+========================================= */
 
 document.getElementById("currentYear").textContent =
   new Date().getFullYear();
-
-/* BACK TO TOP */
 
 backToTopButton.addEventListener("click", () => {
 
@@ -2705,6 +3187,17 @@ backToTopButton.addEventListener("click", () => {
   });
 
 });
+
+
+/* =========================================
+   INITIALIZE
+========================================= */
+
+setLanguage(savedLanguage);
+
+loadProfiles();
+loadSchedule();
+
 </script>
 
 </body>
