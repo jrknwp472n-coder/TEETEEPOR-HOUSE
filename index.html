@@ -182,11 +182,6 @@ body.lang-th .section-heading h2 {
   opacity: .55;
 }
 
-.arrow {
-  font-size: 16px;
-  line-height: 1;
-}
-
 /* HEADER */
 
 .site-header {
@@ -1066,12 +1061,6 @@ body.lang-th .schedule-group-title {
   font-size: 11px;
 }
 
-.archive-card .card-arrow {
-  align-self: flex-end;
-  margin-top: 12px;
-  font-size: 20px;
-}
-
 /* CLOSING */
 
 .closing-section {
@@ -1834,7 +1823,6 @@ body.lang-th .schedule-group-title {
                 data-en="DISCOVER MORE">
             ทำความรู้จักเพิ่มเติม
           </span>
-          <span class="arrow" aria-hidden="true">↗</span>
         </a>
 
       </div>
@@ -1902,7 +1890,6 @@ body.lang-th .schedule-group-title {
                 data-en="VIEW ALL PROFILES">
             ดูโปรไฟล์ทั้งหมด
           </span>
-          <span class="arrow" aria-hidden="true">↗</span>
         </a>
 
       </div>
@@ -1944,7 +1931,6 @@ body.lang-th .schedule-group-title {
                 data-en="EXPLORE ALL WORKS">
             ดูผลงานทั้งหมด
           </span>
-          <span class="arrow" aria-hidden="true">↗</span>
         </a>
 
       </div>
@@ -1976,7 +1962,6 @@ body.lang-th .schedule-group-title {
                   data-en="EXPLORE THE ARCHIVE">
               เข้าสู่คลังผลงาน
             </span>
-            <span class="arrow" aria-hidden="true">↗</span>
           </a>
 
         </div>
@@ -2023,8 +2008,6 @@ body.lang-th .schedule-group-title {
             ติดตามตารางงานและกำหนดการต่าง ๆ
           </p>
 
-          <span class="card-arrow" aria-hidden="true">↗</span>
-
         </a>
 
         <a href="events.html" class="archive-card">
@@ -2039,8 +2022,6 @@ body.lang-th .schedule-group-title {
             รวบรวมกิจกรรม อีเวนต์ และคอนเสิร์ตต่าง ๆ
           </p>
 
-          <span class="card-arrow" aria-hidden="true">↗</span>
-
         </a>
 
         <a href="gallery.html" class="archive-card">
@@ -2054,8 +2035,6 @@ body.lang-th .schedule-group-title {
             data-en="A collection of photos and memorable moments.">
             คลังภาพและช่วงเวลาที่น่าจดจำ
           </p>
-
-          <span class="card-arrow" aria-hidden="true">↗</span>
 
         </a>
 
@@ -2106,6 +2085,8 @@ body.lang-th .schedule-group-title {
         </p>
 
       </div>
+
+      <!-- Back to Top: คงปุ่มและลูกศร ↑ ไว้ -->
 
       <button class="back-to-top" id="backToTop"
               type="button"
@@ -2869,6 +2850,51 @@ function createScheduleItem(item, date) {
 
 }
 
+/* กรองข้อมูลตัวอย่างและข้อมูลจำลองออกจากตารางงาน */
+
+function isExampleScheduleItem(item) {
+
+  if (!item || typeof item !== "object") {
+    return true;
+  }
+
+  const flags = [
+    item.sample,
+    item.is_sample,
+    item.demo,
+    item.is_demo,
+    item.placeholder,
+    item.is_placeholder,
+    item.isExample,
+    item.example
+  ];
+
+  if (
+    flags.some((value) =>
+      value === true ||
+      value === 1 ||
+      value === "true"
+    )
+  ) {
+    return true;
+  }
+
+  const searchableText = [
+    item.title,
+    item.description,
+    item.note,
+    item.category,
+    item.type,
+    item.artist
+  ]
+    .filter(Boolean)
+    .join(" ")
+    .toLowerCase();
+
+  return /\b(sample|example|demo|placeholder|mock)\b|ตัวอย่าง|ข้อมูลจำลอง|ทดสอบ/i
+    .test(searchableText);
+}
+
 function renderSchedule() {
 
   if (!scheduleContent) return;
@@ -2890,6 +2916,7 @@ function renderSchedule() {
   const todayKey = getBangkokTodayKey();
 
   const upcoming = scheduleData
+    .filter((item) => !isExampleScheduleItem(item))
     .map((item) => ({
       item,
       date: parseScheduleDate(item.date)
@@ -2897,7 +2924,8 @@ function renderSchedule() {
     .filter((entry) => {
       return (
         entry.date &&
-        entry.item.title &&
+        typeof entry.item.title === "string" &&
+        entry.item.title.trim() !== "" &&
         getDateKey(entry.date) >= todayKey
       );
     })
